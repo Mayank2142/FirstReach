@@ -10,9 +10,17 @@ Open PowerShell in the project folder and run the following with Node.js install
 node scripts/serve-preview.mjs
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173). Choose **Try a sample** for a SigNoz project match or **Try a campus match** for a Thinkerbell Labs shared-school match. Open a founder, review the source, edit a draft, select **Save test draft**, and try **Simulate reply**. Your profile and drafts stay in this browser.
+Open the local preview and choose **Try a sample** for a SigNoz project match or **Try a campus match** to browse founders with a sourced VIT connection. The campus view starts with all 24 reviewed VIT founders and lets you filter by campus. Each founder card links to the affiliation source. [Local preview](http://127.0.0.1:4173)
+
+Open a founder, review the source, edit a draft, select **Save test draft**, and try **Simulate reply**. Your profile and drafts stay in this browser.
 
 The Background page shows **Import résumé text or PDF** by default. Choose a PDF to see its extracted text and profile suggestions, or paste text and select **Suggest profile fields**. Review the suggested education, employers, projects, and skills, then copy the fields you want. The résumé stays in the browser.
+
+## Sign in
+
+Select **Sign in** to use an email and password or **Continue with Google**. You can also create an account or request a password reset. Each account has its own workspace in the current browser. Guest profiles and drafts are saved in a separate workspace.
+
+To configure another checkout, copy `.env.example` to `.env.local` and fill in the four values from your registered Firebase web app under **Project settings → General → Your apps**. Enable **Email/Password** and **Google** under **Authentication → Sign-in method**. Add the hostname where you run FirstReach to **Authentication → Settings → Authorized domains**. Run `npm run build` to update the preview. [Firebase web setup](https://firebase.google.com/docs/web/setup) · [Google sign-in](https://firebase.google.com/docs/auth/web/google-signin)
 
 ## Develop and test
 
@@ -42,7 +50,7 @@ PDF import is included in the preview and production build. FirstReach reads sel
 
 | Path | Responsibility |
 | --- | --- |
-| `src/pages/` | Background, Matches, Founder detail, Draft review, and Tracker |
+| `src/pages/` | Sign-in, Background, Matches, Founder detail, Draft review, and Tracker |
 | `src/domain/` | Catalog validation, explainable matching, draft and capture rules |
 | `src/storage/` | Versioned browser workspace and safe recovery |
 | `data/reviewed/` | Reviewed company, founder, evidence and alias rows |
@@ -50,7 +58,7 @@ PDF import is included in the preview and production build. FirstReach reads sel
 | `worker/` | Same-origin AI and fixed-recipient owner API |
 | `tests/` | Catalog, ranking, persistence, and Worker contract tests |
 
-The starting catalog includes 15 companies, 24 founders, and 57 source records. Company product, India connection, and founder roles have source links. Curated tags support matching. A hiring claim requires dated evidence, so none of the included company facts are presented as active openings.
+The catalog includes 34 companies, 48 founders, and 143 source records. Company products, India connections, founder roles, and reviewed campus affiliations have source links. Curated tags support matching. A hiring claim requires dated evidence.
 
 ## Optional Cloudflare integration
 

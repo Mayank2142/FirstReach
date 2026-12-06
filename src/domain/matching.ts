@@ -71,6 +71,31 @@ export const contextReason = (product: Evidence): Reason => ({
   field: null, evidence: product, points: 0,
 });
 
+export const vitCampusNames: Readonly<Record<string, string>> = {
+  "vit-vellore": "VIT Vellore",
+  "vit-chennai": "VIT Chennai",
+  "vit-ap": "VIT-AP",
+  "vit-bhopal": "VIT Bhopal",
+  vit: "VIT · campus unspecified",
+};
+
+function isVitAffiliation(item: Evidence): boolean {
+  return item.kind === "affiliation" && item.affiliationKind === "school" &&
+    Object.hasOwn(vitCampusNames, item.affiliationId);
+}
+
+export function vitCampusMatches(matches: Match[]): Match[] {
+  return matches.flatMap((match) => {
+    const evidence = match.evidence.find(isVitAffiliation);
+    if (!evidence) return [];
+    const reason: Reason = {
+      kind: "shared_school", label: vitCampusNames[evidence.affiliationId], description: evidence.fact,
+      field: null, evidence, points: 0,
+    };
+    return [{ ...match, reasons: [reason, ...match.reasons.filter((item) => item.evidence.id !== evidence.id)] }];
+  });
+}
+
 export function rankFounders(catalog: Catalog, profile: Profile, today = new Date()): Match[] {
   const projects = profile.project.trim() ? topics(profile.projectTopics, catalog) : new Set<string>();
   const skills = topics(profile.skills, catalog);
@@ -89,15 +114,17 @@ export function rankFounders(catalog: Catalog, profile: Profile, today = new Dat
     const product = evidence.find((item) => item.kind === "product")!;
     const roleFact = evidence.find((item) => item.kind === "role")!;
     const reasons: Reason[] = [];
-    const shared = evidence.find((item) => item.kind === "affiliation" && item.affiliationKind && item.affiliationId &&
+    const exactAffiliation = evidence.find((item) => item.kind === "affiliation" && item.affiliationKind &&
       affiliations[item.affiliationKind].has(item.affiliationId));
+    const relatedVitSchool = !exactAffiliation && affiliations.school.has("vit") ? evidence.find(isVitAffiliation) : undefined;
+    const shared = exactAffiliation ?? relatedVitSchool;
     if (shared?.affiliationKind) {
       const field = shared.affiliationKind;
       reasons.push({
         kind: field === "school" ? "shared_school" : "shared_employer",
-        label: field === "school" ? "Shared school" : "Shared employer",
+        label: relatedVitSchool ? "VIT connection" : field === "school" ? "Shared school" : "Shared employer",
         description: shared.fact, field, evidence: shared, points: 35,
-        profileValue: affiliations[field].get(shared.affiliationId!),
+        profileValue: affiliations[field].get(shared.affiliationId) ?? affiliations.school.get("vit"),
       });
     }
     if (overlaps(product, projects, catalog)) {

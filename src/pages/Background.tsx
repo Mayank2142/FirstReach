@@ -3,6 +3,7 @@ import type { Catalog } from "../domain/catalog";
 import { emptyProfile, samples, type Profile } from "../domain/matching";
 import { profileFieldLimits } from "../services/resume";
 import { ResumeImport } from "../ui/ResumeImport";
+import { Link } from "../ui/navigation";
 
 const fields: { key: keyof Profile; label: string; placeholder: string; required?: boolean; rows?: number }[] = [
   { key: "name", label: "Your name", placeholder: "e.g. Aarav Rao", required: true },
@@ -39,7 +40,7 @@ export function Background({ profile, catalog, onConfirm }: {
         <p>See how your projects, skills, or education connect to what founders are building.</p>
         <div className="sample-actions">
           <button className="button primary" type="button" onClick={() => onConfirm(samples.engineering)}>Try a sample</button>
-          <button className="button text-button" type="button" onClick={() => onConfirm(samples.campus)}>Try a campus match</button>
+          <Link className="button text-button" to="/matches/campus">Try a campus match</Link>
         </div>
       </div>
       <aside className="preview" aria-label="Example match">

@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "d607e1c2f244ee69",
+  "catalogVersion": "e65e42c4c5cf7171",
   "companies": [
     {
       "id": "thinkerbell",
@@ -105,6 +105,139 @@
       "domain": "juspay.io",
       "url": "https://juspay.io/",
       "sector": "Fintech"
+    },
+    {
+      "id": "insidefpv",
+      "name": "insideFPV",
+      "domain": "insidefpv.com",
+      "url": "https://insidefpv.com/",
+      "sector": "Drone technology"
+    },
+    {
+      "id": "alfaleus",
+      "name": "Alfaleus Technology",
+      "domain": "alfaleus.com",
+      "url": "https://alfaleus.com/",
+      "sector": "Medtech"
+    },
+    {
+      "id": "janitri",
+      "name": "Janitri",
+      "domain": "janitri.in",
+      "url": "https://www.janitri.in/",
+      "sector": "Maternal health"
+    },
+    {
+      "id": "roboverse",
+      "name": "Roboverse",
+      "domain": "roboverse.in",
+      "url": "https://www.roboverse.in/",
+      "sector": "Educational robotics"
+    },
+    {
+      "id": "oyelabs",
+      "name": "Oyelabs",
+      "domain": "oyelabs.com",
+      "url": "https://oyelabs.com/",
+      "sector": "Software development"
+    },
+    {
+      "id": "mechonyx",
+      "name": "Mechonyx Automation",
+      "domain": "mechonyx.com",
+      "url": "https://www.mechonyx.com/",
+      "sector": "Robotics and automation"
+    },
+    {
+      "id": "truckjee",
+      "name": "TruckJee",
+      "domain": "truckjee.com",
+      "url": "https://truckjee.com/",
+      "sector": "Transport logistics"
+    },
+    {
+      "id": "qim-labs",
+      "name": "QIM Labs",
+      "domain": "qimlabs.com",
+      "url": "https://qimlabs.com/",
+      "sector": "Quantum technology"
+    },
+    {
+      "id": "inflynx",
+      "name": "Inflynx Technologies",
+      "domain": "inflynxtechnologies.com",
+      "url": "https://www.inflynxtechnologies.com/",
+      "sector": "Enterprise software"
+    },
+    {
+      "id": "veayos",
+      "name": "VEAYOS",
+      "domain": "veayos.com",
+      "url": "https://veayos.com/",
+      "sector": "Healthcare software"
+    },
+    {
+      "id": "digii",
+      "name": "Digii",
+      "domain": "digiicampus.com",
+      "url": "https://digiicampus.com/",
+      "sector": "Education software"
+    },
+    {
+      "id": "kyvor",
+      "name": "Kyvor Genomics",
+      "domain": "kyvorgenomics.com",
+      "url": "https://kyvorgenomics.com/",
+      "sector": "Genomics"
+    },
+    {
+      "id": "ashva",
+      "name": "Ashva Wearable",
+      "domain": "ashvaweartech.com",
+      "url": "https://ashvaweartech.com/",
+      "sector": "Physiotherapy devices"
+    },
+    {
+      "id": "accio",
+      "name": "Accio Robotics",
+      "domain": "acciorobotics.com",
+      "url": "https://acciorobotics.com/",
+      "sector": "Warehouse robotics"
+    },
+    {
+      "id": "scispace",
+      "name": "SciSpace",
+      "domain": "scispace.com",
+      "url": "https://scispace.com/",
+      "sector": "Research software"
+    },
+    {
+      "id": "cashify",
+      "name": "Cashify",
+      "domain": "cashify.in",
+      "url": "https://www.cashify.in/",
+      "sector": "Electronics recommerce"
+    },
+    {
+      "id": "squadstack",
+      "name": "SquadStack",
+      "domain": "squadstack.ai",
+      "url": "https://www.squadstack.ai/",
+      "sector": "Sales software"
+    },
+    {
+      "id": "speakx",
+      "name": "SpeakX",
+      "domain": "speakx.ai",
+      "url": "https://speakx.ai/",
+      "sector": "Language learning"
+    },
+    {
+      "id": "phyllo",
+      "name": "Phyllo",
+      "domain": "getphyllo.com",
+      "url": "https://www.getphyllo.com/",
+      "sector": "Creator economy infrastructure"
     }
   ],
   "founders": [
@@ -251,6 +384,150 @@
       "companyId": "juspay",
       "name": "Vimal Kumar",
       "title": "Founder and CEO"
+    },
+    {
+      "id": "arth-chowdhary",
+      "companyId": "insidefpv",
+      "name": "Arth Chowdhary",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "oshi-kumari",
+      "companyId": "insidefpv",
+      "name": "Oshi Kumari",
+      "title": "Co-founder"
+    },
+    {
+      "id": "deyvant-bhardwaj",
+      "companyId": "insidefpv",
+      "name": "Deyvant Bhardwaj",
+      "title": "Co-founder"
+    },
+    {
+      "id": "sandal-kotawala",
+      "companyId": "alfaleus",
+      "name": "Sandal Kotawala",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "arun-agarwal",
+      "companyId": "janitri",
+      "name": "Arun Agarwal",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "tanay-agrawal",
+      "companyId": "roboverse",
+      "name": "Tanay Agrawal",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "anuraag-jain",
+      "companyId": "oyelabs",
+      "name": "Anuraag Jain",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "guru-prasad-u",
+      "companyId": "mechonyx",
+      "name": "Guru Prasad U",
+      "title": "Founder"
+    },
+    {
+      "id": "younus-farveaz",
+      "companyId": "truckjee",
+      "name": "Younus Farveaz",
+      "title": "Founder"
+    },
+    {
+      "id": "narendra-vanjarapu",
+      "companyId": "qim-labs",
+      "name": "N M S R Narendra Vanjarapu",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "ravi-shankar-inflynx",
+      "companyId": "inflynx",
+      "name": "Ravi Shankar",
+      "title": "Co-founder"
+    },
+    {
+      "id": "matrupriya-dibyanshu-panda",
+      "companyId": "inflynx",
+      "name": "Matrupriya Dibyanshu Panda",
+      "title": "Co-founder"
+    },
+    {
+      "id": "ved-dixit",
+      "companyId": "veayos",
+      "name": "Ved Dixit",
+      "title": "Founder"
+    },
+    {
+      "id": "hemant-sahal",
+      "companyId": "digii",
+      "name": "Hemant Sahal",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "abilesh-malli-gunasekar",
+      "companyId": "kyvor",
+      "name": "Abilesh Malli Gunasekar",
+      "title": "Founder"
+    },
+    {
+      "id": "anmol-saxena",
+      "companyId": "ashva",
+      "name": "Anmol Saxena",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "pranav-srinivasan",
+      "companyId": "accio",
+      "name": "Pranav Srinivasan",
+      "title": "Co-founder"
+    },
+    {
+      "id": "tuhin-sharma",
+      "companyId": "accio",
+      "name": "Tuhin Sharma",
+      "title": "Co-founder"
+    },
+    {
+      "id": "saikiran-chandha",
+      "companyId": "scispace",
+      "name": "Saikiran Chandha",
+      "title": "Co-founder"
+    },
+    {
+      "id": "siddhant-dhingra",
+      "companyId": "cashify",
+      "name": "Siddhant Dhingra",
+      "title": "Co-founder"
+    },
+    {
+      "id": "apurv-agrawal",
+      "companyId": "squadstack",
+      "name": "Apurv Agrawal",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "arpit-mittal",
+      "companyId": "speakx",
+      "name": "Arpit Mittal",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "akhil-bhiwal",
+      "companyId": "phyllo",
+      "name": "Akhil Bhiwal",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "mohit-kumar-phyllo",
+      "companyId": "phyllo",
+      "name": "Mohit Kumar",
+      "title": "Co-founder"
     }
   ],
   "evidence": [
@@ -1122,6 +1399,1200 @@
       "affiliationKind": "school",
       "affiliationId": "iit-roorkee",
       "publishedOn": ""
+    },
+    {
+      "id": "insidefpv-product",
+      "subject": "company",
+      "entityId": "insidefpv",
+      "kind": "product",
+      "fact": "insideFPV designs and manufactures drones.",
+      "tags": [
+        "drones",
+        "hardware",
+        "robotics"
+      ],
+      "url": "https://insidefpv.com/pages/about-us",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "insidefpv-india",
+      "subject": "company",
+      "entityId": "insidefpv",
+      "kind": "india",
+      "fact": "VIT reported that insideFPV was incubated through its technology business incubator.",
+      "tags": [],
+      "url": "https://blogs.vit.ac.in/made-in-india-drones-for-defence-and-other-industries/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arth-chowdhary-role",
+      "subject": "founder",
+      "entityId": "arth-chowdhary",
+      "kind": "role",
+      "fact": "Arth Chowdhary is co-founder and ceo of insideFPV.",
+      "tags": [],
+      "url": "https://insidefpv.com/blogs/blogs/insidefpv-raises-6-cr-rupees-build-combat-ready-drones",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arth-chowdhary-campus",
+      "subject": "founder",
+      "entityId": "arth-chowdhary",
+      "kind": "affiliation",
+      "fact": "VIT Vellore identifies Arth Chowdhary as a VIT student who co-founded insideFPV.",
+      "tags": [],
+      "url": "https://vit.ac.in/files/sustainability-initiatives/SDG-Report/SDG-8-Decent-Work-and-Economic-Growth.pdf#page=10",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "oshi-kumari-role",
+      "subject": "founder",
+      "entityId": "oshi-kumari",
+      "kind": "role",
+      "fact": "Oshi Kumari is co-founder of insideFPV.",
+      "tags": [],
+      "url": "https://insidefpv.com/blogs/blogs/insidefpv-raises-6-cr-rupees-build-combat-ready-drones",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "oshi-kumari-campus",
+      "subject": "founder",
+      "entityId": "oshi-kumari",
+      "kind": "affiliation",
+      "fact": "VIT Vellore identifies Oshi Kumari as a VIT student who co-founded insideFPV.",
+      "tags": [],
+      "url": "https://vit.ac.in/files/sustainability-initiatives/SDG-Report/SDG-8-Decent-Work-and-Economic-Growth.pdf#page=10",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "deyvant-bhardwaj-role",
+      "subject": "founder",
+      "entityId": "deyvant-bhardwaj",
+      "kind": "role",
+      "fact": "Deyvant Bhardwaj is co-founder of insideFPV.",
+      "tags": [],
+      "url": "https://insidefpv.com/blogs/blogs/insidefpv-raises-6-cr-rupees-build-combat-ready-drones",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "deyvant-bhardwaj-campus",
+      "subject": "founder",
+      "entityId": "deyvant-bhardwaj",
+      "kind": "affiliation",
+      "fact": "VIT Vellore identifies Deyvant Bhardwaj as a VIT student who co-founded insideFPV.",
+      "tags": [],
+      "url": "https://vit.ac.in/files/sustainability-initiatives/SDG-Report/SDG-8-Decent-Work-and-Economic-Growth.pdf#page=10",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "alfaleus-product",
+      "subject": "company",
+      "entityId": "alfaleus",
+      "kind": "product",
+      "fact": "Alfaleus develops portable tools for testing visual fields in eye care.",
+      "tags": [
+        "medtech",
+        "ophthalmology",
+        "medical devices"
+      ],
+      "url": "https://birac.nic.in/webcontent/birac_exhibitor_directory.pdf#page=51",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "alfaleus-india",
+      "subject": "company",
+      "entityId": "alfaleus",
+      "kind": "india",
+      "fact": "BIRAC profiles Alfaleus as an Indian medical technology startup.",
+      "tags": [],
+      "url": "https://birac.nic.in/webcontent/birac_exhibitor_directory.pdf#page=51",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sandal-kotawala-role",
+      "subject": "founder",
+      "entityId": "sandal-kotawala",
+      "kind": "role",
+      "fact": "Sandal Kotawala is founder and ceo of Alfaleus Technology.",
+      "tags": [],
+      "url": "https://www.vitap.ac.in/allschools/vsb",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sandal-kotawala-campus",
+      "subject": "founder",
+      "entityId": "sandal-kotawala",
+      "kind": "affiliation",
+      "fact": "VIT reports that Sandal Kotawala studied electrical engineering at its Vellore campus.",
+      "tags": [],
+      "url": "https://blogs.vit.ac.in/a-self-confessed-geek-who-found-his-calling-at-vit/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "janitri-product",
+      "subject": "company",
+      "entityId": "janitri",
+      "kind": "product",
+      "fact": "Janitri builds devices and software to monitor maternal and fetal vital signs.",
+      "tags": [
+        "medtech",
+        "medical devices",
+        "healthcare"
+      ],
+      "url": "https://www.janitri.in/company/about-us",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "janitri-india",
+      "subject": "company",
+      "entityId": "janitri",
+      "kind": "india",
+      "fact": "VIT identifies Janitri as a Bengaluru venture.",
+      "tags": [],
+      "url": "https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arun-agarwal-role",
+      "subject": "founder",
+      "entityId": "arun-agarwal",
+      "kind": "role",
+      "fact": "Arun Agarwal is founder and ceo of Janitri.",
+      "tags": [],
+      "url": "https://www.janitri.in/company/about-us",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arun-agarwal-campus",
+      "subject": "founder",
+      "entityId": "arun-agarwal",
+      "kind": "affiliation",
+      "fact": "YourStory identifies Arun Agarwal as a VIT Vellore student entrepreneur.",
+      "tags": [],
+      "url": "https://yourstory.com/2011/02/student-entrepreneurs-shining-at-kairos-global-summit-2011",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "roboverse-product",
+      "subject": "company",
+      "entityId": "roboverse",
+      "kind": "product",
+      "fact": "Roboverse supplies components for students building robotics projects.",
+      "tags": [
+        "robotics",
+        "hardware",
+        "education"
+      ],
+      "url": "https://www.roboverse.in/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "roboverse-india",
+      "subject": "company",
+      "entityId": "roboverse",
+      "kind": "india",
+      "fact": "VIT profiles Roboverse in its alumni newsletter.",
+      "tags": [],
+      "url": "https://vit.ac.in/wp-content/uploads/2025/03/EEE_ELECTRICA_2024.pdf#page=40",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "tanay-agrawal-role",
+      "subject": "founder",
+      "entityId": "tanay-agrawal",
+      "kind": "role",
+      "fact": "Tanay Agrawal is founder and ceo of Roboverse.",
+      "tags": [],
+      "url": "https://vit.ac.in/wp-content/uploads/2025/03/EEE_ELECTRICA_2024.pdf#page=40",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "tanay-agrawal-campus",
+      "subject": "founder",
+      "entityId": "tanay-agrawal",
+      "kind": "affiliation",
+      "fact": "VIT lists Tanay Agrawal as a Vellore campus electrical and electronics engineering alumnus.",
+      "tags": [],
+      "url": "https://vit.ac.in/wp-content/uploads/2025/03/EEE_ELECTRICA_2024.pdf#page=40",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "oyelabs-product",
+      "subject": "company",
+      "entityId": "oyelabs",
+      "kind": "product",
+      "fact": "Oyelabs develops software for marketplaces and delivery businesses.",
+      "tags": [
+        "software development",
+        "marketplaces",
+        "ecommerce"
+      ],
+      "url": "https://oyelabs.com/about/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "oyelabs-india",
+      "subject": "company",
+      "entityId": "oyelabs",
+      "kind": "india",
+      "fact": "VIT Chennai lists Oyelabs among its alumni-led ventures in India.",
+      "tags": [],
+      "url": "https://uatcc.vit.ac.in/computer-science-engineering-chennai/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "anuraag-jain-role",
+      "subject": "founder",
+      "entityId": "anuraag-jain",
+      "kind": "role",
+      "fact": "Anuraag Jain is founder and ceo of Oyelabs.",
+      "tags": [],
+      "url": "https://oyelabs.com/anuraag-jain/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "anuraag-jain-campus",
+      "subject": "founder",
+      "entityId": "anuraag-jain",
+      "kind": "affiliation",
+      "fact": "VIT Chennai lists Oyelabs founder Anuraag Jain among its computer science alumni.",
+      "tags": [],
+      "url": "https://uatcc.vit.ac.in/computer-science-engineering-chennai/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-chennai",
+      "publishedOn": ""
+    },
+    {
+      "id": "mechonyx-product",
+      "subject": "company",
+      "entityId": "mechonyx",
+      "kind": "product",
+      "fact": "Mechonyx builds autonomous material-handling robots and automation systems.",
+      "tags": [
+        "robotics",
+        "automation",
+        "hardware"
+      ],
+      "url": "https://www.mechonyx.com/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "mechonyx-india",
+      "subject": "company",
+      "entityId": "mechonyx",
+      "kind": "india",
+      "fact": "VIT Chennai lists Mechonyx among its incubated alumni ventures.",
+      "tags": [],
+      "url": "https://chennai.vit.ac.in/innovation-and-entrepreneurship/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "guru-prasad-u-role",
+      "subject": "founder",
+      "entityId": "guru-prasad-u",
+      "kind": "role",
+      "fact": "Guru Prasad U is founder of Mechonyx Automation.",
+      "tags": [],
+      "url": "https://chennai.vit.ac.in/files/Annual%20Report%202023-24.pdf#page=42",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "guru-prasad-u-campus",
+      "subject": "founder",
+      "entityId": "guru-prasad-u",
+      "kind": "affiliation",
+      "fact": "VIT Chennai lists Mechonyx as an alumni venture founded by Guru Prasad U.",
+      "tags": [],
+      "url": "https://chennai.vit.ac.in/innovation-and-entrepreneurship/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-chennai",
+      "publishedOn": ""
+    },
+    {
+      "id": "truckjee-product",
+      "subject": "company",
+      "entityId": "truckjee",
+      "kind": "product",
+      "fact": "TruckJee connects shippers with trucks they can hire online.",
+      "tags": [
+        "logistics",
+        "marketplaces",
+        "transport"
+      ],
+      "url": "https://truckjee.com/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "truckjee-india",
+      "subject": "company",
+      "entityId": "truckjee",
+      "kind": "india",
+      "fact": "TruckJee lists its head office in Chennai.",
+      "tags": [],
+      "url": "https://truckjee.com/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "younus-farveaz-role",
+      "subject": "founder",
+      "entityId": "younus-farveaz",
+      "kind": "role",
+      "fact": "Younus Farveaz is founder of TruckJee.",
+      "tags": [],
+      "url": "https://uatcc.vit.ac.in/computer-science-engineering-chennai/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "younus-farveaz-campus",
+      "subject": "founder",
+      "entityId": "younus-farveaz",
+      "kind": "affiliation",
+      "fact": "VIT Chennai lists Younus Farveaz as an alumni entrepreneur and the founder of TruckJee.",
+      "tags": [],
+      "url": "https://uatcc.vit.ac.in/computer-science-engineering-chennai/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-chennai",
+      "publishedOn": ""
+    },
+    {
+      "id": "qim-labs-product",
+      "subject": "company",
+      "entityId": "qim-labs",
+      "kind": "product",
+      "fact": "QIM Labs develops electronics and control systems for quantum hardware.",
+      "tags": [
+        "quantum computing",
+        "hardware",
+        "research"
+      ],
+      "url": "https://qimlabs.com/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "qim-labs-india",
+      "subject": "company",
+      "entityId": "qim-labs",
+      "kind": "india",
+      "fact": "QIM Labs describes work with IIT Hyderabad researchers and quantum technology development in India.",
+      "tags": [],
+      "url": "https://qimlabs.com/subpages/company/team",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "narendra-vanjarapu-role",
+      "subject": "founder",
+      "entityId": "narendra-vanjarapu",
+      "kind": "role",
+      "fact": "N M S R Narendra Vanjarapu is co-founder and ceo of QIM Labs.",
+      "tags": [],
+      "url": "https://qimlabs.com/subpages/company/team",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "narendra-vanjarapu-campus",
+      "subject": "founder",
+      "entityId": "narendra-vanjarapu",
+      "kind": "affiliation",
+      "fact": "VIT-AP University identifies Narendra Vanjarapu as an alumnus and co-founder of QIM Labs.",
+      "tags": [],
+      "url": "https://alumni.vitap.ac.in/newsroom/news/Developing-Quantum-Integrated-Systems-From-Hardware-to-Applications.dz",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-ap",
+      "publishedOn": ""
+    },
+    {
+      "id": "inflynx-product",
+      "subject": "company",
+      "entityId": "inflynx",
+      "kind": "product",
+      "fact": "Inflynx develops software including Xalora, its automation platform.",
+      "tags": [
+        "software development",
+        "automation",
+        "developer tools"
+      ],
+      "url": "https://www.inflynxtechnologies.com/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "inflynx-india",
+      "subject": "company",
+      "entityId": "inflynx",
+      "kind": "india",
+      "fact": "Inflynx presented software products through the VIT Bhopal student showcase in Bengaluru.",
+      "tags": [],
+      "url": "https://www.passionateinmarketing.com/vit-bhopal-universitys-student-built-drone-rocketry-and-ai-ventures-take-the-stage-at-didac-skills-2026/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ravi-shankar-inflynx-role",
+      "subject": "founder",
+      "entityId": "ravi-shankar-inflynx",
+      "kind": "role",
+      "fact": "Ravi Shankar is co-founder of Inflynx Technologies.",
+      "tags": [],
+      "url": "https://www.passionateinmarketing.com/vit-bhopal-universitys-student-built-drone-rocketry-and-ai-ventures-take-the-stage-at-didac-skills-2026/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ravi-shankar-inflynx-campus",
+      "subject": "founder",
+      "entityId": "ravi-shankar-inflynx",
+      "kind": "affiliation",
+      "fact": "DIDAC Skills coverage identifies Ravi Shankar as a VIT Bhopal student founder of Inflynx Technologies.",
+      "tags": [],
+      "url": "https://www.passionateinmarketing.com/vit-bhopal-universitys-student-built-drone-rocketry-and-ai-ventures-take-the-stage-at-didac-skills-2026/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-bhopal",
+      "publishedOn": ""
+    },
+    {
+      "id": "matrupriya-dibyanshu-panda-role",
+      "subject": "founder",
+      "entityId": "matrupriya-dibyanshu-panda",
+      "kind": "role",
+      "fact": "Matrupriya Dibyanshu Panda is co-founder of Inflynx Technologies.",
+      "tags": [],
+      "url": "https://www.passionateinmarketing.com/vit-bhopal-universitys-student-built-drone-rocketry-and-ai-ventures-take-the-stage-at-didac-skills-2026/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "matrupriya-dibyanshu-panda-campus",
+      "subject": "founder",
+      "entityId": "matrupriya-dibyanshu-panda",
+      "kind": "affiliation",
+      "fact": "DIDAC Skills coverage identifies Matrupriya Dibyanshu Panda as a VIT Bhopal student founder of Inflynx Technologies.",
+      "tags": [],
+      "url": "https://www.passionateinmarketing.com/vit-bhopal-universitys-student-built-drone-rocketry-and-ai-ventures-take-the-stage-at-didac-skills-2026/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-bhopal",
+      "publishedOn": ""
+    },
+    {
+      "id": "veayos-product",
+      "subject": "company",
+      "entityId": "veayos",
+      "kind": "product",
+      "fact": "VEAYOS builds software for hospital and clinic operations.",
+      "tags": [
+        "healthcare",
+        "healthcare software",
+        "workflow automation"
+      ],
+      "url": "https://veayos.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "veayos-india",
+      "subject": "company",
+      "entityId": "veayos",
+      "kind": "india",
+      "fact": "VEAYOS describes its team as building healthcare software in India.",
+      "tags": [],
+      "url": "https://veayos.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ved-dixit-role",
+      "subject": "founder",
+      "entityId": "ved-dixit",
+      "kind": "role",
+      "fact": "Ved Dixit is founder of VEAYOS.",
+      "tags": [],
+      "url": "https://www.passionateinmarketing.com/vit-bhopal-universitys-student-built-drone-rocketry-and-ai-ventures-take-the-stage-at-didac-skills-2026/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ved-dixit-campus",
+      "subject": "founder",
+      "entityId": "ved-dixit",
+      "kind": "affiliation",
+      "fact": "DIDAC Skills coverage names Ved Dixit as the VIT Bhopal student founder of VEAYOS.",
+      "tags": [],
+      "url": "https://www.passionateinmarketing.com/vit-bhopal-universitys-student-built-drone-rocketry-and-ai-ventures-take-the-stage-at-didac-skills-2026/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit-bhopal",
+      "publishedOn": ""
+    },
+    {
+      "id": "digii-product",
+      "subject": "company",
+      "entityId": "digii",
+      "kind": "product",
+      "fact": "Digii provides campus administration and learning software for higher education institutions.",
+      "tags": [
+        "education",
+        "campus management",
+        "saas"
+      ],
+      "url": "https://digiicampus.com/media-kit/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "digii-india",
+      "subject": "company",
+      "entityId": "digii",
+      "kind": "india",
+      "fact": "Digii identifies itself as a Bengaluru software company.",
+      "tags": [],
+      "url": "https://digiicampus.com/media-kit/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "hemant-sahal-role",
+      "subject": "founder",
+      "entityId": "hemant-sahal",
+      "kind": "role",
+      "fact": "Hemant Sahal is founder and ceo of Digii.",
+      "tags": [],
+      "url": "https://digiicampus.com/media-kit/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "hemant-sahal-campus",
+      "subject": "founder",
+      "entityId": "hemant-sahal",
+      "kind": "affiliation",
+      "fact": "VIT lists Hemant Sahal as a biotechnology alumnus from the class of 2011.",
+      "tags": [],
+      "url": "https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "kyvor-product",
+      "subject": "company",
+      "entityId": "kyvor",
+      "kind": "product",
+      "fact": "Kyvor develops genomic testing and interpretation services.",
+      "tags": [
+        "genomics",
+        "healthcare",
+        "diagnostics"
+      ],
+      "url": "https://www.kyvorgenomics.com/about.html",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "kyvor-india",
+      "subject": "company",
+      "entityId": "kyvor",
+      "kind": "india",
+      "fact": "Kyvor lists a Chennai office.",
+      "tags": [],
+      "url": "https://www.kyvorgenomics.com/about.html",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "abilesh-malli-gunasekar-role",
+      "subject": "founder",
+      "entityId": "abilesh-malli-gunasekar",
+      "kind": "role",
+      "fact": "Abilesh Malli Gunasekar is founder of Kyvor Genomics.",
+      "tags": [],
+      "url": "https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "abilesh-malli-gunasekar-campus",
+      "subject": "founder",
+      "entityId": "abilesh-malli-gunasekar",
+      "kind": "affiliation",
+      "fact": "VIT lists Abilesh Malli Gunasekar as a bioinformatics alumnus from the class of 2006.",
+      "tags": [],
+      "url": "https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "ashva-product",
+      "subject": "company",
+      "entityId": "ashva",
+      "kind": "product",
+      "fact": "Ashva makes movement-analysis devices for physiotherapists and orthopedic clinics.",
+      "tags": [
+        "medical devices",
+        "wearables",
+        "healthcare"
+      ],
+      "url": "https://ashvaweartech.com/about-us/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ashva-india",
+      "subject": "company",
+      "entityId": "ashva",
+      "kind": "india",
+      "fact": "VIT describes Ashva as a venture incubated through its technology business incubator.",
+      "tags": [],
+      "url": "https://blogs.vit.ac.in/fostering-innovation-from-a-tier-2-city/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "anmol-saxena-role",
+      "subject": "founder",
+      "entityId": "anmol-saxena",
+      "kind": "role",
+      "fact": "Anmol Saxena is founder and ceo of Ashva Wearable.",
+      "tags": [],
+      "url": "https://ashvaweartech.com/about-us/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "anmol-saxena-campus",
+      "subject": "founder",
+      "entityId": "anmol-saxena",
+      "kind": "affiliation",
+      "fact": "VIT's incubator newsletter identifies Anmol Saxena as a VIT alumna.",
+      "tags": [],
+      "url": "https://vittbi.com/wp-content/uploads/2025/07/VITTBI-Newsletter-July-25.pdf#page=7",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "accio-product",
+      "subject": "company",
+      "entityId": "accio",
+      "kind": "product",
+      "fact": "Accio builds warehouse robotics for picking and material handling.",
+      "tags": [
+        "robotics",
+        "logistics",
+        "automation"
+      ],
+      "url": "https://acciorobotics.com/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "accio-india",
+      "subject": "company",
+      "entityId": "accio",
+      "kind": "india",
+      "fact": "YourStory reports that Accio Robotics is based in Bengaluru.",
+      "tags": [],
+      "url": "https://yourstory.com/2021/03/startup-born-in-the-middle-of-pandemic-accio-robotics-100x-vc",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pranav-srinivasan-role",
+      "subject": "founder",
+      "entityId": "pranav-srinivasan",
+      "kind": "role",
+      "fact": "Pranav Srinivasan is co-founder of Accio Robotics.",
+      "tags": [],
+      "url": "https://acciorobotics.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pranav-srinivasan-campus",
+      "subject": "founder",
+      "entityId": "pranav-srinivasan",
+      "kind": "affiliation",
+      "fact": "VIT describes Pranav Srinivasan as a mechanical engineering graduate and co-founder of Accio Robotics.",
+      "tags": [],
+      "url": "https://blogs.vit.ac.in/finding-a-niche-and-doubling-down-on-the-product-accio-robotics-will-shortly-launch-an-autonomous-mobile-material-handling-robot/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "tuhin-sharma-role",
+      "subject": "founder",
+      "entityId": "tuhin-sharma",
+      "kind": "role",
+      "fact": "Tuhin Sharma is co-founder of Accio Robotics.",
+      "tags": [],
+      "url": "https://acciorobotics.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "tuhin-sharma-campus",
+      "subject": "founder",
+      "entityId": "tuhin-sharma",
+      "kind": "affiliation",
+      "fact": "VIT describes Tuhin Sharma as a mechanical engineering graduate and co-founder of Accio Robotics.",
+      "tags": [],
+      "url": "https://blogs.vit.ac.in/finding-a-niche-and-doubling-down-on-the-product-accio-robotics-will-shortly-launch-an-autonomous-mobile-material-handling-robot/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "scispace-product",
+      "subject": "company",
+      "entityId": "scispace",
+      "kind": "product",
+      "fact": "SciSpace provides tools for finding and reading academic papers.",
+      "tags": [
+        "research",
+        "education",
+        "academic search"
+      ],
+      "url": "https://scispace.com/t/about/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "scispace-india",
+      "subject": "company",
+      "entityId": "scispace",
+      "kind": "india",
+      "fact": "YourStory lists SciSpace's India base in Bengaluru.",
+      "tags": [],
+      "url": "https://yourstory.com/companies/scispace",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "saikiran-chandha-role",
+      "subject": "founder",
+      "entityId": "saikiran-chandha",
+      "kind": "role",
+      "fact": "Saikiran Chandha is co-founder of SciSpace.",
+      "tags": [],
+      "url": "https://scispace.com/resources/author/saikiran/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "saikiran-chandha-campus",
+      "subject": "founder",
+      "entityId": "saikiran-chandha",
+      "kind": "affiliation",
+      "fact": "VIT's School of Information Technology recognizes Saikiran Chandha as a software engineering alumnus and Typeset co-founder.",
+      "tags": [],
+      "url": "https://vit.ac.in/wp-content/uploads/2024/09/SCORE-NEWSLETTER-JAN-MARCH-2022.pdf#page=12",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "cashify-product",
+      "subject": "company",
+      "entityId": "cashify",
+      "kind": "product",
+      "fact": "Cashify buys, sells and refurbishes used electronics.",
+      "tags": [
+        "recommerce",
+        "marketplaces",
+        "electronics"
+      ],
+      "url": "https://www.cashify.in/about-us",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cashify-india",
+      "subject": "company",
+      "entityId": "cashify",
+      "kind": "india",
+      "fact": "Cashify's research covers its refurbished smartphone business in India.",
+      "tags": [],
+      "url": "https://www.cashify.in/white-papers/the-change-makers-2023",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "siddhant-dhingra-role",
+      "subject": "founder",
+      "entityId": "siddhant-dhingra",
+      "kind": "role",
+      "fact": "Siddhant Dhingra is co-founder of Cashify.",
+      "tags": [],
+      "url": "https://www.cashify.in/white-papers/the-change-makers-2023",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "siddhant-dhingra-campus",
+      "subject": "founder",
+      "entityId": "siddhant-dhingra",
+      "kind": "affiliation",
+      "fact": "The VIT Alumni Association names Cashify co-founder Siddhant Dhingra among its alumni founders.",
+      "tags": [],
+      "url": "https://www.linkedin.com/posts/vitaa1984_vitalumni-vitaa-entrepreneurship-activity-7447574294361972736-od8o",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "squadstack-product",
+      "subject": "company",
+      "entityId": "squadstack",
+      "kind": "product",
+      "fact": "SquadStack builds voice software and sales tools for consumer businesses.",
+      "tags": [
+        "sales",
+        "voice technology",
+        "automation"
+      ],
+      "url": "https://www.squadstack.ai/culture",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "squadstack-india",
+      "subject": "company",
+      "entityId": "squadstack",
+      "kind": "india",
+      "fact": "SquadStack describes building its platform around India's multilingual sales market.",
+      "tags": [],
+      "url": "https://www.squadstack.ai/culture",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "apurv-agrawal-role",
+      "subject": "founder",
+      "entityId": "apurv-agrawal",
+      "kind": "role",
+      "fact": "Apurv Agrawal is co-founder and ceo of SquadStack.",
+      "tags": [],
+      "url": "https://www.squadstack.ai/blog/squadstack-raises-140-cr-in-series-b-funding",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "apurv-agrawal-campus",
+      "subject": "founder",
+      "entityId": "apurv-agrawal",
+      "kind": "affiliation",
+      "fact": "The VIT Alumni Association names SquadStack co-founder Apurv Agrawal among its alumni founders.",
+      "tags": [],
+      "url": "https://www.linkedin.com/posts/vitaa1984_vitalumni-vitaa-entrepreneurship-activity-7447574294361972736-od8o",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "speakx-product",
+      "subject": "company",
+      "entityId": "speakx",
+      "kind": "product",
+      "fact": "SpeakX offers conversational practice for spoken English.",
+      "tags": [
+        "education",
+        "language learning",
+        "voice technology"
+      ],
+      "url": "https://business.speakx.ai/business/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "speakx-india",
+      "subject": "company",
+      "entityId": "speakx",
+      "kind": "india",
+      "fact": "SpeakX describes its English-learning product as developed in India.",
+      "tags": [],
+      "url": "https://business.speakx.ai/business/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arpit-mittal-role",
+      "subject": "founder",
+      "entityId": "arpit-mittal",
+      "kind": "role",
+      "fact": "Arpit Mittal is founder and ceo of SpeakX.",
+      "tags": [],
+      "url": "https://business.speakx.ai/business/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arpit-mittal-campus",
+      "subject": "founder",
+      "entityId": "arpit-mittal",
+      "kind": "affiliation",
+      "fact": "The VIT Alumni Association names SpeakX founder Arpit Mittal among its alumni founders.",
+      "tags": [],
+      "url": "https://www.linkedin.com/posts/vitaa1984_vitalumni-vitaa-entrepreneurship-activity-7447574294361972736-od8o",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "phyllo-product",
+      "subject": "company",
+      "entityId": "phyllo",
+      "kind": "product",
+      "fact": "Phyllo provides an API for retrieving creator data from online platforms.",
+      "tags": [
+        "apis",
+        "creator economy",
+        "developer tools"
+      ],
+      "url": "https://www.getphyllo.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "phyllo-india",
+      "subject": "company",
+      "entityId": "phyllo",
+      "kind": "india",
+      "fact": "Phyllo lists co-founder Akhil Bhiwal as a graduate of Vellore Institute of Technology.",
+      "tags": [],
+      "url": "https://www.getphyllo.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "akhil-bhiwal-role",
+      "subject": "founder",
+      "entityId": "akhil-bhiwal",
+      "kind": "role",
+      "fact": "Akhil Bhiwal is co-founder and ceo of Phyllo.",
+      "tags": [],
+      "url": "https://www.getphyllo.com/post/weve-raised-15m-to-transform-data-access-in-the-creator-economy-and-web3",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "akhil-bhiwal-campus",
+      "subject": "founder",
+      "entityId": "akhil-bhiwal",
+      "kind": "affiliation",
+      "fact": "Phyllo's team page lists Akhil Bhiwal as a VIT graduate.",
+      "tags": [],
+      "url": "https://www.getphyllo.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
+    },
+    {
+      "id": "mohit-kumar-phyllo-role",
+      "subject": "founder",
+      "entityId": "mohit-kumar-phyllo",
+      "kind": "role",
+      "fact": "Mohit Kumar is co-founder of Phyllo.",
+      "tags": [],
+      "url": "https://www.getphyllo.com/post/weve-raised-15m-to-transform-data-access-in-the-creator-economy-and-web3",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "mohit-kumar-phyllo-campus",
+      "subject": "founder",
+      "entityId": "mohit-kumar-phyllo",
+      "kind": "affiliation",
+      "fact": "The VIT Alumni Association names Phyllo co-founder Mohit Kumar among its alumni founders.",
+      "tags": [],
+      "url": "https://www.linkedin.com/posts/vitaa1984_vitalumni-vitaa-entrepreneurship-activity-7447574294361972736-od8o",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "vit",
+      "publishedOn": ""
     }
   ],
   "aliases": [
@@ -1209,6 +2680,161 @@
       "kind": "topic",
       "label": "Assistive tech",
       "canonical": "assistive technology"
+    },
+    {
+      "kind": "school",
+      "label": "VIT",
+      "canonical": "vit"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology",
+      "canonical": "vit"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Campus",
+      "canonical": "vit"
+    },
+    {
+      "kind": "school",
+      "label": "Any VIT campus",
+      "canonical": "vit"
+    },
+    {
+      "kind": "school",
+      "label": "VIT University",
+      "canonical": "vit"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology (VIT)",
+      "canonical": "vit"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Engineering College",
+      "canonical": "vit"
+    },
+    {
+      "kind": "school",
+      "label": "VIT, Vellore",
+      "canonical": "vit-vellore"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Vellore Campus",
+      "canonical": "vit-vellore"
+    },
+    {
+      "kind": "school",
+      "label": "VIT University Vellore",
+      "canonical": "vit-vellore"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology, Vellore",
+      "canonical": "vit-vellore"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology, Vellore, Tamil Nadu",
+      "canonical": "vit-vellore"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology (VIT), Vellore",
+      "canonical": "vit-vellore"
+    },
+    {
+      "kind": "school",
+      "label": "VIT, Chennai",
+      "canonical": "vit-chennai"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Chennai Campus",
+      "canonical": "vit-chennai"
+    },
+    {
+      "kind": "school",
+      "label": "VIT University Chennai",
+      "canonical": "vit-chennai"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology, Chennai",
+      "canonical": "vit-chennai"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology, Chennai, Tamil Nadu",
+      "canonical": "vit-chennai"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology (VIT), Chennai",
+      "canonical": "vit-chennai"
+    },
+    {
+      "kind": "school",
+      "label": "VIT-AP",
+      "canonical": "vit-ap"
+    },
+    {
+      "kind": "school",
+      "label": "VIT AP",
+      "canonical": "vit-ap"
+    },
+    {
+      "kind": "school",
+      "label": "VIT-AP University",
+      "canonical": "vit-ap"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Amaravati",
+      "canonical": "vit-ap"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Andhra Pradesh",
+      "canonical": "vit-ap"
+    },
+    {
+      "kind": "school",
+      "label": "VIT AP Campus",
+      "canonical": "vit-ap"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology, Andhra Pradesh",
+      "canonical": "vit-ap"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Bhopal",
+      "canonical": "vit-bhopal"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Bhopal University",
+      "canonical": "vit-bhopal"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Bhopal Campus",
+      "canonical": "vit-bhopal"
+    },
+    {
+      "kind": "school",
+      "label": "Vellore Institute of Technology, Bhopal",
+      "canonical": "vit-bhopal"
+    },
+    {
+      "kind": "school",
+      "label": "VIT Bhopal, Madhya Pradesh",
+      "canonical": "vit-bhopal"
     }
   ]
 }

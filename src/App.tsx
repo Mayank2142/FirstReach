@@ -1,22 +1,99 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { readCatalog, type Catalog } from "./domain/catalog";
-import { emptyProfile, rankFounders, type Profile } from "./domain/matching";
+import { emptyProfile, rankFounders, vitCampusMatches, type Profile } from "./domain/matching";
 import { captureDraft, createDraft, reviseDraft, type Draft } from "./domain/outreach";
 import { Background } from "./pages/Background";
-import { FounderDetail, Matches } from "./pages/Discovery";
+import { CampusMatches, FounderDetail, Matches } from "./pages/Discovery";
+import { Login } from "./pages/Login";
 import { DraftPage, Tracker } from "./pages/Outreach";
 import { getOwnerTestConfigured } from "./services/api";
-import { loadWorkspace, saveWorkspace } from "./storage/workspace";
+import { authErrorMessage, firebaseAuth } from "./services/auth";
+import { accountWorkspaceKey, loadWorkspace, saveWorkspace, workspaceKey } from "./storage/workspace";
 import { EmptyState, Link, Navigation } from "./ui/navigation";
 
 export function App() {
-  const [initialWorkspace] = useState(loadWorkspace);
+  const [user, setUser] = useState<User | null | undefined>(firebaseAuth ? undefined : null);
+  const [signingOut, setSigningOut] = useState(false);
+  const [sessionError, setSessionError] = useState("");
+  const [route, setRoute] = useState(window.location.pathname);
+
+  useEffect(() => {
+    if (firebaseAuth) return onAuthStateChanged(firebaseAuth, (session) => {
+      setUser(session);
+      if (session && window.location.pathname === "/login") {
+        window.history.replaceState({}, "", "/");
+        setRoute("/");
+        document.getElementById("main")?.focus({ preventScroll: true });
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    const onHistory = () => setRoute(window.location.pathname);
+    addEventListener("popstate", onHistory);
+    return () => removeEventListener("popstate", onHistory);
+  }, []);
+
+  function navigate(path: string) {
+    if (window.location.pathname !== path) window.history.pushState({}, "", path);
+    setRoute(path);
+    setSessionError("");
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => document.getElementById("main")?.focus({ preventScroll: true }));
+  }
+
+  async function signOutAccount() {
+    if (!firebaseAuth || signingOut) return;
+    setSigningOut(true);
+    try {
+      await signOut(firebaseAuth);
+      navigate("/");
+    } catch (error) {
+      setSessionError(authErrorMessage(error));
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  const storageKey = user ? accountWorkspaceKey(firebaseAuth?.app.options.projectId ?? "", user.uid) : workspaceKey;
+  const accountName = user?.email || user?.displayName || "Signed in";
+  const isMatchRoute = route === "/matches" || route.startsWith("/matches/campus") || /^\/(?:founders|drafts)\/[\w-]+$/.test(route);
+
+  return <Navigation.Provider value={navigate}>
+    <a href="#main" className="skip-link">Skip to content</a>
+    <header className="site-header">
+      <div className="header-inner">
+        <Link to="/" className="wordmark" aria-label="FirstReach home"><span aria-hidden="true" className="logo-mark">F</span>FirstReach</Link>
+        <nav aria-label="Main navigation">
+          <Link to="/" aria-current={route === "/" ? "page" : undefined}>Background</Link>
+          <Link to="/matches" aria-current={isMatchRoute ? "page" : undefined}>Matches</Link>
+          <Link to="/tracker" aria-current={route === "/tracker" ? "page" : undefined}>Tracker</Link>
+        </nav>
+        <div className="account-controls">
+          {user ? <>
+            <span className="account-identity" title={accountName}>{accountName}</span>
+            <button type="button" className="button secondary" disabled={signingOut} onClick={() => void signOutAccount()}>Sign out</button>
+          </> : user === null && route !== "/login" && <Link to="/login" className="button secondary">Sign in</Link>}
+        </div>
+      </div>
+    </header>
+    <main id="main" tabIndex={-1} className="shell">
+      {sessionError && <p className="notice error" role="alert">{sessionError}</p>}
+      {user === undefined ? <p role="status">Checking your session.</p>
+        : route === "/login" && !user ? <Login />
+        : <WorkspaceApp key={storageKey} storageKey={storageKey} route={route === "/login" ? "/" : route} navigate={navigate} />}
+    </main>
+  </Navigation.Provider>;
+}
+
+function WorkspaceApp({ storageKey, route, navigate }: { storageKey: string; route: string; navigate: (path: string) => void }) {
+  const [initialWorkspace] = useState(() => loadWorkspace(storageKey));
   const [workspace, setWorkspace] = useState(initialWorkspace.data);
   const [restricted, setRestricted] = useState(initialWorkspace.restricted);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [catalogState, setCatalogState] = useState<"loading" | "ready" | "error">("loading");
   const [ownerTestConfigured, setOwnerTestConfigured] = useState(false);
-  const [route, setRoute] = useState(window.location.pathname);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -31,19 +108,7 @@ export function App() {
     return () => controller.abort();
   }, []);
 
-  useEffect(() => { setRestricted(!saveWorkspace(workspace)); }, [workspace]);
-  useEffect(() => {
-    const onHistory = () => setRoute(window.location.pathname);
-    addEventListener("popstate", onHistory);
-    return () => removeEventListener("popstate", onHistory);
-  }, []);
-
-  function navigate(path: string) {
-    if (window.location.pathname !== path) window.history.pushState({}, "", path);
-    setRoute(path);
-    window.scrollTo(0, 0);
-    requestAnimationFrame(() => document.getElementById("main")?.focus({ preventScroll: true }));
-  }
+  useEffect(() => { setRestricted(!saveWorkspace(workspace, storageKey)); }, [workspace, storageKey]);
 
   function confirm(profile: Profile) {
     setWorkspace((previous) => ({ ...previous, profile }));
@@ -52,12 +117,14 @@ export function App() {
 
   const matches = useMemo(() => catalog ? rankFounders(catalog, workspace.profile ?? emptyProfile) : [],
     [catalog, workspace.profile]);
-  const founderId = route.match(/^\/founders\/([\w-]+)$/)?.[1];
+  const campusMatches = useMemo(() => vitCampusMatches(matches), [matches]);
+  const campusDetailId = route.match(/^\/matches\/campus\/([\w-]+)$/)?.[1];
+  const founderId = campusDetailId ?? route.match(/^\/founders\/([\w-]+)$/)?.[1];
   const draftId = route.match(/^\/drafts\/([\w-]+)$/)?.[1];
-  const match = matches.find((item) => item.founder.id === founderId);
+  const match = (campusDetailId ? campusMatches : matches).find((item) => item.founder.id === founderId);
   const draft = workspace.drafts.find((item) => item.id === draftId);
   const draftMatch = draft && matches.find((item) => item.founder.id === draft.founderId);
-  const isMatchRoute = route === "/matches" || Boolean(founderId) || Boolean(draftId);
+  const needsCatalog = route === "/matches" || route === "/matches/campus" || Boolean(founderId);
   let page: ReactNode;
 
   if (route === "/") page = <Background profile={workspace.profile} catalog={catalog} onConfirm={confirm} />;
@@ -75,14 +142,16 @@ export function App() {
       navigate("/tracker");
     }}
     onAttempt={(attempt) => setWorkspace((state) => ({ ...state, ownerAttempts: [attempt, ...state.ownerAttempts] }))} />;
-  else if ((route === "/matches" || founderId) && catalogState === "loading") {
+  else if (needsCatalog && catalogState === "loading") {
     page = <section className="panel content-panel" role="status">Loading founders…</section>;
-  } else if ((route === "/matches" || founderId) && catalogState === "error") {
+  } else if (needsCatalog && catalogState === "error") {
     page = <EmptyState title="The founder list couldn't load" action={<button className="button secondary" onClick={() => window.location.reload()}>Try again</button>}>
       You can still open your saved drafts in the tracker.
     </EmptyState>;
   } else if (route === "/matches") page = <Matches matches={matches} profile={workspace.profile} />;
+  else if (route === "/matches/campus") page = <CampusMatches matches={campusMatches} />;
   else if (match && catalog) page = <FounderDetail match={match} profile={workspace.profile}
+    backTo={campusDetailId ? "/matches/campus" : "/matches"}
     savedDraftId={workspace.drafts.find((item) => item.founderId === match.founder.id)?.id} onDraft={() => {
     if (!workspace.profile) return;
     const next: Draft = createDraft(match, workspace.profile, catalog.catalogVersion);
@@ -93,22 +162,8 @@ export function App() {
     Open a founder from the reviewed list to start a draft.
   </EmptyState>;
 
-  return <Navigation.Provider value={navigate}>
-    <a href="#main" className="skip-link">Skip to content</a>
-    <header className="site-header">
-      <div className="header-inner">
-        <Link to="/" className="wordmark" aria-label="FirstReach home"><span aria-hidden="true" className="logo-mark">F</span>FirstReach</Link>
-        <nav aria-label="Main navigation">
-          <Link to="/" aria-current={route === "/" ? "page" : undefined}>Background</Link>
-          <Link to="/matches" aria-current={isMatchRoute ? "page" : undefined}>Matches</Link>
-          <Link to="/tracker" aria-current={route === "/tracker" ? "page" : undefined}>Tracker</Link>
-        </nav>
-        <span className="workspace-label"><span aria-hidden="true" /> Local workspace</span>
-      </div>
-    </header>
-    <main id="main" tabIndex={-1} className="shell">
-      {restricted && <p className="notice error" role="status">Browser storage is blocked. Your changes may be lost after a refresh.</p>}
-      {page}
-    </main>
-  </Navigation.Provider>;
+  return <>
+    {restricted && <p className="notice error" role="status">Browser storage is blocked. Your changes may be lost after a refresh.</p>}
+    {page}
+  </>;
 }

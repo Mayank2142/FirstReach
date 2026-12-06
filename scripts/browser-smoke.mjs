@@ -85,11 +85,23 @@ try {
   await captureDemoFrame(desktop, "05-tracker");
 
   await desktop.getByRole("link", { name: "Background", exact: true }).click();
-  await desktop.getByRole("button", { name: "Try a campus match" }).click();
-  await firstMatch.getByText("Shared school", { exact: true }).waitFor();
-  assert.match(await firstMatch.innerText(), /Sanskriti Dawle/);
+  const savedName = await desktop.getByLabel("Your name *").inputValue();
+  await desktop.getByRole("link", { name: "Try a campus match" }).click();
+  await desktop.getByRole("heading", { name: "VIT founder matches" }).waitFor();
+  const campusCards = desktop.locator(".match-card");
+  assert.equal(await campusCards.count(), 24);
+  assert.equal(await campusCards.getByRole("link", { name: /VIT affiliation source/ }).count(), 24);
+  assert.equal(await campusCards.getByText("Sanskriti Dawle", { exact: true }).count(), 0);
+  await desktop.getByLabel("Campus", { exact: true }).selectOption("vit-chennai");
+  assert.equal(await campusCards.count(), 3);
+  const chennaiFounder = campusCards.filter({ hasText: "Anuraag Jain" });
+  await chennaiFounder.getByRole("link", { name: "View founder" }).click();
+  await desktop.getByRole("heading", { name: "Anuraag Jain", exact: true }).waitFor();
+  await desktop.getByRole("link", { name: /Back to matches/ }).click();
+  await desktop.getByRole("heading", { name: "VIT founder matches" }).waitFor();
 
   await desktop.getByRole("link", { name: "Background", exact: true }).click();
+  assert.equal(await desktop.getByLabel("Your name *").inputValue(), savedName);
   await desktop.getByLabel("Your name").fill("Local smoke tester");
   await desktop.getByLabel("School and campus").fill("BITS Pilani, Hyderabad Campus");
   await desktop.getByRole("button", { name: "Confirm and find matches" }).click();

@@ -10,9 +10,9 @@ Mapped's public site demonstrates résumé intake, ranked people, profile contex
 
 ## 2. Data sourcing
 
-The validated catalog includes **15 India-linked companies, 24 founders, and 57 evidence records**. Each company has product and India evidence, and each founder has a role source. The sources are company or founder pages, university pages, and reputable public profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
+The validated catalog includes **34 India-linked companies, 48 founders, and 143 evidence records**. Each company has product and India evidence, and each founder has a role source. The sources include company pages, university publications, and public founder profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
 
-The shared-school demonstration pairs a synthetic BITS Goa profile with a documented Thinkerbell Labs founder affiliation. The project-fit demonstration pairs a synthetic log-analysis project with SigNoz’s documented product. Verified affiliation data covers only a subset of the catalog. The current seed contains no dated hiring records. [BITS Pilani Goa](https://www.bits-pilani.ac.in/goa/ciie/) · [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
+The campus demonstration lists 24 founders with a VIT affiliation source and groups them by VIT Vellore, Chennai, VIT-AP, Bhopal, or VIT with the campus unspecified. The project-fit demonstration pairs a synthetic log-analysis project with SigNoz's documented product. [VIT alumni entrepreneurs](https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet) · [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
 
 ## 3. Email-finding method
 

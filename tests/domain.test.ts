@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import catalogJson from "../public/catalog/v1.json";
-import { readCatalog } from "../src/domain/catalog";
-import { emptyProfile, rankFounders, samples } from "../src/domain/matching";
+import { canonicalize, readCatalog } from "../src/domain/catalog";
+import { emptyProfile, rankFounders, samples, vitCampusMatches } from "../src/domain/matching";
 import { captureDraft, createDraft, reviseDraft, validationMessage } from "../src/domain/outreach";
 import { parseWorkspace } from "../src/storage/workspace";
 
@@ -10,8 +10,8 @@ const campusFounder = "sanskriti-dawle";
 
 describe("reviewed catalog", () => {
   it("ships the full reviewed seed and resolves every founder", () => {
-    expect(catalog.companies).toHaveLength(15);
-    expect(catalog.founders).toHaveLength(24);
+    expect(catalog.companies).toHaveLength(34);
+    expect(catalog.founders).toHaveLength(48);
     expect(() => readCatalog({ ...catalog, companies: catalog.companies.slice(1) })).toThrow("Unknown company");
   });
 
@@ -26,6 +26,28 @@ describe("reviewed catalog", () => {
 });
 
 describe("deterministic matches", () => {
+  it("lists only sourced VIT founders in the campus view, without a self-reported profile", () => {
+    const all = rankFounders(catalog, emptyProfile);
+    const vit = vitCampusMatches(all);
+    expect(vit).toHaveLength(24);
+    expect(vit.some(({ founder }) => founder.id === campusFounder)).toBe(false);
+    expect(new Set(vit.map(({ reasons }) => reasons[0].evidence.affiliationId))).toEqual(
+      new Set(["vit", "vit-vellore", "vit-chennai", "vit-ap", "vit-bhopal"]));
+    expect(vit.every(({ reasons }) => reasons[0].field === null && reasons[0].evidence.kind === "affiliation")).toBe(true);
+  });
+
+  it("recognizes VIT aliases and keeps an explicit Chennai match campus-specific", () => {
+    expect(canonicalize("VIT, Vellore", "school", catalog)).toBe("vit-vellore");
+    expect(canonicalize("Vellore Institute of Technology, Vellore, Tamil Nadu", "school", catalog)).toBe("vit-vellore");
+    expect(canonicalize("VIT Campus", "school", catalog)).toBe("vit");
+    const chennai = rankFounders(catalog, { ...emptyProfile, school: "VIT, Chennai" })
+      .filter(({ reasons }) => reasons.some(({ kind }) => kind === "shared_school"));
+    expect(chennai).toHaveLength(3);
+    expect(chennai.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-chennai")).toBe(true);
+    const acrossVIT = rankFounders(catalog, { ...emptyProfile, school: "VIT Campus" })
+      .filter(({ reasons }) => reasons.some(({ kind }) => kind === "shared_school"));
+    expect(acrossVIT).toHaveLength(24);
+  });
   it("matches the Goa campus exactly, including reviewed aliases", () => {
     const exact = rankFounders(catalog, { ...samples.campus, school: "BITS Goa" })[0];
     expect(exact.founder.id).toBe(campusFounder);

@@ -1,5 +1,6 @@
+import { useState } from "react";
 import type { Evidence } from "../domain/catalog";
-import { contextReason, type Match, type Profile } from "../domain/matching";
+import { contextReason, vitCampusNames, type Match, type Profile } from "../domain/matching";
 import { EmptyState, Link } from "../ui/navigation";
 
 const factLabels: Record<Evidence["kind"], string> = {
@@ -24,35 +25,67 @@ export function Matches({ matches, profile }: { matches: Match[]; profile: Profi
       <Link className="button secondary" to="/">Edit background</Link>
     </div>
     <div className="list-heading"><strong>{matches.length} founders</strong><span>Closest matches first</span></div>
-    {matches.length ? <div className="match-list">{matches.map((match) => {
+    <MatchList matches={matches} />
+  </>;
+}
+
+export function CampusMatches({ matches }: { matches: Match[] }) {
+  const [campus, setCampus] = useState("");
+  const available = new Set(matches.map((match) => match.reasons[0]?.evidence.affiliationId));
+  const visible = campus ? matches.filter((match) => match.reasons[0]?.evidence.affiliationId === campus) : matches;
+  return <>
+    <div className="page-heading">
+      <div><h1>VIT founder matches</h1><p>Founders with a sourced connection to VIT.</p></div>
+      <Link className="button secondary" to="/">Back to background</Link>
+    </div>
+    <div className="list-heading campus-filters">
+      <strong aria-live="polite">{visible.length} {visible.length === 1 ? "founder" : "founders"}</strong>
+      <label className="field"><span id="vit-campus-filter-label">Campus</span>
+        <select aria-labelledby="vit-campus-filter-label" value={campus} onChange={(event) => setCampus(event.target.value)}>
+          <option value="">All VIT campuses</option>
+          {Object.entries(vitCampusNames).filter(([id]) => available.has(id)).map(([id, label]) =>
+            <option value={id} key={id}>{label}</option>)}
+        </select>
+      </label>
+    </div>
+    <MatchList matches={visible} campus />
+  </>;
+}
+
+function MatchList({ matches, campus = false }: { matches: Match[]; campus?: boolean }) {
+  const basePath = campus ? "/matches/campus" : "/founders";
+  if (!matches.length) return <EmptyState title="No founders available">{campus
+    ? "There are no reviewed founders for this campus yet." : "Your profile is saved."}</EmptyState>;
+
+  return <div className="match-list">{matches.map((match) => {
       const reason = match.reasons[0];
+      const url = `${basePath}/${match.founder.id}`;
       return <article className="panel match-card" key={match.founder.id}>
         <div className="identity">
           <span className="avatar" aria-hidden="true">{initials(match.founder.name)}</span>
           <div>
-            <h2><Link to={`/founders/${match.founder.id}`}>{match.founder.name}</Link></h2>
+            <h2><Link to={url}>{match.founder.name}</Link></h2>
             <p>{match.founder.title} · {match.company.name}</p>
           </div>
         </div>
         <div className="match-reason">
           <span className={reason ? "pill" : "pill neutral"}>{reason?.label ?? "No clear match"}</span>
           <p>{reason?.description ?? match.product.fact}</p>
-          <SourceLink evidence={reason?.evidence ?? match.product} />
+          <SourceLink evidence={reason?.evidence ?? match.product} label={campus ? "VIT affiliation source" : undefined} />
         </div>
-        <Link to={`/founders/${match.founder.id}`} className="button secondary">View founder</Link>
+        <Link to={url} className="button secondary">View founder</Link>
       </article>;
-    })}</div> : <EmptyState title="No founders available">Your profile is saved.</EmptyState>}
-  </>;
+    })}</div>;
 }
 
-export function FounderDetail({ match, profile, savedDraftId, onDraft }: {
-  match: Match; profile: Profile | null; savedDraftId?: string; onDraft: () => void;
+export function FounderDetail({ match, profile, savedDraftId, onDraft, backTo = "/matches" }: {
+  match: Match; profile: Profile | null; savedDraftId?: string; onDraft: () => void; backTo?: string;
 }) {
   const reason = match.reasons[0] ?? contextReason(match.product);
   const role = match.evidence.find((item) => item.kind === "role")!;
   const details = match.evidence.filter((item) => item.id !== role.id && item.id !== match.product.id);
   return <>
-    <Link className="back-link" to="/matches">← Back to matches</Link>
+    <Link className="back-link" to={backTo}>← Back to matches</Link>
     <div className="page-heading">
       <div className="identity founder-identity">
         <span className="avatar avatar-large" aria-hidden="true">{initials(match.founder.name)}</span>
