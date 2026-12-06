@@ -71,7 +71,7 @@ export const contextReason = (product: Evidence): Reason => ({
   field: null, evidence: product, points: 0,
 });
 
-export const vitCampusNames: Readonly<Record<string, string>> = {
+const vitCampusNames: Readonly<Record<string, string>> = {
   "vit-vellore": "VIT Vellore",
   "vit-chennai": "VIT Chennai",
   "vit-ap": "VIT-AP",
@@ -84,12 +84,19 @@ function isVitAffiliation(item: Evidence): boolean {
     Object.hasOwn(vitCampusNames, item.affiliationId);
 }
 
-export function vitCampusMatches(matches: Match[]): Match[] {
+export function findCampusMatches(matches: Match[], catalog: Catalog, school: string): Match[] {
+  const schools = new Set(profileAffiliations(school).map((value) => canonicalize(value, "school", catalog)));
+  if (!schools.size) schools.add("vit");
+
   return matches.flatMap((match) => {
-    const evidence = match.evidence.find(isVitAffiliation);
+    const exactSchool = match.evidence.find((item) => item.kind === "affiliation" && item.affiliationKind === "school" &&
+      schools.has(item.affiliationId));
+    const evidence = exactSchool ?? (schools.has("vit") ? match.evidence.find(isVitAffiliation) : undefined);
     if (!evidence) return [];
+    const id = evidence.affiliationId;
+    const label = vitCampusNames[id] ?? catalog.aliases.find((alias) => alias.kind === "school" && alias.canonical === id)?.label ?? id;
     const reason: Reason = {
-      kind: "shared_school", label: vitCampusNames[evidence.affiliationId], description: evidence.fact,
+      kind: "shared_school", label, description: evidence.fact,
       field: null, evidence, points: 0,
     };
     return [{ ...match, reasons: [reason, ...match.reasons.filter((item) => item.evidence.id !== evidence.id)] }];

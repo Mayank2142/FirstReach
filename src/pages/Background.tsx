@@ -15,7 +15,7 @@ const fields: { key: keyof Profile; label: string; placeholder: string; required
 ];
 
 export function Background({ profile, catalog, onConfirm }: {
-  profile: Profile | null; catalog: Catalog | null; onConfirm: (profile: Profile) => void;
+  profile: Profile | null; catalog: Catalog | null; onConfirm: (profile: Profile, view?: "all" | "campus") => void;
 }) {
   const [form, setForm] = useState<Profile>(profile ?? emptyProfile);
   const [error, setError] = useState("");
@@ -23,14 +23,17 @@ export function Background({ profile, catalog, onConfirm }: {
     setForm((current) => ({ ...current, [key]: value }));
     setError("");
   };
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  function confirm(view: "all" | "campus") {
     const cleaned = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, value.trim()])) as unknown as Profile;
     if (!cleaned.name || ![cleaned.school, cleaned.employer, cleaned.project, cleaned.skills, cleaned.role, cleaned.sector].some(Boolean)) {
       setError("Enter your name and at least one detail to match on.");
       return;
     }
-    onConfirm(cleaned);
+    onConfirm(cleaned, view);
+  }
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    confirm("all");
   };
 
   return <>
@@ -40,7 +43,8 @@ export function Background({ profile, catalog, onConfirm }: {
         <p>See how your projects, skills, or education connect to what founders are building.</p>
         <div className="sample-actions">
           <button className="button primary" type="button" onClick={() => onConfirm(samples.engineering)}>Try a sample</button>
-          <Link className="button text-button" to="/matches/campus">Try a campus match</Link>
+          {form.school.trim() ? <button type="button" className="button text-button" onClick={() => confirm("campus")}>Try a campus match</button>
+            : <Link className="button text-button" to="/matches/campus">Try a campus match</Link>}
         </div>
       </div>
       <aside className="preview" aria-label="Example match">
@@ -83,7 +87,10 @@ export function Background({ profile, catalog, onConfirm }: {
         </div>
         {error && <p className="notice error" role="alert">{error}</p>}
         <div className="form-footer">
-          <button type="submit" className="button primary">Confirm and find matches</button>
+          <div className="sample-actions">
+            <button type="submit" className="button primary">Confirm and find matches</button>
+            {form.school.trim() && <button type="button" className="button secondary" onClick={() => confirm("campus")}>Find campus matches</button>}
+          </div>
           {catalog && <span>{catalog.companies.length} reviewed companies · {catalog.founders.length} founders</span>}
         </div>
       </form>

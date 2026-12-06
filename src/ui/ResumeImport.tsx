@@ -82,6 +82,12 @@ export function ResumeImport({ form, onApply }: { form: Profile; onApply: (value
     {(busy || message) && <p className="notice" role="status">{busy ? "Reading the PDF in your browser." : message}</p>}
     {values.length > 0 && <fieldset className="import-review">
       <legend>Suggested fields</legend>
+      <label className="check">
+        <input type="checkbox" checked={selected.length === values.length}
+          ref={(input) => { if (input) input.indeterminate = selected.length > 0 && selected.length < values.length; }}
+          onChange={(event) => setSelected(event.target.checked ? values.map(({ field }) => field) : [])} />
+        <span><strong>Select all fields</strong></span>
+      </label>
       {values.map(({ field, label, value }) => <label className="check" key={field}>
         <input type="checkbox" checked={selected.includes(field)} onChange={(event) => setSelected((previous) =>
           event.target.checked ? [...previous, field] : previous.filter((item) => item !== field))} />

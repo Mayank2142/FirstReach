@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Evidence } from "../domain/catalog";
-import { contextReason, vitCampusNames, type Match, type Profile } from "../domain/matching";
+import { contextReason, profileAffiliations, type Match, type Profile } from "../domain/matching";
 import { EmptyState, Link } from "../ui/navigation";
 
 const factLabels: Record<Evidence["kind"], string> = {
@@ -22,31 +22,38 @@ export function Matches({ matches, profile }: { matches: Match[]; profile: Profi
   return <>
     <div className="page-heading">
       <div><h1>Your founder matches</h1><p>Open a profile to see why it matched.</p></div>
-      <Link className="button secondary" to="/">Edit background</Link>
+      <div className="sample-actions">
+        {profile.school.trim() && <Link className="button primary" to="/matches/campus">View campus matches</Link>}
+        <Link className="button secondary" to="/">Edit background</Link>
+      </div>
     </div>
     <div className="list-heading"><strong>{matches.length} founders</strong><span>Closest matches first</span></div>
     <MatchList matches={matches} />
   </>;
 }
 
-export function CampusMatches({ matches }: { matches: Match[] }) {
+export function CampusMatches({ matches, school }: { matches: Match[]; school: string }) {
   const [campus, setCampus] = useState("");
-  const available = new Set(matches.map((match) => match.reasons[0]?.evidence.affiliationId));
+  const schools = profileAffiliations(school);
+  const available = new Map(matches.map(({ reasons: [reason] }) => [reason.evidence.affiliationId, reason.label]));
   const visible = campus ? matches.filter((match) => match.reasons[0]?.evidence.affiliationId === campus) : matches;
   return <>
     <div className="page-heading">
-      <div><h1>VIT founder matches</h1><p>Founders with a sourced connection to VIT.</p></div>
+      <div>
+        <h1>{schools.length ? "Your campus matches" : "VIT founder matches"}</h1>
+        <p>{schools.length ? `Showing reviewed affiliations for ${schools.join(" · ")}.` : "Founders with a sourced connection to VIT."}</p>
+      </div>
       <Link className="button secondary" to="/">Back to background</Link>
     </div>
     <div className="list-heading campus-filters">
       <strong aria-live="polite">{visible.length} {visible.length === 1 ? "founder" : "founders"}</strong>
-      <label className="field"><span id="vit-campus-filter-label">Campus</span>
-        <select aria-labelledby="vit-campus-filter-label" value={campus} onChange={(event) => setCampus(event.target.value)}>
-          <option value="">All VIT campuses</option>
-          {Object.entries(vitCampusNames).filter(([id]) => available.has(id)).map(([id, label]) =>
+      {available.size > 1 && <label className="field"><span id="campus-filter-label">Campus</span>
+        <select aria-labelledby="campus-filter-label" value={campus} onChange={(event) => setCampus(event.target.value)}>
+          <option value="">{schools.length ? "All matched campuses" : "All VIT campuses"}</option>
+          {[...available].sort(([, a], [, b]) => a.localeCompare(b)).map(([id, label]) =>
             <option value={id} key={id}>{label}</option>)}
         </select>
-      </label>
+      </label>}
     </div>
     <MatchList matches={visible} campus />
   </>;
@@ -71,7 +78,7 @@ function MatchList({ matches, campus = false }: { matches: Match[]; campus?: boo
         <div className="match-reason">
           <span className={reason ? "pill" : "pill neutral"}>{reason?.label ?? "No clear match"}</span>
           <p>{reason?.description ?? match.product.fact}</p>
-          <SourceLink evidence={reason?.evidence ?? match.product} label={campus ? "VIT affiliation source" : undefined} />
+          <SourceLink evidence={reason?.evidence ?? match.product} label={campus ? "Campus affiliation source" : undefined} />
         </div>
         <Link to={url} className="button secondary">View founder</Link>
       </article>;

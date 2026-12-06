@@ -90,7 +90,7 @@ try {
   await desktop.getByRole("heading", { name: "VIT founder matches" }).waitFor();
   const campusCards = desktop.locator(".match-card");
   assert.equal(await campusCards.count(), 24);
-  assert.equal(await campusCards.getByRole("link", { name: /VIT affiliation source/ }).count(), 24);
+  assert.equal(await campusCards.getByRole("link", { name: /Campus affiliation source/ }).count(), 24);
   assert.equal(await campusCards.getByText("Sanskriti Dawle", { exact: true }).count(), 0);
   await desktop.getByLabel("Campus", { exact: true }).selectOption("vit-chennai");
   assert.equal(await campusCards.count(), 3);
@@ -107,6 +107,9 @@ try {
   await desktop.getByRole("button", { name: "Confirm and find matches" }).click();
   await desktop.getByRole("heading", { name: "Your founder matches" }).waitFor();
   assert.equal(await desktop.getByText("Shared school", { exact: true }).count(), 0);
+  await desktop.getByRole("link", { name: "View campus matches" }).click();
+  await desktop.getByRole("heading", { name: "Your campus matches" }).waitFor();
+  await desktop.getByText("There are no reviewed founders for this campus yet.").waitFor();
   assert.deepEqual(pageErrors, []);
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -181,6 +184,27 @@ try {
   assert.match(await intake.getByLabel("Projects you've built").inputValue(), /Clean Air Dashboard[\s\S]*Bus Tracker/);
   assert.match(await intake.getByLabel("Project topics").inputValue(), /MapLibre/);
   assert.equal(await intake.getByLabel("Skills", { exact: true }).inputValue(), "Python, TypeScript, PostgreSQL, Redis");
+  await intake.getByRole("button", { name: "Clear résumé text" }).click();
+  const campusResume = "Name: Mira Shah\nSchool: VIT, Vellore\nSkills: TypeScript";
+  await intake.getByLabel("Paste résumé text").fill(campusResume);
+  await intake.getByRole("button", { name: "Suggest profile fields" }).click();
+  const suggested = intake.getByRole("group", { name: "Suggested fields" });
+  const selectAll = suggested.getByRole("checkbox", { name: "Select all fields" });
+  const copy = suggested.getByRole("button", { name: "Copy selected fields" });
+  assert.equal(await copy.isDisabled(), true);
+  await selectAll.check();
+  assert.equal(await suggested.locator('input[type="checkbox"]:not(:checked)').count(), 0);
+  await selectAll.uncheck();
+  assert.equal(await copy.isDisabled(), true);
+  await selectAll.check();
+  await copy.click();
+  assert.equal(await intake.getByLabel("Your name *").inputValue(), "Mira Shah");
+  assert.equal(await intake.getByLabel("School and campus").inputValue(), "VIT, Vellore");
+  assert.equal(await intake.getByLabel("Skills", { exact: true }).inputValue(), "TypeScript");
+  await intake.getByRole("button", { name: "Find campus matches" }).click();
+  await intake.getByRole("heading", { name: "Your campus matches" }).waitFor();
+  assert.equal(await intake.getByRole("link", { name: "Campus affiliation source" }).count(), 6);
+  assert.equal(await intake.locator(".match-card").getByText("VIT Vellore", { exact: true }).count(), 6);
   assert.deepEqual(outgoingRequests, []);
   if (process.env.PROOFR_SCREENSHOT) {
     await desktop.goto(base, { waitUntil: "networkidle" });

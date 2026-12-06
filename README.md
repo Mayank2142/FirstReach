@@ -10,11 +10,11 @@ Open PowerShell in the project folder and run the following with Node.js install
 node scripts/serve-preview.mjs
 ```
 
-Open the local preview and choose **Try a sample** for a SigNoz project match or **Try a campus match** to browse founders with a sourced VIT connection. The campus view starts with all 24 reviewed VIT founders and lets you filter by campus. Each founder card links to the affiliation source. [Local preview](http://127.0.0.1:4173)
+Open the local preview and choose **Try a sample** for a SigNoz project match. **Find campus matches** saves your background and shows every reviewed founder affiliated with a school or campus you entered. Each card links to the affiliation source. **Try a campus match** without a school entered opens the 24-founder VIT example. [Local preview](http://127.0.0.1:4173)
 
 Open a founder, review the source, edit a draft, select **Save test draft**, and try **Simulate reply**. Your profile and drafts stay in this browser.
 
-The Background page shows **Import résumé text or PDF** by default. Choose a PDF to see its extracted text and profile suggestions, or paste text and select **Suggest profile fields**. Review the suggested education, employers, projects, and skills, then copy the fields you want. The résumé stays in the browser.
+The Background page shows **Import résumé text or PDF** by default. Choose a PDF to see its extracted text and profile suggestions, or paste text and select **Suggest profile fields**. Pick individual fields or use **Select all fields**, then choose **Copy selected fields**. Selected suggestions replace their corresponding fields. The résumé stays in the browser.
 
 ## Sign in
 

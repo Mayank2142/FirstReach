@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { readCatalog, type Catalog } from "./domain/catalog";
-import { emptyProfile, rankFounders, vitCampusMatches, type Profile } from "./domain/matching";
+import { emptyProfile, findCampusMatches, rankFounders, type Profile } from "./domain/matching";
 import { captureDraft, createDraft, reviseDraft, type Draft } from "./domain/outreach";
 import { Background } from "./pages/Background";
 import { CampusMatches, FounderDetail, Matches } from "./pages/Discovery";
@@ -110,14 +110,15 @@ function WorkspaceApp({ storageKey, route, navigate }: { storageKey: string; rou
 
   useEffect(() => { setRestricted(!saveWorkspace(workspace, storageKey)); }, [workspace, storageKey]);
 
-  function confirm(profile: Profile) {
+  function confirm(profile: Profile, view: "all" | "campus" = "all") {
     setWorkspace((previous) => ({ ...previous, profile }));
-    navigate("/matches");
+    navigate(view === "campus" ? "/matches/campus" : "/matches");
   }
 
   const matches = useMemo(() => catalog ? rankFounders(catalog, workspace.profile ?? emptyProfile) : [],
     [catalog, workspace.profile]);
-  const campusMatches = useMemo(() => vitCampusMatches(matches), [matches]);
+  const school = workspace.profile?.school ?? "";
+  const campusMatches = useMemo(() => catalog ? findCampusMatches(matches, catalog, school) : [], [catalog, matches, school]);
   const campusDetailId = route.match(/^\/matches\/campus\/([\w-]+)$/)?.[1];
   const founderId = campusDetailId ?? route.match(/^\/founders\/([\w-]+)$/)?.[1];
   const draftId = route.match(/^\/drafts\/([\w-]+)$/)?.[1];
@@ -149,7 +150,7 @@ function WorkspaceApp({ storageKey, route, navigate }: { storageKey: string; rou
       You can still open your saved drafts in the tracker.
     </EmptyState>;
   } else if (route === "/matches") page = <Matches matches={matches} profile={workspace.profile} />;
-  else if (route === "/matches/campus") page = <CampusMatches matches={campusMatches} />;
+  else if (route === "/matches/campus") page = <CampusMatches matches={campusMatches} school={school} />;
   else if (match && catalog) page = <FounderDetail match={match} profile={workspace.profile}
     backTo={campusDetailId ? "/matches/campus" : "/matches"}
     savedDraftId={workspace.drafts.find((item) => item.founderId === match.founder.id)?.id} onDraft={() => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import catalogJson from "../public/catalog/v1.json";
 import { canonicalize, readCatalog } from "../src/domain/catalog";
-import { emptyProfile, rankFounders, samples, vitCampusMatches } from "../src/domain/matching";
+import { emptyProfile, findCampusMatches, rankFounders, samples } from "../src/domain/matching";
 import { captureDraft, createDraft, reviseDraft, validationMessage } from "../src/domain/outreach";
 import { parseWorkspace } from "../src/storage/workspace";
 
@@ -28,12 +28,23 @@ describe("reviewed catalog", () => {
 describe("deterministic matches", () => {
   it("lists only sourced VIT founders in the campus view, without a self-reported profile", () => {
     const all = rankFounders(catalog, emptyProfile);
-    const vit = vitCampusMatches(all);
+    const vit = findCampusMatches(all, catalog, "");
     expect(vit).toHaveLength(24);
     expect(vit.some(({ founder }) => founder.id === campusFounder)).toBe(false);
     expect(new Set(vit.map(({ reasons }) => reasons[0].evidence.affiliationId))).toEqual(
       new Set(["vit", "vit-vellore", "vit-chennai", "vit-ap", "vit-bhopal"]));
     expect(vit.every(({ reasons }) => reasons[0].field === null && reasons[0].evidence.kind === "affiliation")).toBe(true);
+  });
+
+  it("filters founders by the person's documented campuses, including colleges outside VIT", () => {
+    const all = rankFounders(catalog, emptyProfile);
+    const vellore = findCampusMatches(all, catalog, "Vellore Institute of Technology, Vellore, Tamil Nadu");
+    expect(vellore).toHaveLength(6);
+    expect(vellore.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-vellore")).toBe(true);
+    expect(findCampusMatches(all, catalog, "VIT Campus")).toHaveLength(24);
+    const combined = findCampusMatches(all, catalog, "BITS Goa\nIndian Institute of Technology Roorkee");
+    expect(combined.map(({ founder }) => founder.id)).toEqual(["harshil-mathur", "sanskriti-dawle", "shashank-kumar"]);
+    expect(findCampusMatches(all, catalog, "BITS Pilani, Hyderabad Campus")).toEqual([]);
   });
 
   it("recognizes VIT aliases and keeps an explicit Chennai match campus-specific", () => {
