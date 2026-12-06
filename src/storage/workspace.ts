@@ -4,6 +4,10 @@ import type { Capture, Draft, OwnerAttempt } from "../domain/outreach";
 
 export const workspaceKey = "proofr-workspace";
 
+export function accountWorkspaceKey(projectId: string, uid: string): string {
+  return `firstreach:workspace:${encodeURIComponent(projectId)}:${encodeURIComponent(uid)}`;
+}
+
 export interface Workspace {
   schemaVersion: 1;
   profile: Profile | null;
@@ -51,10 +55,10 @@ export function parseWorkspace(raw: string | null): Workspace {
   };
 }
 
-export function loadWorkspace(): { data: Workspace; restricted: boolean } {
+export function loadWorkspace(key = workspaceKey): { data: Workspace; restricted: boolean } {
   let raw: string | null;
   try {
-    raw = localStorage.getItem(workspaceKey);
+    raw = localStorage.getItem(key);
   } catch {
     return { data: initialWorkspace, restricted: true };
   }
@@ -65,9 +69,9 @@ export function loadWorkspace(): { data: Workspace; restricted: boolean } {
   }
 }
 
-export function saveWorkspace(data: Workspace): boolean {
+export function saveWorkspace(data: Workspace, key = workspaceKey): boolean {
   try {
-    localStorage.setItem(workspaceKey, JSON.stringify(data));
+    localStorage.setItem(key, JSON.stringify(data));
     return true;
   } catch {
     return false;

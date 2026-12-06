@@ -3,6 +3,8 @@ node_modules/
 public/pdfjs/
 dist/
 .wrangler/
+.firebase/
+firebase-debug.log*
 .env
 .env.*
 .dev.vars*
