@@ -1,0 +1,91 @@
+# FirstReach
+
+FirstReach helps students find founders at startups with ties to India. Open a profile to see why it matched, write an introduction, and save a test draft.
+
+## Run the included build
+
+Open PowerShell in the project folder and run the following with Node.js installed. This preview uses the existing production build and requires no package installation.
+
+```powershell
+node scripts/serve-preview.mjs
+```
+
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). Choose **Try a sample** for a SigNoz project match or **Try a campus match** for a Thinkerbell Labs shared-school match. Open a founder, review the source, edit a draft, select **Save test draft**, and try **Simulate reply**. Your profile and drafts stay in this browser.
+
+Use **Import résumé text or PDF** to review suggested profile fields before copying them into the editor. Pasted text is available in the base build. Optional PDF extraction needs the pinned PDF.js files described below. The résumé stays in the browser.
+
+## Develop and test
+
+Node.js 22.12 or newer is required for the source toolchain.
+
+```powershell
+npm ci
+npm run data:build
+npm run dev
+```
+
+```powershell
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
+npm run test:smtp
+npm run evaluate:openings
+```
+
+To use an existing Chromium installation, point `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable before running the browser test.
+
+For the optional PDF parser, run `npm run setup:pdf` and rebuild. The setup copies a pinned PDF.js release into same-origin static assets. The parser uses the text layer from up to the first five pages. Manual entry and paste-based intake support scanned or unreadable documents. [PDF.js project](https://mozilla.github.io/pdf.js/getting_started/)
+
+## Project layout
+
+| Path | Responsibility |
+| --- | --- |
+| `src/pages/` | Background, Matches, Founder detail, Draft review, and Tracker |
+| `src/domain/` | Catalog validation, explainable matching, draft and capture rules |
+| `src/storage/` | Versioned browser workspace and safe recovery |
+| `data/reviewed/` | Reviewed company, founder, evidence and alias rows |
+| `public/catalog/v1.json` | Versioned public catalog built from those rows |
+| `worker/` | Same-origin AI and fixed-recipient owner API |
+| `tests/` | Catalog, ranking, persistence, and Worker contract tests |
+
+The starting catalog includes 15 companies, 24 founders, and 57 source records. Company product, India connection, and founder roles have source links. Curated tags support matching. A hiring claim requires dated evidence, so none of the included company facts are presented as active openings.
+
+## Optional Cloudflare integration
+
+With the build present, use Cloudflare Wrangler to run or deploy `wrangler.jsonc` in your own account. The browser draft editor uses an editable template. The Worker has a separate Workers AI binding for running the opening evaluation. [React on Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/) · [Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/)
+
+The owner-test route stays unavailable until a private configuration supplies all of the following.
+
+- An `EMAIL` binding with `destination_address` set to the verified owner inbox.
+- `OWNER_FROM` and `OWNER_TEST_TO` set to the verified sender and that same owner inbox.
+- A private `OWNER_SEND_SECRET` of at least 24 characters and the owner cooldown binding.
+
+Keep private deployment config and credentials outside source control. The app accepts only the reviewed draft fields and uses the configured address. **Save test draft** stores a copy in the browser. Provider acceptance and actual inbox receipt are tracked separately. [Email Sending binding](https://developers.cloudflare.com/email-service/configuration/send-bindings/)
+
+The normal local preview keeps integrations off. The automated opening evaluation uses eight synthetic cases against the actual Worker validation. To evaluate a deployed model, set `PROOFR_EVALUATION_ORIGIN` to its HTTPS origin and `PROOFR_EVALUATION_MODEL` to the deployed model ID before running the same command. A live Cloudflare deployment, live AI comparison, and real owner receipt require the configured account.
+
+### Local SMTP fallback
+
+Use `npm run preview:owner` after a build. This starts a loopback-only server and reuses the same Worker API validation. The SMTP driver uses Python 3's standard library. Set the following in your private environment.
+
+| Variable | Value |
+| --- | --- |
+| `OWNER_FROM`, `OWNER_TEST_TO` | Your verified sender and the single verified owner inbox |
+| `OWNER_SEND_SECRET` | Private, at least 24 characters |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_MODE` | Your permitted SMTP host and port, with `starttls` or `ssl` |
+| `SMTP_USER`, `SMTP_PASSWORD` | Both if the SMTP server requires authentication |
+| `PROOFR_PYTHON` | Optional path to Python when the `python` command is unavailable |
+
+The isolated `npm run test:smtp` test uses a synthetic loopback mailbox to check recipient refusal, catch-all acceptance, exact MIME text and the authorization guard. [Python SMTP documentation](https://docs.python.org/3/library/smtplib.html)
+
+## Research notes
+
+The [redacted pilot](data/research/README.md) records an initial first-party review of 12 founders across 11 domains. Its contact discovery, DNS observations, and mailbox verification outcomes are reported separately.
+
+The [methodology and release status](docs/Proofr_Methodology.md) records the tested workflow, evidence, costs, and observed integration limits.
+
+## References
+
+FirstReach adapts review and deduplication ideas from [Seedreach](https://github.com/Poushali-02/seedreach), the pipeline separation in [Job Outreach](https://github.com/Aariz1001/job-outreach), and form feedback from [Cold Emailer](https://github.com/harshmriduhash/Cold-Emailer).

@@ -1,0 +1,118 @@
+import { canonicalize, evidenceFor, type Catalog, type Company, type Evidence, type Founder } from "./catalog.ts";
+
+export interface Profile {
+  name: string;
+  school: string;
+  employer: string;
+  project: string;
+  projectTopics: string;
+  skills: string;
+  role: string;
+  sector: string;
+}
+
+export const emptyProfile: Profile = {
+  name: "", school: "", employer: "", project: "", projectTopics: "", skills: "", role: "", sector: "",
+};
+
+export const samples: Record<"engineering" | "campus", Profile> = {
+  engineering: {
+    ...emptyProfile, name: "Aarav Rao", project: "a service that groups application errors and highlights recurring failures",
+    projectTopics: "Log analysis, Observability", skills: "TypeScript, Python", role: "Backend engineering", sector: "Developer tools",
+  },
+  campus: {
+    ...emptyProfile, name: "Mira Shah", school: "BITS Pilani, Goa Campus",
+    project: "an accessible study app that reads revision cards aloud", projectTopics: "Accessibility",
+    skills: "JavaScript, Design", role: "Software engineering", sector: "Assistive technology",
+  },
+};
+
+export type ReasonKind = "shared_school" | "shared_employer" | "project_fit" | "skill_fit" |
+  "sector_fit" | "role_fit" | "role_proximity" | "hiring_signal" | "company_context";
+
+export interface Reason {
+  kind: ReasonKind;
+  label: string;
+  description: string;
+  field: keyof Profile | null;
+  evidence: Evidence;
+  points: number;
+}
+
+export interface Match {
+  founder: Founder;
+  company: Company;
+  reasons: Reason[];
+  score: number;
+  product: Evidence;
+  evidence: Evidence[];
+}
+
+function topics(input: string, catalog: Catalog): Set<string> {
+  return new Set(input.split(/[,;\n]+/).map((value) => canonicalize(value, "topic", catalog)).filter(Boolean));
+}
+
+function overlaps(item: Evidence, possible: Set<string>, catalog: Catalog): boolean {
+  return item.tags.some((tag) => possible.has(canonicalize(tag, "topic", catalog)));
+}
+
+export const contextReason = (product: Evidence): Reason => ({
+  kind: "company_context", label: "Company context", description: product.fact,
+  field: null, evidence: product, points: 0,
+});
+
+export function rankFounders(catalog: Catalog, profile: Profile, today = new Date()): Match[] {
+  const projects = profile.project.trim() ? topics(profile.projectTopics, catalog) : new Set<string>();
+  const skills = topics(profile.skills, catalog);
+  const sector = topics(profile.sector, catalog);
+  const role = topics(profile.role, catalog);
+  const millisPerDay = 86_400_000;
+  const companies = new Map(catalog.companies.map((company) => [company.id, company]));
+
+  return catalog.founders.map((founder): Match => {
+    const company = companies.get(founder.companyId)!;
+    const evidence = evidenceFor(catalog, founder);
+    const product = evidence.find((item) => item.kind === "product")!;
+    const roleFact = evidence.find((item) => item.kind === "role")!;
+    const reasons: Reason[] = [];
+    const shared = evidence.find((item) => item.kind === "affiliation" && item.affiliationKind &&
+      canonicalize(profile[item.affiliationKind], item.affiliationKind, catalog) === item.affiliationId);
+    if (shared?.affiliationKind) {
+      const field = shared.affiliationKind;
+      reasons.push({
+        kind: field === "school" ? "shared_school" : "shared_employer",
+        label: field === "school" ? "Shared school" : "Shared employer",
+        description: shared.fact, field, evidence: shared, points: 35,
+      });
+    }
+    if (overlaps(product, projects, catalog)) {
+      reasons.push({ kind: "project_fit", label: "Project fit", description: product.fact,
+        field: "project", evidence: product, points: 35 });
+    } else if (overlaps(product, skills, catalog)) {
+      reasons.push({ kind: "skill_fit", label: "Skill fit", description: product.fact,
+        field: "skills", evidence: product, points: 20 });
+    }
+    if (overlaps(product, sector, catalog)) {
+      reasons.push({ kind: "sector_fit", label: "Sector fit", description: product.fact,
+        field: "sector", evidence: product, points: 10 });
+    }
+    if (overlaps(product, role, catalog)) {
+      reasons.push({ kind: "role_fit", label: "Role fit", description: product.fact,
+        field: "role", evidence: product, points: 10 });
+    }
+    const hiring = evidence.find((item) => {
+      if (item.kind !== "hiring" || !overlaps(item, role, catalog)) return false;
+      const age = (today.getTime() - Date.parse(item.publishedOn)) / millisPerDay;
+      return age >= 0 && age <= 60;
+    });
+    if (hiring) {
+      reasons.push({ kind: "hiring_signal", label: "Recent role listing", description: hiring.fact,
+        field: "role", evidence: hiring, points: 10 });
+    } else if (overlaps(roleFact, role, catalog)) {
+      reasons.push({ kind: "role_proximity", label: "Related founder role", description: roleFact.fact,
+        field: "role", evidence: roleFact, points: 5 });
+    }
+    reasons.sort((a, b) => b.points - a.points);
+    return { founder, company, product, reasons, evidence, score: reasons.reduce((sum, reason) => sum + reason.points, 0) };
+  }).sort((a, b) => b.score - a.score || a.founder.id.localeCompare(b.founder.id));
+}

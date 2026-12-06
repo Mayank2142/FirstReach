@@ -1,0 +1,21 @@
+{
+  "name": "proofr",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  "vars": {
+    "AI_MODEL": "@cf/ibm-granite/granite-4.0-h-micro"
+  },
+  "ratelimits": [
+    { "name": "AI_LIMIT", "namespace_id": "1101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "OWNER_LIMIT", "namespace_id": "1102", "simple": { "limit": 1, "period": 60 } }
+  ]
+  // To enable owner delivery, configure a private EMAIL send_email binding pinned to the verified
+  // recipient. Set OWNER_FROM, OWNER_TEST_TO and the Wrangler secret OWNER_SEND_SECRET privately.
+}

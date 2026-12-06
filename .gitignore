@@ -1,0 +1,13 @@
+node_modules/
+.pdf-cache/
+public/pdfjs/
+dist/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+wrangler.local.jsonc
+output/
+test-results/
+data/private/
+!.env.example

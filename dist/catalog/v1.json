@@ -1,0 +1,1214 @@
+{
+  "catalogVersion": "d607e1c2f244ee69",
+  "companies": [
+    {
+      "id": "thinkerbell",
+      "name": "Thinkerbell Labs",
+      "domain": "thinkerbelllabs.com",
+      "url": "https://thinkerbelllabs.com/",
+      "sector": "Assistive technology"
+    },
+    {
+      "id": "signoz",
+      "name": "SigNoz",
+      "domain": "signoz.io",
+      "url": "https://signoz.io/",
+      "sector": "Observability"
+    },
+    {
+      "id": "appsmith",
+      "name": "Appsmith",
+      "domain": "appsmith.com",
+      "url": "https://appsmith.com/",
+      "sector": "Developer tools"
+    },
+    {
+      "id": "tooljet",
+      "name": "ToolJet",
+      "domain": "tooljet.com",
+      "url": "https://tooljet.com/",
+      "sector": "Developer tools"
+    },
+    {
+      "id": "frappe",
+      "name": "Frappe",
+      "domain": "frappe.io",
+      "url": "https://frappe.io/",
+      "sector": "Business software"
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "domain": "postman.com",
+      "url": "https://postman.com/",
+      "sector": "API tooling"
+    },
+    {
+      "id": "browserstack",
+      "name": "BrowserStack",
+      "domain": "browserstack.com",
+      "url": "https://browserstack.com/",
+      "sector": "Software testing"
+    },
+    {
+      "id": "razorpay",
+      "name": "Razorpay",
+      "domain": "razorpay.com",
+      "url": "https://razorpay.com/",
+      "sector": "Fintech"
+    },
+    {
+      "id": "pixxel",
+      "name": "Pixxel",
+      "domain": "pixxel.space",
+      "url": "https://pixxel.space/",
+      "sector": "Earth observation"
+    },
+    {
+      "id": "skyroot",
+      "name": "Skyroot Aerospace",
+      "domain": "skyroot.in",
+      "url": "https://skyroot.in/",
+      "sector": "Space technology"
+    },
+    {
+      "id": "agnikul",
+      "name": "Agnikul Cosmos",
+      "domain": "agnikul.in",
+      "url": "https://agnikul.in/",
+      "sector": "Space technology"
+    },
+    {
+      "id": "setu",
+      "name": "Setu",
+      "domain": "setu.co",
+      "url": "https://setu.co/",
+      "sector": "Fintech"
+    },
+    {
+      "id": "sarvam",
+      "name": "Sarvam AI",
+      "domain": "sarvam.ai",
+      "url": "https://sarvam.ai/",
+      "sector": "Applied AI"
+    },
+    {
+      "id": "nanonets",
+      "name": "Nanonets",
+      "domain": "nanonets.com",
+      "url": "https://nanonets.com/",
+      "sector": "Document AI"
+    },
+    {
+      "id": "juspay",
+      "name": "Juspay",
+      "domain": "juspay.io",
+      "url": "https://juspay.io/",
+      "sector": "Fintech"
+    }
+  ],
+  "founders": [
+    {
+      "id": "sanskriti-dawle",
+      "companyId": "thinkerbell",
+      "name": "Sanskriti Dawle",
+      "title": "Co-founder"
+    },
+    {
+      "id": "aman-srivastava",
+      "companyId": "thinkerbell",
+      "name": "Aman Srivastava",
+      "title": "Co-founder"
+    },
+    {
+      "id": "pranay-prateek",
+      "companyId": "signoz",
+      "name": "Pranay Prateek",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "ankit-nayan",
+      "companyId": "signoz",
+      "name": "Ankit Nayan",
+      "title": "Co-founder and CTO"
+    },
+    {
+      "id": "abhishek-nayak",
+      "companyId": "appsmith",
+      "name": "Abhishek Nayak",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "arpit-mohan",
+      "companyId": "appsmith",
+      "name": "Arpit Mohan",
+      "title": "Co-founder and CTO"
+    },
+    {
+      "id": "navaneeth-kalathil",
+      "companyId": "tooljet",
+      "name": "Navaneeth Padanna Kalathil",
+      "title": "Founder"
+    },
+    {
+      "id": "rushabh-mehta",
+      "companyId": "frappe",
+      "name": "Rushabh Mehta",
+      "title": "Founder"
+    },
+    {
+      "id": "abhinav-asthana",
+      "companyId": "postman",
+      "name": "Abhinav Asthana",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "abhi-kane",
+      "companyId": "postman",
+      "name": "Abhijit Kane",
+      "title": "Co-founder and product architect"
+    },
+    {
+      "id": "ritesh-arora",
+      "companyId": "browserstack",
+      "name": "Ritesh Arora",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "nakul-aggarwal",
+      "companyId": "browserstack",
+      "name": "Nakul Aggarwal",
+      "title": "Co-founder and CTO"
+    },
+    {
+      "id": "harshil-mathur",
+      "companyId": "razorpay",
+      "name": "Harshil Mathur",
+      "title": "Co-founder"
+    },
+    {
+      "id": "shashank-kumar",
+      "companyId": "razorpay",
+      "name": "Shashank Kumar",
+      "title": "Co-founder"
+    },
+    {
+      "id": "awais-ahmed",
+      "companyId": "pixxel",
+      "name": "Awais Ahmed",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "kshitij-khandelwal",
+      "companyId": "pixxel",
+      "name": "Kshitij Khandelwal",
+      "title": "Founder and CTO"
+    },
+    {
+      "id": "pawan-chandana",
+      "companyId": "skyroot",
+      "name": "Pawan Kumar Chandana",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "bharath-daka",
+      "companyId": "skyroot",
+      "name": "Naga Bharath Daka",
+      "title": "Co-founder and CTO"
+    },
+    {
+      "id": "srinath-ravichandran",
+      "companyId": "agnikul",
+      "name": "Srinath Ravichandran",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "moin-spm",
+      "companyId": "agnikul",
+      "name": "Moin SPM",
+      "title": "Co-founder and COO"
+    },
+    {
+      "id": "nikhil-kumar",
+      "companyId": "setu",
+      "name": "Nikhil Kumar",
+      "title": "Co-founder"
+    },
+    {
+      "id": "pratyush-kumar",
+      "companyId": "sarvam",
+      "name": "Pratyush Kumar",
+      "title": "Co-founder"
+    },
+    {
+      "id": "sarthak-jain",
+      "companyId": "nanonets",
+      "name": "Sarthak Jain",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "vimal-kumar",
+      "companyId": "juspay",
+      "name": "Vimal Kumar",
+      "title": "Founder and CEO"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "thinkerbell-product",
+      "subject": "company",
+      "entityId": "thinkerbell",
+      "kind": "product",
+      "fact": "Thinkerbell Labs developed Annie, an interactive device for learning braille.",
+      "tags": [
+        "braille literacy",
+        "accessibility",
+        "assistive technology",
+        "education"
+      ],
+      "url": "https://www.thinkerbelllabs.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "thinkerbell-india",
+      "subject": "company",
+      "entityId": "thinkerbell",
+      "kind": "india",
+      "fact": "Thinkerbell Labs is listed in the BITS Pilani Goa campus startup portfolio.",
+      "tags": [],
+      "url": "https://www.bits-pilani.ac.in/goa/ciie/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "signoz-product",
+      "subject": "company",
+      "entityId": "signoz",
+      "kind": "product",
+      "fact": "SigNoz helps engineering teams collect, search and analyze application logs.",
+      "tags": [
+        "log analysis",
+        "observability",
+        "developer tools",
+        "backend engineering"
+      ],
+      "url": "https://signoz.io/docs/logs-management/overview/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "signoz-india",
+      "subject": "company",
+      "entityId": "signoz",
+      "kind": "india",
+      "fact": "The company's accelerator listing describes its distributed team as including India.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/signoz/jobs/2kON1wN-don-t-see-your-role-apply-here",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "appsmith-product",
+      "subject": "company",
+      "entityId": "appsmith",
+      "kind": "product",
+      "fact": "Appsmith helps teams build internal applications using a low-code platform.",
+      "tags": [
+        "internal tools",
+        "developer tools",
+        "react"
+      ],
+      "url": "https://www.appsmith.com/about-us",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "appsmith-india",
+      "subject": "company",
+      "entityId": "appsmith",
+      "kind": "india",
+      "fact": "The company profile lists a location in Bengaluru, Karnataka.",
+      "tags": [],
+      "url": "https://in.linkedin.com/company/appsmith",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "tooljet-product",
+      "subject": "company",
+      "entityId": "tooljet",
+      "kind": "product",
+      "fact": "ToolJet provides a platform for building internal tools with low-code and AI features.",
+      "tags": [
+        "internal tools",
+        "developer tools",
+        "automation"
+      ],
+      "url": "https://tooljet.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "tooljet-india",
+      "subject": "company",
+      "entityId": "tooljet",
+      "kind": "india",
+      "fact": "ToolJet lists a Bengaluru office on its company page.",
+      "tags": [],
+      "url": "https://tooljet.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "frappe-product",
+      "subject": "company",
+      "entityId": "frappe",
+      "kind": "product",
+      "fact": "Frappe develops open-source business software including the ERPNext suite.",
+      "tags": [
+        "business software",
+        "developer tools",
+        "open source",
+        "python"
+      ],
+      "url": "https://frappe.io/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "frappe-india",
+      "subject": "company",
+      "entityId": "frappe",
+      "kind": "india",
+      "fact": "Frappe Technologies lists a Mumbai address.",
+      "tags": [],
+      "url": "https://frappe.io/contact",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "postman-product",
+      "subject": "company",
+      "entityId": "postman",
+      "kind": "product",
+      "fact": "Postman builds tools for working with APIs, building on its early API testing tool.",
+      "tags": [
+        "api testing",
+        "developer tools",
+        "backend engineering",
+        "api design"
+      ],
+      "url": "https://www.postman.com/company/about-postman/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "postman-india",
+      "subject": "company",
+      "entityId": "postman",
+      "kind": "india",
+      "fact": "Postman says it was founded in Bangalore and has an office there.",
+      "tags": [],
+      "url": "https://www.postman.com/company/contact-us/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "browserstack-product",
+      "subject": "company",
+      "entityId": "browserstack",
+      "kind": "product",
+      "fact": "BrowserStack provides cloud testing tools for web and mobile software.",
+      "tags": [
+        "cross-browser testing",
+        "software testing",
+        "developer tools",
+        "automation"
+      ],
+      "url": "https://www.browserstack.com/company",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "browserstack-india",
+      "subject": "company",
+      "entityId": "browserstack",
+      "kind": "india",
+      "fact": "BrowserStack’s CEO profile identifies Mumbai as one of its team locations.",
+      "tags": [],
+      "url": "https://www.browserstack.com/company/leadership/ritesh-arora",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "razorpay-product",
+      "subject": "company",
+      "entityId": "razorpay",
+      "kind": "product",
+      "fact": "Razorpay offers a payment gateway and other financial tools for businesses.",
+      "tags": [
+        "payment gateways",
+        "fintech",
+        "payments",
+        "backend engineering"
+      ],
+      "url": "https://razorpay.com/ai-instructions/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "razorpay-india",
+      "subject": "company",
+      "entityId": "razorpay",
+      "kind": "india",
+      "fact": "A Razorpay founder recounts moving to Bangalore to start the company.",
+      "tags": [],
+      "url": "https://razorpay.com/blog/razorpay-secures-100-million-in-series-d-funding/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pixxel-product",
+      "subject": "company",
+      "entityId": "pixxel",
+      "kind": "product",
+      "fact": "Pixxel works on hyperspectral imaging and its applications in Earth observation.",
+      "tags": [
+        "hyperspectral imaging",
+        "remote sensing",
+        "geospatial",
+        "machine learning"
+      ],
+      "url": "https://www.pixxel.space/news/pixxel-and-iit-kanpur-partner-to-advance-hyperspectral-research-and-earth-observation-applications",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pixxel-india",
+      "subject": "company",
+      "entityId": "pixxel",
+      "kind": "india",
+      "fact": "Pixxel’s announcement describes it as a company from Bengaluru.",
+      "tags": [],
+      "url": "https://www.pixxel.space/news/pixxel-and-iit-kanpur-partner-to-advance-hyperspectral-research-and-earth-observation-applications",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "skyroot-product",
+      "subject": "company",
+      "entityId": "skyroot",
+      "kind": "product",
+      "fact": "Skyroot develops launch vehicles for access to space.",
+      "tags": [
+        "space launch systems",
+        "aerospace",
+        "systems engineering"
+      ],
+      "url": "https://www.skyroot.in/about-skyroot",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "skyroot-india",
+      "subject": "company",
+      "entityId": "skyroot",
+      "kind": "india",
+      "fact": "Skyroot identifies Hyderabad, Telangana, as a location for its launch-vehicle engineering.",
+      "tags": [],
+      "url": "https://www.skyroot.in/about-skyroot",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "agnikul-product",
+      "subject": "company",
+      "entityId": "agnikul",
+      "kind": "product",
+      "fact": "Agnikul develops small-satellite launch vehicles and 3D-printed rocket engines.",
+      "tags": [
+        "small-satellite launch vehicles",
+        "aerospace",
+        "manufacturing"
+      ],
+      "url": "https://respark.iitm.ac.in/Agnikul-Cosmos",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "agnikul-india",
+      "subject": "company",
+      "entityId": "agnikul",
+      "kind": "india",
+      "fact": "IIT Madras Research Park profiles Agnikul as a Chennai company.",
+      "tags": [],
+      "url": "https://respark.iitm.ac.in/Agnikul-Cosmos",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "setu-product",
+      "subject": "company",
+      "entityId": "setu",
+      "kind": "product",
+      "fact": "Setu builds financial APIs to help companies integrate financial services.",
+      "tags": [
+        "financial apis",
+        "fintech",
+        "api design",
+        "backend engineering"
+      ],
+      "url": "https://setu.co/blog/our-story-part-one",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "setu-india",
+      "subject": "company",
+      "entityId": "setu",
+      "kind": "india",
+      "fact": "Setu lists an office in Bangalore.",
+      "tags": [],
+      "url": "https://setu.co/contact-sales",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sarvam-product",
+      "subject": "company",
+      "entityId": "sarvam",
+      "kind": "product",
+      "fact": "Sarvam offers APIs for speech, voice, and document workflows in Indian languages.",
+      "tags": [
+        "indian-language speech",
+        "applied ai",
+        "machine learning",
+        "nlp"
+      ],
+      "url": "https://docs.sarvam.ai/api/getting-started/building-for-india",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sarvam-india",
+      "subject": "company",
+      "entityId": "sarvam",
+      "kind": "india",
+      "fact": "Sarvam’s Series B announcement was published from Bengaluru and describes its India-focused work.",
+      "tags": [],
+      "url": "https://www.sarvam.ai/announcing-series-b",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "nanonets-product",
+      "subject": "company",
+      "entityId": "nanonets",
+      "kind": "product",
+      "fact": "Nanonets builds software to extract information from documents and automate related workflows.",
+      "tags": [
+        "document extraction",
+        "applied ai",
+        "ocr",
+        "automation"
+      ],
+      "url": "https://www.ycombinator.com/companies/nanonets",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "nanonets-india",
+      "subject": "company",
+      "entityId": "nanonets",
+      "kind": "india",
+      "fact": "The accelerator profile lists Bengaluru, India, among Nanonets’ company locations.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/nanonets",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "juspay-product",
+      "subject": "company",
+      "entityId": "juspay",
+      "kind": "product",
+      "fact": "Juspay develops payment infrastructure, including the open-source Hyperswitch platform for payment orchestration.",
+      "tags": [
+        "payment orchestration",
+        "fintech",
+        "payments",
+        "backend engineering"
+      ],
+      "url": "https://hyperswitch.io/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "juspay-india",
+      "subject": "company",
+      "entityId": "juspay",
+      "kind": "india",
+      "fact": "Juspay’s Hyperswitch history describes the company starting in Bengaluru.",
+      "tags": [],
+      "url": "https://hyperswitch.io/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sanskriti-dawle-role",
+      "subject": "founder",
+      "entityId": "sanskriti-dawle",
+      "kind": "role",
+      "fact": "Sanskriti Dawle is identified as co-founder of Thinkerbell Labs.",
+      "tags": [
+        "assistive technology"
+      ],
+      "url": "https://www.thinkerbelllabs.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "aman-srivastava-role",
+      "subject": "founder",
+      "entityId": "aman-srivastava",
+      "kind": "role",
+      "fact": "Aman Srivastava is identified as co-founder of Thinkerbell Labs.",
+      "tags": [
+        "assistive technology"
+      ],
+      "url": "https://www.thinkerbelllabs.com/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pranay-prateek-role",
+      "subject": "founder",
+      "entityId": "pranay-prateek",
+      "kind": "role",
+      "fact": "Pranay Prateek is identified as co-founder and CEO of SigNoz.",
+      "tags": [
+        "observability"
+      ],
+      "url": "https://signoz.io/about-us/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ankit-nayan-role",
+      "subject": "founder",
+      "entityId": "ankit-nayan",
+      "kind": "role",
+      "fact": "Ankit Nayan is identified as co-founder and CTO of SigNoz.",
+      "tags": [
+        "observability",
+        "backend engineering"
+      ],
+      "url": "https://signoz.io/about-us/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "abhishek-nayak-role",
+      "subject": "founder",
+      "entityId": "abhishek-nayak",
+      "kind": "role",
+      "fact": "Abhishek Nayak is identified as co-founder and CEO of Appsmith.",
+      "tags": [
+        "developer tools"
+      ],
+      "url": "https://www.appsmith.com/team",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arpit-mohan-role",
+      "subject": "founder",
+      "entityId": "arpit-mohan",
+      "kind": "role",
+      "fact": "Arpit Mohan is identified as co-founder and CTO of Appsmith.",
+      "tags": [
+        "developer tools",
+        "backend engineering"
+      ],
+      "url": "https://www.appsmith.com/team",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "navaneeth-kalathil-role",
+      "subject": "founder",
+      "entityId": "navaneeth-kalathil",
+      "kind": "role",
+      "fact": "Navaneeth Padanna Kalathil is identified as founder of ToolJet.",
+      "tags": [
+        "internal tools"
+      ],
+      "url": "https://blog.tooljet.com/introducing-tooljet/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "rushabh-mehta-role",
+      "subject": "founder",
+      "entityId": "rushabh-mehta",
+      "kind": "role",
+      "fact": "Rushabh Mehta is identified as founder of Frappe.",
+      "tags": [
+        "business software"
+      ],
+      "url": "https://frappe.io/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "abhinav-asthana-role",
+      "subject": "founder",
+      "entityId": "abhinav-asthana",
+      "kind": "role",
+      "fact": "Abhinav Asthana is identified as co-founder and CEO of Postman.",
+      "tags": [
+        "api design"
+      ],
+      "url": "https://www.postman.com/company/press-media/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "abhi-kane-role",
+      "subject": "founder",
+      "entityId": "abhi-kane",
+      "kind": "role",
+      "fact": "Abhijit Kane is identified as co-founder and product architect of Postman.",
+      "tags": [
+        "api design"
+      ],
+      "url": "https://www.postman.com/company/press-media/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ritesh-arora-role",
+      "subject": "founder",
+      "entityId": "ritesh-arora",
+      "kind": "role",
+      "fact": "Ritesh Arora is identified as co-founder and CEO of BrowserStack.",
+      "tags": [
+        "software testing"
+      ],
+      "url": "https://www.browserstack.com/company",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "nakul-aggarwal-role",
+      "subject": "founder",
+      "entityId": "nakul-aggarwal",
+      "kind": "role",
+      "fact": "Nakul Aggarwal is identified as co-founder and CTO of BrowserStack.",
+      "tags": [
+        "software testing"
+      ],
+      "url": "https://www.browserstack.com/company",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "harshil-mathur-role",
+      "subject": "founder",
+      "entityId": "harshil-mathur",
+      "kind": "role",
+      "fact": "Harshil Mathur is identified as co-founder of Razorpay.",
+      "tags": [
+        "payments"
+      ],
+      "url": "https://razorpay.com/ai-instructions/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shashank-kumar-role",
+      "subject": "founder",
+      "entityId": "shashank-kumar",
+      "kind": "role",
+      "fact": "Shashank Kumar is identified as co-founder of Razorpay.",
+      "tags": [
+        "payments"
+      ],
+      "url": "https://razorpay.com/ai-instructions/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "awais-ahmed-role",
+      "subject": "founder",
+      "entityId": "awais-ahmed",
+      "kind": "role",
+      "fact": "Awais Ahmed is identified as founder and CEO of Pixxel.",
+      "tags": [
+        "geospatial"
+      ],
+      "url": "https://www.pixxel.space/team",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "kshitij-khandelwal-role",
+      "subject": "founder",
+      "entityId": "kshitij-khandelwal",
+      "kind": "role",
+      "fact": "Kshitij Khandelwal is identified as founder and CTO of Pixxel.",
+      "tags": [
+        "geospatial"
+      ],
+      "url": "https://www.pixxel.space/team",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pawan-chandana-role",
+      "subject": "founder",
+      "entityId": "pawan-chandana",
+      "kind": "role",
+      "fact": "Pawan Kumar Chandana is identified as co-founder and CEO of Skyroot Aerospace.",
+      "tags": [
+        "aerospace"
+      ],
+      "url": "https://www.skyroot.in/about-skyroot",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "bharath-daka-role",
+      "subject": "founder",
+      "entityId": "bharath-daka",
+      "kind": "role",
+      "fact": "Naga Bharath Daka is identified as co-founder and CTO of Skyroot Aerospace.",
+      "tags": [
+        "aerospace"
+      ],
+      "url": "https://www.skyroot.in/about-skyroot",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "srinath-ravichandran-role",
+      "subject": "founder",
+      "entityId": "srinath-ravichandran",
+      "kind": "role",
+      "fact": "Srinath Ravichandran is identified as co-founder and CEO of Agnikul Cosmos.",
+      "tags": [
+        "aerospace"
+      ],
+      "url": "https://respark.iitm.ac.in/Agnikul-Cosmos",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "moin-spm-role",
+      "subject": "founder",
+      "entityId": "moin-spm",
+      "kind": "role",
+      "fact": "Moin SPM is identified as co-founder and COO of Agnikul Cosmos.",
+      "tags": [
+        "aerospace"
+      ],
+      "url": "https://respark.iitm.ac.in/Agnikul-Cosmos",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "nikhil-kumar-role",
+      "subject": "founder",
+      "entityId": "nikhil-kumar",
+      "kind": "role",
+      "fact": "Nikhil Kumar is identified as co-founder of Setu.",
+      "tags": [
+        "financial apis"
+      ],
+      "url": "https://setu.co/blog/setu-series-a-announcement",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pratyush-kumar-role",
+      "subject": "founder",
+      "entityId": "pratyush-kumar",
+      "kind": "role",
+      "fact": "Pratyush Kumar is identified as co-founder of Sarvam AI.",
+      "tags": [
+        "applied ai"
+      ],
+      "url": "https://www.sarvam.ai/about-us",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sarthak-jain-role",
+      "subject": "founder",
+      "entityId": "sarthak-jain",
+      "kind": "role",
+      "fact": "Sarthak Jain is identified as co-founder and CEO of Nanonets.",
+      "tags": [
+        "document extraction"
+      ],
+      "url": "https://www.ycombinator.com/companies/nanonets",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "vimal-kumar-role",
+      "subject": "founder",
+      "entityId": "vimal-kumar",
+      "kind": "role",
+      "fact": "Vimal Kumar is identified as founder and CEO of Juspay.",
+      "tags": [
+        "payment orchestration"
+      ],
+      "url": "https://hyperswitch.io/about",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sanskriti-campus",
+      "subject": "founder",
+      "entityId": "sanskriti-dawle",
+      "kind": "affiliation",
+      "fact": "Sanskriti Dawle’s founder profile traces the work that became Thinkerbell Labs to BITS Pilani, Goa Campus.",
+      "tags": [
+        "bits pilani goa",
+        "braille literacy"
+      ],
+      "url": "https://www.bits-pilani.ac.in/goa/ciie/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "bits-goa",
+      "publishedOn": ""
+    },
+    {
+      "id": "harshil-campus",
+      "subject": "founder",
+      "entityId": "harshil-mathur",
+      "kind": "affiliation",
+      "fact": "Razorpay describes Harshil Mathur as an IIT Roorkee alumnus.",
+      "tags": [
+        "iit roorkee"
+      ],
+      "url": "https://razorpay.com/ai-instructions/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "iit-roorkee",
+      "publishedOn": ""
+    },
+    {
+      "id": "shashank-campus",
+      "subject": "founder",
+      "entityId": "shashank-kumar",
+      "kind": "affiliation",
+      "fact": "Razorpay describes Shashank Kumar as an IIT Roorkee alumnus.",
+      "tags": [
+        "iit roorkee"
+      ],
+      "url": "https://razorpay.com/ai-instructions/",
+      "checkedOn": "2026-12-06",
+      "affiliationKind": "school",
+      "affiliationId": "iit-roorkee",
+      "publishedOn": ""
+    }
+  ],
+  "aliases": [
+    {
+      "kind": "school",
+      "label": "BITS Pilani, Goa Campus",
+      "canonical": "bits-goa"
+    },
+    {
+      "kind": "school",
+      "label": "BITS Goa",
+      "canonical": "bits-goa"
+    },
+    {
+      "kind": "school",
+      "label": "BITS Pilani Goa",
+      "canonical": "bits-goa"
+    },
+    {
+      "kind": "school",
+      "label": "BITS Pilani K. K. Birla Goa Campus",
+      "canonical": "bits-goa"
+    },
+    {
+      "kind": "school",
+      "label": "IIT Roorkee",
+      "canonical": "iit-roorkee"
+    },
+    {
+      "kind": "school",
+      "label": "Indian Institute of Technology Roorkee",
+      "canonical": "iit-roorkee"
+    },
+    {
+      "kind": "topic",
+      "label": "Dev tools",
+      "canonical": "developer tools"
+    },
+    {
+      "kind": "topic",
+      "label": "DevTools",
+      "canonical": "developer tools"
+    },
+    {
+      "kind": "topic",
+      "label": "Log analytics",
+      "canonical": "log analysis"
+    },
+    {
+      "kind": "topic",
+      "label": "Logging",
+      "canonical": "log analysis"
+    },
+    {
+      "kind": "topic",
+      "label": "Backend",
+      "canonical": "backend engineering"
+    },
+    {
+      "kind": "topic",
+      "label": "API development",
+      "canonical": "api design"
+    },
+    {
+      "kind": "topic",
+      "label": "Payment APIs",
+      "canonical": "payments"
+    },
+    {
+      "kind": "topic",
+      "label": "Financial technology",
+      "canonical": "fintech"
+    },
+    {
+      "kind": "topic",
+      "label": "Machine-learning",
+      "canonical": "machine learning"
+    },
+    {
+      "kind": "topic",
+      "label": "Document AI",
+      "canonical": "document extraction"
+    },
+    {
+      "kind": "topic",
+      "label": "Assistive tech",
+      "canonical": "assistive technology"
+    }
+  ]
+}

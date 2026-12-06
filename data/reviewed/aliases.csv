@@ -1,0 +1,18 @@
+kind,label,canonical
+school,"BITS Pilani, Goa Campus",bits-goa
+school,BITS Goa,bits-goa
+school,BITS Pilani Goa,bits-goa
+school,BITS Pilani K. K. Birla Goa Campus,bits-goa
+school,IIT Roorkee,iit-roorkee
+school,Indian Institute of Technology Roorkee,iit-roorkee
+topic,Dev tools,developer tools
+topic,DevTools,developer tools
+topic,Log analytics,log analysis
+topic,Logging,log analysis
+topic,Backend,backend engineering
+topic,API development,api design
+topic,Payment APIs,payments
+topic,Financial technology,fintech
+topic,Machine-learning,machine learning
+topic,Document AI,document extraction
+topic,Assistive tech,assistive technology

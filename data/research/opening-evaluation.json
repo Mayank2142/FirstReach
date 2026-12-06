@@ -1,0 +1,81 @@
+{
+  "mode": "fixture",
+  "catalogVersion": "d607e1c2f244ee69",
+  "totals": {
+    "valid": 5,
+    "rejected": 2,
+    "unavailable_fallback": 1
+  },
+  "observations": [
+    {
+      "profile": "campus",
+      "founderId": "sanskriti-dawle",
+      "model": "controlled-fixture",
+      "evidenceId": "sanskriti-campus",
+      "baseOpening": "I read that Sanskriti DawleΓÇÖs founder profile traces the work that became Thinkerbell Labs to BITS Pilani, Goa Campus.",
+      "result": "valid",
+      "suggestedOpening": "What did you take away from your time at BITS Pilani, Goa Campus?"
+    },
+    {
+      "profile": "campus",
+      "founderId": "aman-srivastava",
+      "model": "controlled-fixture",
+      "evidenceId": "thinkerbell-product",
+      "baseOpening": "I read that Thinkerbell Labs developed Annie, an interactive device for learning braille.",
+      "result": "rejected"
+    },
+    {
+      "profile": "engineering",
+      "founderId": "ankit-nayan",
+      "model": "controlled-fixture",
+      "evidenceId": "signoz-product",
+      "baseOpening": "I read that SigNoz helps engineering teams collect, search and analyze application logs.",
+      "result": "valid",
+      "suggestedOpening": "How does your team approach log analysis?"
+    },
+    {
+      "profile": "engineering",
+      "founderId": "pranay-prateek",
+      "model": "controlled-fixture",
+      "evidenceId": "signoz-product",
+      "baseOpening": "I read that SigNoz helps engineering teams collect, search and analyze application logs.",
+      "result": "valid",
+      "suggestedOpening": "How does your team approach log analysis?"
+    },
+    {
+      "profile": "engineering",
+      "founderId": "abhinav-asthana",
+      "model": "controlled-fixture",
+      "evidenceId": "postman-product",
+      "baseOpening": "I read that Postman builds tools for working with APIs, building on its early API testing tool.",
+      "result": "valid",
+      "suggestedOpening": "How does your team approach api testing?"
+    },
+    {
+      "profile": "finance",
+      "founderId": "harshil-mathur",
+      "model": "controlled-fixture",
+      "evidenceId": "razorpay-product",
+      "baseOpening": "I read that Razorpay offers a payment gateway and other financial tools for businesses.",
+      "result": "rejected"
+    },
+    {
+      "profile": "finance",
+      "founderId": "nikhil-kumar",
+      "model": "controlled-fixture",
+      "evidenceId": "setu-product",
+      "baseOpening": "I read that Setu builds financial APIs to help companies integrate financial services.",
+      "result": "valid",
+      "suggestedOpening": "How does your team approach financial apis?"
+    },
+    {
+      "profile": "finance",
+      "founderId": "vimal-kumar",
+      "model": "controlled-fixture",
+      "evidenceId": "juspay-product",
+      "baseOpening": "I read that Juspay develops payment infrastructure, including the open-source Hyperswitch platform for payment orchestration.",
+      "result": "unavailable_fallback",
+      "reason": "provider_unavailable"
+    }
+  ]
+}

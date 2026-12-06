@@ -1,0 +1,63 @@
+{
+  "kind": "domain-routing-only",
+  "domains": 11,
+  "observedAt": "2026-12-05T22:29:55.804Z",
+  "elapsedMs": 5,
+  "results": [
+    {
+      "domain": "thinkerbelllabs.com",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "signoz.io",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "appsmith.com",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "tooljet.com",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "frappe.io",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "postman.com",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "browserstack.com",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "razorpay.com",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "pixxel.space",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "sarvam.ai",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    },
+    {
+      "domain": "juspay.io",
+      "routing": "unknown",
+      "code": "ECONNREFUSED"
+    }
+  ]
+}

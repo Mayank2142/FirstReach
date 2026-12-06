@@ -1,0 +1,13 @@
+pilotId,founderId,domain,publicSource,discovery,dns,provider,notes
+P01,sanskriti-dawle,thinkerbelllabs.com,https://www.thinkerbelllabs.com/contact,not_found,unknown,not_checked,General company contacts are shown without a clearly attributed mailbox for this founder in the source inspected.
+P02,pranay-prateek,signoz.io,https://signoz.io/about-us/,published,unknown,not_checked,A professional contact is directly attributed on the team page.
+P03,ankit-nayan,signoz.io,https://signoz.io/about-us/,ambiguous,unknown,not_checked,The displayed address and its associated destination conflict. No candidate was counted.
+P04,abhishek-nayak,appsmith.com,https://www.appsmith.com/team,role_inbox_only,unknown,not_checked,The page gives an organization contact without an attribution to the founder.
+P05,navaneeth-kalathil,tooljet.com,https://tooljet.com/about,role_inbox_only,unknown,not_checked,The company lists general contacts.
+P06,rushabh-mehta,frappe.io,https://frappe.io/contact,not_found,unknown,not_checked,No email was attributed to the founder on the inspected page.
+P07,abhinav-asthana,postman.com,https://www.postman.com/company/contact-us/,role_inbox_only,unknown,not_checked,The contact page lists team channels.
+P08,ritesh-arora,browserstack.com,https://www.browserstack.com/contact,role_inbox_only,unknown,not_checked,The contact page lists company channels.
+P09,harshil-mathur,razorpay.com,https://razorpay.com/support/,not_found,unknown,not_checked,The inspected support page provides organization support routes.
+P10,awais-ahmed,pixxel.space,https://www.pixxel.space/contact,role_inbox_only,unknown,not_checked,The page provides a media role contact.
+P11,pratyush-kumar,sarvam.ai,https://www.sarvam.ai/contact-us,not_found,unknown,not_checked,The page provides company forms and support routes.
+P12,vimal-kumar,juspay.io,https://juspay.io/about,not_found,unknown,not_checked,No address was attributed to the founder on the inspected page.
