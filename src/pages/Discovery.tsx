@@ -15,7 +15,7 @@ export function SourceLink({ evidence, label = "View source" }: { evidence: Evid
 }
 
 export function Matches({ matches, profile }: { matches: Match[]; profile: Profile | null }) {
-  if (!profile) return <EmptyState title="Start with your background" action={<Link to="/" className="button primary">Set up your profile</Link>}>
+  if (!profile) return <EmptyState title="Start with your background" action={<Link to="/background" className="button primary">Set up your profile</Link>}>
     Add a few details or try a sample profile to see founder matches.
   </EmptyState>;
 
@@ -24,7 +24,7 @@ export function Matches({ matches, profile }: { matches: Match[]; profile: Profi
       <div><h1>Your founder matches</h1><p>Open a profile to see why it matched.</p></div>
       <div className="sample-actions">
         {profile.school.trim() && <Link className="button primary" to="/matches/campus">View campus matches</Link>}
-        <Link className="button secondary" to="/">Edit background</Link>
+        <Link className="button secondary" to="/background">Edit background</Link>
       </div>
     </div>
     <div className="list-heading"><strong>{matches.length} founders</strong><span>Closest matches first</span></div>
@@ -43,7 +43,7 @@ export function CampusMatches({ matches, school }: { matches: Match[]; school: s
         <h1>{schools.length ? "Your campus matches" : "VIT founder matches"}</h1>
         <p>{schools.length ? `Showing reviewed affiliations for ${schools.join(" · ")}.` : "Founders with a sourced connection to VIT."}</p>
       </div>
-      <Link className="button secondary" to="/">Back to background</Link>
+      <Link className="button secondary" to="/background">Back to background</Link>
     </div>
     <div className="list-heading campus-filters">
       <strong aria-live="polite">{visible.length} {visible.length === 1 ? "founder" : "founders"}</strong>
@@ -102,7 +102,7 @@ export function FounderDetail({ match, profile, savedDraftId, onDraft, backTo = 
         {savedDraftId && <Link to={`/drafts/${savedDraftId}`} className="button primary">Resume draft</Link>}
         <button className={savedDraftId ? "button secondary" : "button primary"} onClick={onDraft}>{savedDraftId ? "Start a new draft" : "Draft an email"}</button>
       </div>
-        : <Link to="/" className="button primary">Set up your profile</Link>}
+        : <Link to="/background" className="button primary">Set up your profile</Link>}
     </div>
     <div className="split founder-split">
       <section className="panel content-panel">

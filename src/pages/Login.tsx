@@ -98,6 +98,6 @@ export function Login() {
         </> : <button type="button" className="button text-button" disabled={busy} onClick={() => changeMode("signin")}>Back to sign in</button>}
       </div>
     </> : <p className="notice" role="status">Firebase sign-in is not configured for this build.</p>}
-    <Link to="/" className="button text-button">Continue as guest</Link>
+    <Link to="/background" className="button text-button">Continue as guest</Link>
   </section>;
 }

@@ -1,3 +1,4 @@
+import { Hero } from "./Hero";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { readCatalog, type Catalog } from "./domain/catalog";
@@ -60,13 +61,15 @@ export function App() {
   const accountName = user?.email || user?.displayName || "Signed in";
   const isMatchRoute = route === "/matches" || route.startsWith("/matches/campus") || /^\/(?:founders|drafts)\/[\w-]+$/.test(route);
 
+  if (route === "/") return <Hero navigate={navigate} />;
   return <Navigation.Provider value={navigate}>
+    <div className="workspace-cinema" aria-hidden="true"><video autoPlay muted loop playsInline src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4" /></div>
     <a href="#main" className="skip-link">Skip to content</a>
     <header className="site-header">
       <div className="header-inner">
         <Link to="/" className="wordmark" aria-label="FirstReach home"><span aria-hidden="true" className="logo-mark">F</span>FirstReach</Link>
         <nav aria-label="Main navigation">
-          <Link to="/" aria-current={route === "/" ? "page" : undefined}>Background</Link>
+          <Link to="/background" aria-current={route === "/background" ? "page" : undefined}>Background</Link>
           <Link to="/matches" aria-current={isMatchRoute ? "page" : undefined}>Matches</Link>
           <Link to="/tracker" aria-current={route === "/tracker" ? "page" : undefined}>Tracker</Link>
         </nav>
@@ -128,7 +131,7 @@ function WorkspaceApp({ storageKey, route, navigate }: { storageKey: string; rou
   const needsCatalog = route === "/matches" || route === "/matches/campus" || Boolean(founderId);
   let page: ReactNode;
 
-  if (route === "/") page = <Background profile={workspace.profile} catalog={catalog} onConfirm={confirm} />;
+  if (route === "/" || route === "/background") page = <Background profile={workspace.profile} catalog={catalog} onConfirm={confirm} />;
   else if (route === "/tracker") page = <Tracker captures={workspace.captures} attempts={workspace.ownerAttempts} matches={matches}
     onReply={(id) => setWorkspace((state) => ({ ...state, captures: state.captures.map((item) => item.id === id ? { ...item, demoStage: "replied" } : item) }))}
     onNote={(id, note) => setWorkspace((state) => ({ ...state, captures: state.captures.map((item) => item.id === id ? { ...item, note } : item) }))}
