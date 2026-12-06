@@ -37,6 +37,11 @@ export interface OwnerAttempt {
   state: "provider_accepted" | "delivery_unknown" | "received_confirmed";
 }
 
+export type GmailAttempt = Pick<OwnerAttempt, "id" | "draftId" | "revision" | "founderId" | "subject" | "body" | "attemptedAt"> & {
+  from: string;
+  to: string;
+} & ({ state: "sent"; messageId: string } | { state: "delivery_unknown" });
+
 export function baseOpening(evidence: Evidence): string {
   return `I read that ${evidence.fact.replace(/[.!?]+$/, "")}.`;
 }

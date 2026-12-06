@@ -1,6 +1,6 @@
 import { isObject } from "../domain/catalog";
 import { emptyProfile, type Profile } from "../domain/matching";
-import type { Capture, Draft, OwnerAttempt } from "../domain/outreach";
+import type { Capture, Draft, GmailAttempt, OwnerAttempt } from "../domain/outreach";
 
 export const workspaceKey = "proofr-workspace";
 
@@ -14,10 +14,11 @@ export interface Workspace {
   drafts: Draft[];
   captures: Capture[];
   ownerAttempts: OwnerAttempt[];
+  gmailAttempts: GmailAttempt[];
 }
 
 const initialWorkspace: Workspace = {
-  schemaVersion: 1, profile: null, drafts: [], captures: [], ownerAttempts: [],
+  schemaVersion: 1, profile: null, drafts: [], captures: [], ownerAttempts: [], gmailAttempts: [],
 };
 
 function strings(value: Record<string, unknown>, keys: string[]): boolean {
@@ -41,6 +42,12 @@ function isOwnerAttempt(value: unknown): value is OwnerAttempt {
       value.state === "received_confirmed" || value.state === "delivery_unknown");
 }
 
+function isGmailAttempt(value: unknown): value is GmailAttempt {
+  return isObject(value) && strings(value, ["id", "draftId", "founderId", "subject", "body", "attemptedAt", "from", "to"]) &&
+    Number.isSafeInteger(value.revision) && (value.state === "delivery_unknown" ||
+      (value.state === "sent" && typeof value.messageId === "string" && value.messageId.length > 0));
+}
+
 export function parseWorkspace(raw: string | null): Workspace {
   if (!raw) return initialWorkspace;
   const value: unknown = JSON.parse(raw);
@@ -52,6 +59,7 @@ export function parseWorkspace(raw: string | null): Workspace {
     drafts: Array.isArray(value.drafts) ? value.drafts.filter(isDraft) : [],
     captures: Array.isArray(value.captures) ? value.captures.filter(isCapture) : [],
     ownerAttempts: Array.isArray(value.ownerAttempts) ? value.ownerAttempts.filter(isOwnerAttempt) : [],
+    gmailAttempts: Array.isArray(value.gmailAttempts) ? value.gmailAttempts.filter(isGmailAttempt) : [],
   };
 }
 

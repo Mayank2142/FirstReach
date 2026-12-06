@@ -50,11 +50,10 @@ nav a:hover { color: var(--green); text-decoration: none; background: #eef0e9; }
 .account-identity { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; }
 .shell { flex: 1; padding-block: 49px 48px; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .86fr); gap: clamp(24px, 6vw, 82px); align-items: center; padding: 10px 0 37px; }
-.hero-copy { padding-block: 14px; }
+.hero { padding: 14px 0 37px; }
 h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.055em; line-height: 1.02; }
 .hero h1 { font-size: clamp(45px, 7vw, 79px); margin-bottom: 20px; }
-.hero-copy > p { color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); max-width: 510px; margin-bottom: 25px; }
+.hero > p { color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); max-width: 510px; margin-bottom: 25px; }
 .sample-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px; max-width: 100%;
@@ -71,24 +70,11 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-sp
 .button:disabled { opacity: .64; cursor: wait; }
 .button > span { flex-shrink: 0; }
 
-.preview {
-  background: #e7ede1;
-  background-image: radial-gradient(ellipse at 100% -20%, #f9faf2 8%, transparent 56%);
-  border: 1px solid #d9e3d6; padding: clamp(18px, 2.5vw, 30px); border-radius: 17px; color: #234330;
-}
-.preview-top { font-size: 13px; font-weight: 700; }
-.preview-company { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
-.preview-company strong { display: block; font-family: Georgia, serif; font-weight: 500; font-size: 27px; line-height: 1.15; }
-.preview-company div > span { display: block; font-size: 13px; color: #506253; margin-top: 3px; }
-.preview-reason { padding: 14px 16px; border-radius: 10px; background: #fbfcf7; border: 1px solid #dbe4d8; }
-.preview-reason p { margin: 8px 0; font-size: 14px; }
-.preview-reason a { color: var(--green); font-size: 13px; text-decoration: underline; text-underline-offset: .2em; }
 .avatar {
   flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; font-size: 14px;
   font-weight: 700; color: #304e3c; background: #e5eee1; border: 1px solid #dae4d6; border-radius: 11px;
 }
 .avatar-large { width: 54px; height: 54px; font-size: 16px; }
-.preview-company .avatar { background: #284a36; color: #f2f6eb; border-color: #284a36; }
 .pill { display: inline-flex; align-items: center; width: fit-content; padding: 4px 9px; border-radius: 20px; background: #e4efdf; color: #2b5036; font-weight: 650; font-size: 12px; line-height: 1.3; }
 .neutral { background: #eeeee6; color: #4b574b; }
 .warm { background: var(--warm); color: #744e27; }
@@ -139,7 +125,7 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-sp
 .login-google { width: 100%; }
 .login-divider { text-align: center; }
 .login-options { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; margin-top: 10px; }
-.login-options .button, .login-panel > .text-button { padding-inline: 6px; }
+.login-options .button { padding-inline: 6px; }
 .source-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .divider { height: 1px; background: var(--line); margin: 18px 0; }
 .fact { padding-block: 11px; border-top: 1px solid #ebede7; }
@@ -155,6 +141,12 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-sp
 .notice.error { color: #653926 !important; background: #fcf0e7; border-color: #f0ddcf; }
 summary { cursor: pointer; color: var(--green); font-size: 14px; font-weight: 650; }
 .owner-settings, .more-reasons { margin-top: 15px; padding-top: 12px; border-top: 1px solid #dfe6dc; }
+.gmail-section { display: grid; gap: 10px; margin-top: 19px; padding-top: 17px; border-top: 1px solid #eeeee5; }
+.gmail-section h2 { margin: 0; font-size: 20px; }
+.gmail-section p { margin: 0; }
+.gmail-address { overflow-wrap: anywhere; }
+.gmail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gmail-actions span { color: var(--muted); font-size: 13px; }
 .resume-import { background: #f3f5ee; border: 1px solid #dfe6dc; border-radius: 8px; margin-bottom: 17px; padding: 12px; }
 .resume-import h3 { margin: 0; font-size: 17px; }
 .resume-import p { color: var(--muted); font-size: 14px; margin: 9px 0; }
@@ -183,7 +175,6 @@ summary { cursor: pointer; color: var(--green); font-size: 14px; font-weight: 65
 @media (max-width: 820px) {
   .header-inner, .shell { width: calc(100% - 36px); }
   .shell { padding-top: 33px; }
-  .hero { gap: 22px; grid-template-columns: minmax(0, 1fr) minmax(235px, .85fr); }
   .match-card { grid-template-columns: minmax(0, 1fr) auto; }
   .match-reason { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -195,13 +186,10 @@ summary { cursor: pointer; color: var(--green); font-size: 14px; font-weight: 65
   .account-controls { grid-column: 2; grid-row: 1; }
   .account-identity { display: none; }
   .shell { padding-top: 25px; }
-  .hero, .split, .form-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding: 0 0 20px; gap: 10px; }
-  .hero-copy { padding-top: 0; }
+  .split, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 0 0 24px; }
   .hero h1 { margin-bottom: 14px; }
-  .hero-copy > p { margin-bottom: 15px; }
-  .preview { padding: 14px; }
-  .preview-company { margin: 9px 0 12px; }
+  .hero > p { margin-bottom: 15px; }
   .profile-panel, .content-panel { padding: 17px; }
   .page-heading { flex-direction: column; align-items: start; margin-bottom: 20px; }
   .founder-identity .avatar { width: 48px; height: 48px; font-size: 15px; }
@@ -237,7 +225,7 @@ nav a[aria-current="page"], nav a:hover { color:white; background:#ffffff12; }
 .field input::placeholder, .field textarea::placeholder { color:#8b8f98; }
 .field input:focus, .field textarea:focus { border-color:#ffffff90; }
 .required { color:#e8c5ae; }
-.form-footer, .editor-footer, .fact, .owner-settings, .more-reasons { border-color:#ffffff20; }
+.form-footer, .editor-footer, .fact, .owner-settings, .more-reasons, .gmail-section { border-color:#ffffff20; }
 .notice { color:#d2efdf !important; background:#16251f; border-color:#ffffff25; }
 .notice.error { color:#ffcfbf !important; background:#32221f; border-color:#ffffff25; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline-color:white; }

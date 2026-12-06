@@ -2,15 +2,28 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
-import { startPreview } from "./serve-preview.mjs";
+import { createServer } from "vite";
 
-const server = await startPreview(0);
-const address = server.address();
-const base = `http://127.0.0.1:${address.port}`;
+process.env.VITE_FIREBASE_AUTH_EMULATOR_URL ??= "http://127.0.0.1:9099";
+process.env.VITE_GOOGLE_OAUTH_CLIENT_ID = "";
+await fetch(process.env.VITE_FIREBASE_AUTH_EMULATOR_URL).catch(() => {
+  throw new Error("Start the Firebase Authentication emulator before running this test.");
+});
+
+const server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
 const demoDirectory = process.env.PROOFR_DEMO_FRAMES;
 if (demoDirectory) await mkdir(demoDirectory, { recursive: true });
 async function captureDemoFrame(page, label) {
   if (demoDirectory) await page.screenshot({ path: join(demoDirectory, label + ".png") });
+}
+async function openWorkspace(page, base) {
+  await page.route("https://d8j0ntlcm91z4.cloudfront.net/**", (route) => route.abort());
+  await page.goto(base + "/background");
+  await page.getByRole("button", { name: "Create an account", exact: true }).click();
+  await page.getByLabel("Email address").fill(`preview-${crypto.randomUUID()}@example.test`);
+  await page.getByLabel("Password", { exact: true }).fill(`Test-${crypto.randomUUID()}`);
+  await page.getByRole("button", { name: "Create an account", exact: true }).click();
+  await page.getByRole("heading", { name: "Your background" }).waitFor();
 }
 function makePdf(lines) {
   const escape = (line) => line.replace(/[\\()]/g, "\\$&");
@@ -35,12 +48,14 @@ function makePdf(lines) {
 
 let browser;
 try {
+  await server.listen();
+  const base = `http://127.0.0.1:${server.httpServer.address().port}`;
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
   browser = await chromium.launch(executablePath ? { executablePath } : {});
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const pageErrors = [];
   desktop.on("pageerror", (error) => pageErrors.push(error.message));
-  await desktop.goto(base, { waitUntil: "networkidle" });
+  await openWorkspace(desktop, base);
   assert.match(await desktop.title(), /^FirstReach/);
   await desktop.getByRole("link", { name: "FirstReach home" }).waitFor();
   await captureDemoFrame(desktop, "01-background");
@@ -89,8 +104,9 @@ try {
   await desktop.getByRole("link", { name: "Try a campus match" }).click();
   await desktop.getByRole("heading", { name: "VIT founder matches" }).waitFor();
   const campusCards = desktop.locator(".match-card");
-  assert.equal(await campusCards.count(), 24);
-  assert.equal(await campusCards.getByRole("link", { name: /Campus affiliation source/ }).count(), 24);
+  assert.equal(await campusCards.count(), 27);
+  assert.equal(await campusCards.getByRole("link", { name: /Campus affiliation source/ }).count(), 27);
+  assert.match(await campusCards.filter({ hasText: "Akhil Reddy K" }).innerText(), /Farm monitoring/);
   assert.equal(await campusCards.getByText("Sanskriti Dawle", { exact: true }).count(), 0);
   await desktop.getByLabel("Campus", { exact: true }).selectOption("vit-chennai");
   assert.equal(await campusCards.count(), 3);
@@ -120,7 +136,7 @@ try {
   await mobile.route("**/api/capabilities", (route) => route.fulfill({
     json: { aiPolishConfigured: true, ownerTestConfigured: true },
   }));
-  await mobile.goto(base, { waitUntil: "networkidle" });
+  await openWorkspace(mobile, base);
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   await mobile.getByRole("button", { name: "Try a sample", exact: true }).click();
   await mobile.locator(".match-card").first().getByRole("link", { name: "View founder" }).click();
@@ -132,11 +148,12 @@ try {
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
 
   const intake = await browser.newPage({ viewport: { width: 1024, height: 860 } });
+  await openWorkspace(intake, base);
+  await intake.reload({ waitUntil: "networkidle" });
   const outgoingRequests = [];
   intake.on("request", (request) => {
     if (request.method() === "POST") outgoingRequests.push(request.url());
   });
-  await intake.goto(base, { waitUntil: "networkidle" });
   await intake.keyboard.press("Tab");
   assert.equal(await intake.locator(":focus").textContent(), "Skip to content");
   await intake.getByRole("heading", { name: "Import résumé text or PDF" }).waitFor();
@@ -205,6 +222,18 @@ try {
   await intake.getByRole("heading", { name: "Your campus matches" }).waitFor();
   assert.equal(await intake.getByRole("link", { name: "Campus affiliation source" }).count(), 6);
   assert.equal(await intake.locator(".match-card").getByText("VIT Vellore", { exact: true }).count(), 6);
+  await intake.getByRole("link", { name: "Back to background" }).click();
+  await intake.getByLabel("School and campus").fill("NITK Surathkal\nIIM Bangalore\nNIFT Kolkata");
+  await intake.getByRole("button", { name: "Find campus matches" }).click();
+  const expandedCampusCards = intake.locator(".match-card");
+  await expandedCampusCards.getByText("Sahil Barua", { exact: true }).waitFor();
+  assert.equal(await expandedCampusCards.count(), 6);
+  assert.match(await expandedCampusCards.filter({ hasText: "Sabyasachi Mukherjee" }).innerText(), /Fashion and design/);
+  assert.match(await expandedCampusCards.filter({ hasText: "Abhinav Lal" }).innerText(), /Digital healthcare/);
+  await intake.getByLabel("Campus", { exact: true }).selectOption("iim-bangalore");
+  assert.equal(await expandedCampusCards.count(), 3);
+  assert.equal(await expandedCampusCards.filter({ hasText: "Sahil Barua" }).getByRole("link", { name: "Campus affiliation source" }).getAttribute("href"),
+    "https://www.iimb.ac.in/iimb-alumnus-et-startup-awards-2019");
   assert.deepEqual(outgoingRequests, []);
   if (process.env.PROOFR_SCREENSHOT) {
     await desktop.goto(base, { waitUntil: "networkidle" });
@@ -213,5 +242,5 @@ try {
   console.log("Browser smoke passed: matching, sources, exact capture, refresh, dedupe, simulation, mobile, keyboard and résumé intake.");
 } finally {
   await browser?.close();
-  await new Promise((resolve) => server.close(resolve));
+  await server.close();
 }

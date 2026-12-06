@@ -1,0 +1,111 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { validationMessage, type Draft, type GmailAttempt } from "../domain/outreach";
+import { firebaseAuth } from "../services/auth";
+import { gmailConfigured, isMailAddress, loadGoogleOAuth, requestGmailToken, sendGmail } from "../services/gmail";
+import { Link } from "./navigation";
+
+type Sender = { uid: string; email: string };
+
+export function GmailSend({ draft, account, attempts, onAttempt, onBusy }: {
+  draft: Draft;
+  account: { uid: string; email: string | null };
+  attempts: GmailAttempt[];
+  onAttempt: (attempt: GmailAttempt) => void;
+  onBusy: (busy: boolean) => void;
+}) {
+  if (!gmailConfigured) return <p className="gmail-section">Gmail sending is unavailable on this site until it's configured.</p>;
+  if (!account.email) return <p className="gmail-section">Use a FirstReach account with an email address to send through Gmail.</p>;
+  return <GmailForm draft={draft} sender={{ uid: account.uid, email: account.email }} attempts={attempts} onAttempt={onAttempt} onBusy={onBusy} />;
+}
+
+function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
+  draft: Draft;
+  sender: Sender;
+  attempts: GmailAttempt[];
+  onAttempt: (attempt: GmailAttempt) => void;
+  onBusy: (busy: boolean) => void;
+}) {
+  const [recipient, setRecipient] = useState<"self" | "founder">("self");
+  const [founderEmail, setFounderEmail] = useState("");
+  const [notice, setNotice] = useState("");
+  const [sending, setSending] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [oauth, setOAuth] = useState<Awaited<ReturnType<typeof loadGoogleOAuth>>>();
+  const operation = useRef<AbortController | null>(null);
+  const to = recipient === "self" ? sender.email : founderEmail.trim();
+  const previous = attempts.find((entry) => entry.draftId === draft.id && entry.revision === draft.revision &&
+    entry.to.toLowerCase() === to.toLowerCase());
+
+  function load() {
+    setLoadFailed(false);
+    void loadGoogleOAuth().then(setOAuth, () => setLoadFailed(true));
+  }
+
+  useEffect(() => {
+    load();
+    return () => operation.current?.abort();
+  }, []);
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!oauth || operation.current || previous) return;
+    const message = validationMessage(draft.subject, draft.body) || (!isMailAddress(to) ? "Enter one valid recipient email address." : "");
+    if (message) { setNotice(message); return; }
+
+    const controller = new AbortController();
+    operation.current = controller;
+    setSending(true);
+    onBusy(true);
+    setNotice("");
+    try {
+      const token = await requestGmailToken(oauth, sender.email);
+      if (controller.signal.aborted) return;
+      const result = await sendGmail(token, { from: sender.email, to, subject: draft.subject, body: draft.body }, () =>
+        !controller.signal.aborted && firebaseAuth?.currentUser?.uid === sender.uid &&
+        firebaseAuth.currentUser.email === sender.email);
+      onAttempt({
+        ...result, id: crypto.randomUUID(), draftId: draft.id, revision: draft.revision, founderId: draft.founderId,
+        from: sender.email, to, subject: draft.subject, body: draft.body, attemptedAt: new Date().toISOString(),
+      });
+    } catch (error) {
+      if (!controller.signal.aborted) setNotice(error instanceof Error ? error.message : "FirstReach couldn't send the email.");
+    } finally {
+      operation.current = null;
+      if (!controller.signal.aborted) {
+        setSending(false);
+        onBusy(false);
+      }
+    }
+  }
+
+  return <form className="gmail-section" onSubmit={send} aria-label="Send with Gmail">
+    <h2>Send with Gmail</h2>
+    <p className="gmail-address"><strong>From</strong> {sender.email}</p>
+    <label className="field"><span>Send to</span>
+      <select value={recipient} disabled={sending} onChange={(event) => {
+        setRecipient(event.target.value === "founder" ? "founder" : "self");
+        setNotice("");
+      }}>
+        <option value="self">My inbox</option>
+        <option value="founder">Founder</option>
+      </select>
+    </label>
+    {recipient === "self" ? <p className="gmail-address"><strong>To</strong> {sender.email}</p> :
+      <label className="field"><span>Founder email address</span>
+        <input type="email" required maxLength={254} value={founderEmail} disabled={sending} onChange={(event) => {
+          setFounderEmail(event.target.value);
+          setNotice("");
+        }} />
+      </label>}
+    {loadFailed ? <div><p role="status">Google authorization couldn't load.</p><button className="button secondary" type="button" onClick={load}>Retry Google connection</button></div> :
+      <div className="gmail-actions">
+        <button className="button primary" type="submit" disabled={!oauth || sending || Boolean(previous)}>
+          {sending ? "Connecting to Gmail…" : !oauth ? "Loading Gmail…" : recipient === "self" ? "Send to my inbox" : "Send to founder"}
+        </button>
+        {oauth && !previous && <span>Google may ask for permission to send from your account.</span>}
+      </div>}
+    {notice && <p className="notice error" role="alert">{notice}</p>}
+    {previous && <p className="notice" role="status">{previous.state === "sent"
+      ? `Sent through Gmail to ${previous.to}.` : "Gmail may have sent this email. Check your Sent folder before trying again."} <Link to="/tracker" className="source">View tracker</Link></p>}
+  </form>;
+}

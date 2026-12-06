@@ -1,6 +1,6 @@
 # FirstReach methodology and release status
 
-**Evidence recorded on 6 December 2026 IST.** This report documents FirstReach's local release and distinguishes controlled test results from live provider activity.
+**Evidence reviewed through 7 December 2026 IST.** This report documents FirstReach's local release and distinguishes controlled test results from live provider activity.
 
 ## 1. Approach
 
@@ -10,9 +10,11 @@ Mapped's public site demonstrates résumé intake, ranked people, profile contex
 
 ## 2. Data sourcing
 
-The validated catalog includes **34 India-linked companies, 48 founders, and 143 evidence records**. Each company has product and India evidence, and each founder has a role source. The sources include company pages, university publications, and public founder profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
+The validated catalog includes **99 India-linked companies, 163 founders, and 514 evidence records**. Each company has product and India evidence, and each founder has a role source. The sources include company pages, university publications, regulatory filings, and public founder profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
 
-The campus demonstration lists 24 founders with a VIT affiliation source and groups them by VIT Vellore, Chennai, VIT-AP, Bhopal, or VIT with the campus unspecified. The project-fit demonstration pairs a synthetic log-analysis project with SigNoz's documented product. [VIT alumni entrepreneurs](https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet) · [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
+The latest expansion used the YC India directory to discover 10 companies and checked founder roles and education for 20 people against company and university pages. Hunter email lookups are reserved for founders selected for outreach. This batch used zero lookup credits. [YC India directory](https://www.ycombinator.com/companies/location/india)
+
+The campus demonstration lists 27 founders with a VIT affiliation source and groups them by VIT Vellore, Chennai, VIT-AP, Bhopal, or VIT with the campus unspecified. The project-fit demonstration pairs a synthetic log-analysis project with SigNoz's documented product. [VIT alumni entrepreneurs](https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet) · [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
 
 ## 3. Email-finding method
 

@@ -10,7 +10,7 @@ Open PowerShell in the project folder and run the following with Node.js install
 node scripts/serve-preview.mjs
 ```
 
-Open the local preview and choose **Try a sample** for a SigNoz project match. **Find campus matches** saves your background and shows every reviewed founder affiliated with a school or campus you entered. Each card links to the affiliation source. **Try a campus match** without a school entered opens the 24-founder VIT example. [Local preview](http://127.0.0.1:4173)
+Open the local preview, sign in, and choose **Try a sample** for a SigNoz project match. **Find campus matches** saves your background and shows every reviewed founder affiliated with a school or campus you entered. Each card links to the affiliation source. **Try a campus match** without a school entered opens the 27-founder VIT example. [Local preview](http://127.0.0.1:4173)
 
 Open a founder, review the source, edit a draft, select **Save test draft**, and try **Simulate reply**. Your profile and drafts stay in this browser.
 
@@ -18,9 +18,21 @@ The Background page shows **Import résumé text or PDF** by default. Choose a P
 
 ## Sign in
 
-Select **Sign in** to use an email and password or **Continue with Google**. You can also create an account or request a password reset. Each account has its own workspace in the current browser. Guest profiles and drafts are saved in a separate workspace.
+Choose **Sign in** from the FirstReach home page. Sign in with an email and password or choose **Continue with Google** to open your workspace. You can create an account or request a password reset from the same screen. Each account has its own workspace in the current browser. A direct link to an application page opens after you sign in.
 
 To configure another checkout, copy `.env.example` to `.env.local` and fill in the four values from your registered Firebase web app under **Project settings → General → Your apps**. Enable **Email/Password** and **Google** under **Authentication → Sign-in method**. Add the hostname where you run FirstReach to **Authentication → Settings → Authorized domains**. Run `npm run build` to update the preview. [Firebase web setup](https://firebase.google.com/docs/web/setup) · [Google sign-in](https://firebase.google.com/docs/auth/web/google-signin)
+
+## Send a reviewed draft with Gmail
+
+Sign in to FirstReach with an address that has a Gmail or Google Workspace mailbox. On **Review your email**, check the sender and choose **My inbox** or **Founder**. For a founder, enter their email address. Click the send button and give Google permission using the same address shown in **From**. Gmail sends the exact reviewed subject and message. The tracker records Gmail's response in the signed-in workspace. If the result is uncertain, check Gmail's Sent folder before trying again.
+
+To enable this feature on a deployment, configure these settings in your Google Cloud project.
+
+1. Enable the **Gmail API**. [Gmail API in Google Cloud](https://console.cloud.google.com/apis/library/gmail.googleapis.com)
+2. Configure the OAuth consent screen for `openid`, `email`, and `https://www.googleapis.com/auth/gmail.send`. For an external app in testing, add the sender under **Audience → Test users**. Public access to the send scope can require verification. [Consent screen setup](https://developers.google.com/workspace/guides/configure-oauth-consent) · [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)
+3. Use a **Web application** OAuth client with your website origin under **Authorized JavaScript origins**. For local testing, include the exact origin you use, such as `http://localhost:5173`. Set `VITE_GOOGLE_OAUTH_CLIENT_ID` to that client ID in `.env.local` or your build environment, then rebuild. [Web OAuth client setup](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
+
+FirstReach uses the Google access token in the browser for the current send. The login session is managed by Firebase. Preview builds without the OAuth client ID continue to support test drafts.
 
 ## Develop and test
 
@@ -37,9 +49,14 @@ npm run typecheck
 npm test
 npm run build
 npx playwright install chromium
-npm run test:browser
 npm run test:smtp
 npm run evaluate:openings
+```
+
+Run the browser and sign-in checks with the Firebase Authentication emulator.
+
+```powershell
+firebase emulators:exec --only auth --project demo-firstreach "npm run test:browser && node scripts/auth-smoke.mjs"
 ```
 
 To use an existing Chromium installation, point `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable before running the browser test.
@@ -58,7 +75,7 @@ PDF import is included in the preview and production build. FirstReach reads sel
 | `worker/` | Same-origin AI and fixed-recipient owner API |
 | `tests/` | Catalog, ranking, persistence, and Worker contract tests |
 
-The catalog includes 34 companies, 48 founders, and 143 source records. Company products, India connections, founder roles, and reviewed campus affiliations have source links. Curated tags support matching. A hiring claim requires dated evidence.
+The catalog includes 99 companies, 163 founders, and 514 source records, with founder affiliations across 49 campus and institution groups. Enter a school such as Plaksha University, IIT Jodhpur, IIIT Hyderabad, IIM Indore, or BIT Mesra to see its reviewed founders and their industries. Company products, India connections, founder roles, and campus affiliations have source links. Curated tags support matching. A hiring claim requires dated evidence.
 
 ## Optional Cloudflare integration
 

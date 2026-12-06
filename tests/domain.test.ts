@@ -10,8 +10,8 @@ const campusFounder = "sanskriti-dawle";
 
 describe("reviewed catalog", () => {
   it("ships the full reviewed seed and resolves every founder", () => {
-    expect(catalog.companies).toHaveLength(34);
-    expect(catalog.founders).toHaveLength(48);
+    expect(catalog.companies).toHaveLength(99);
+    expect(catalog.founders).toHaveLength(163);
     expect(() => readCatalog({ ...catalog, companies: catalog.companies.slice(1) })).toThrow("Unknown company");
   });
 
@@ -29,7 +29,8 @@ describe("deterministic matches", () => {
   it("lists only sourced VIT founders in the campus view, without a self-reported profile", () => {
     const all = rankFounders(catalog, emptyProfile);
     const vit = findCampusMatches(all, catalog, "");
-    expect(vit).toHaveLength(24);
+    expect(vit).toHaveLength(27);
+    expect(vit.find(({ founder }) => founder.id === "akhil-reddy-kuppismart")?.reasons[0].evidence.affiliationId).toBe("vit");
     expect(vit.some(({ founder }) => founder.id === campusFounder)).toBe(false);
     expect(new Set(vit.map(({ reasons }) => reasons[0].evidence.affiliationId))).toEqual(
       new Set(["vit", "vit-vellore", "vit-chennai", "vit-ap", "vit-bhopal"]));
@@ -41,10 +42,50 @@ describe("deterministic matches", () => {
     const vellore = findCampusMatches(all, catalog, "Vellore Institute of Technology, Vellore, Tamil Nadu");
     expect(vellore).toHaveLength(6);
     expect(vellore.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-vellore")).toBe(true);
-    expect(findCampusMatches(all, catalog, "VIT Campus")).toHaveLength(24);
+    expect(findCampusMatches(all, catalog, "VIT Campus")).toHaveLength(27);
     const combined = findCampusMatches(all, catalog, "BITS Goa\nIndian Institute of Technology Roorkee");
-    expect(combined.map(({ founder }) => founder.id)).toEqual(["harshil-mathur", "sanskriti-dawle", "shashank-kumar"]);
+    expect(combined.map(({ founder }) => founder.id)).toEqual([
+      "harshil-mathur", "rahul-sharma-zetwerk", "sanskriti-dawle", "shashank-kumar",
+    ]);
     expect(findCampusMatches(all, catalog, "BITS Pilani, Hyderabad Campus")).toEqual([]);
+  });
+
+  it("matches new campuses and keeps all sourced affiliations for founders who share both schools", () => {
+    const all = rankFounders(catalog, emptyProfile);
+    const matches = findCampusMatches(all, catalog, "National Institute of Technology Karnataka, Surathkal\nIIMB");
+    expect(matches.map(({ founder }) => founder.id)).toEqual([
+      "abhinav-lal", "peyush-bansal", "sahil-barua", "shashank-nd", "vipul-parekh",
+    ]);
+    const sahil = matches.find(({ founder }) => founder.id === "sahil-barua");
+    expect(sahil?.reasons.map(({ evidence }) => evidence.affiliationId)).toEqual(["nitk-surathkal", "iim-bangalore"]);
+    expect(findCampusMatches(all, catalog, "NIFT Kolkata Campus").map(({ company }) => company.sector)).toEqual(["Fashion and design"]);
+    expect(findCampusMatches(all, catalog, "BITS Pilani, Pilani Campus").map(({ founder }) => founder.id)).toEqual([
+      "hari-menon", "phanindra-sama", "sriharsha-majety",
+    ]);
+    const healthcare = rankFounders(catalog, { ...emptyProfile, school: "IISc Bangalore", sector: "Healthtech" })[0];
+    expect(healthcare.founder.id).toBe("geetha-manjunath");
+    expect(healthcare.reasons.map(({ kind }) => kind)).toEqual(["shared_school", "sector_fit"]);
+  });
+
+  it("matches new schools and industries without conflating BIT and BITS campuses", () => {
+    const all = rankFounders(catalog, emptyProfile);
+    expect(findCampusMatches(all, catalog, "Birla Institute of Technology, Mesra").map(({ founder }) => founder.id))
+      .toEqual(["amit-chaudhary-lenskart"]);
+    expect(findCampusMatches(all, catalog, "BITS Pilani (campus unspecified)").map(({ founder }) => founder.id))
+      .toEqual(["ishan-bansal", "nandan-reddy"]);
+    expect(findCampusMatches(all, catalog, "ICT Mumbai").map(({ founder }) => founder.id))
+      .toEqual(["nidhi-pant", "vaibhav-tidke"]);
+    const cloud = rankFounders(catalog, { ...emptyProfile, school: "IITG", sector: "Cloud data protection" })[0];
+    expect(cloud.founder.id).toBe("jaspreet-singh-druva");
+    expect(cloud.reasons.map(({ kind }) => kind)).toEqual(["shared_school", "sector_fit"]);
+  });
+
+  it("lists the sourced YC founders when their campus is entered", () => {
+    const all = rankFounders(catalog, emptyProfile);
+    const plaksha = findCampusMatches(all, catalog, "Plaksha University, Mohali");
+    expect(plaksha.map(({ founder }) => founder.id)).toEqual(["rishi-laddha", "tushar-goyal-waybill"]);
+    expect(plaksha.every(({ reasons }) => reasons[0].evidence.affiliationId === "plaksha-mohali")).toBe(true);
+    expect(findCampusMatches(all, catalog, "Stanford").map(({ founder }) => founder.id)).toEqual(["arjun-soin"]);
   });
 
   it("recognizes VIT aliases and keeps an explicit Chennai match campus-specific", () => {
@@ -57,7 +98,7 @@ describe("deterministic matches", () => {
     expect(chennai.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-chennai")).toBe(true);
     const acrossVIT = rankFounders(catalog, { ...emptyProfile, school: "VIT Campus" })
       .filter(({ reasons }) => reasons.some(({ kind }) => kind === "shared_school"));
-    expect(acrossVIT).toHaveLength(24);
+    expect(acrossVIT).toHaveLength(27);
   });
   it("matches the Goa campus exactly, including reviewed aliases", () => {
     const exact = rankFounders(catalog, { ...samples.campus, school: "BITS Goa" })[0];

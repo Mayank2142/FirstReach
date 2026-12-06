@@ -47,3 +47,211 @@ school,VIT Bhopal University,vit-bhopal
 school,VIT Bhopal Campus,vit-bhopal
 school,"Vellore Institute of Technology, Bhopal",vit-bhopal
 school,"VIT Bhopal, Madhya Pradesh",vit-bhopal
+school,IIT Madras,iit-madras
+school,Indian Institute of Technology Madras,iit-madras
+school,"Indian Institute of Technology (IIT), Madras",iit-madras
+school,"IIT Madras, Chennai",iit-madras
+school,IIT Chennai,iit-madras
+school,IIT Kanpur,iit-kanpur
+school,Indian Institute of Technology Kanpur,iit-kanpur
+school,"Indian Institute of Technology (IIT), Kanpur",iit-kanpur
+school,"IIT Kanpur, Uttar Pradesh",iit-kanpur
+school,IIM Ahmedabad,iim-ahmedabad
+school,IIMA,iim-ahmedabad
+school,Indian Institute of Management Ahmedabad,iim-ahmedabad
+school,"IIM Ahmedabad, Gujarat",iim-ahmedabad
+school,IISc Bengaluru,iisc-bengaluru
+school,IISc,iisc-bengaluru
+school,IISc Bangalore,iisc-bengaluru
+school,Indian Institute of Science,iisc-bengaluru
+school,Indian Institute of Science Bengaluru,iisc-bengaluru
+school,Indian Institute of Science Bangalore,iisc-bengaluru
+school,"Indian Institute of Science (IISc), Bengaluru",iisc-bengaluru
+school,"NIT Karnataka, Surathkal",nitk-surathkal
+school,NIT Surathkal,nitk-surathkal
+school,NITK,nitk-surathkal
+school,NIT Karnataka,nitk-surathkal
+school,NITK Surathkal,nitk-surathkal
+school,National Institute of Technology Karnataka,nitk-surathkal
+school,"National Institute of Technology Karnataka, Surathkal",nitk-surathkal
+school,IIM Bangalore,iim-bangalore
+school,IIMB,iim-bangalore
+school,IIM Bengaluru,iim-bangalore
+school,Indian Institute of Management Bangalore,iim-bangalore
+school,Indian Institute of Management Bengaluru,iim-bangalore
+school,"BITS Pilani, Pilani Campus",bits-pilani
+school,BITS Pilani,bits-pilani
+school,"BITS Pilani, Rajasthan",bits-pilani
+school,"Birla Institute of Technology and Science, Pilani",bits-pilani
+school,"Birla Institute of Technology and Science, Pilani Campus",bits-pilani
+school,IIT Delhi,iit-delhi
+school,IITD,iit-delhi
+school,Indian Institute of Technology Delhi,iit-delhi
+school,"Indian Institute of Technology (IIT), Delhi",iit-delhi
+school,"IIT Delhi, New Delhi",iit-delhi
+school,IIT Kharagpur,iit-kharagpur
+school,IIT KGP,iit-kharagpur
+school,IITKGP,iit-kharagpur
+school,Indian Institute of Technology Kharagpur,iit-kharagpur
+school,"IIT Kharagpur, West Bengal",iit-kharagpur
+school,NIFT Kolkata,nift-kolkata
+school,NIFT Kolkata Campus,nift-kolkata
+school,National Institute of Fashion Technology Kolkata,nift-kolkata
+school,"National Institute of Fashion Technology (NIFT), Kolkata",nift-kolkata
+school,"MES College of Engineering, Kuttippuram",mes-kuttippuram
+school,MES College of Engineering,mes-kuttippuram
+school,MESCE,mes-kuttippuram
+school,MESCE Kuttippuram,mes-kuttippuram
+school,"MES College of Engineering, Kuttippuram, Kerala",mes-kuttippuram
+school,ISB Hyderabad,isb-hyderabad
+school,ISB Hyderabad Campus,isb-hyderabad
+school,"Indian School of Business, Hyderabad",isb-hyderabad
+school,IIT Bhubaneswar,iit-bhubaneswar
+school,IIT BBS,iit-bhubaneswar
+school,IITBBS,iit-bhubaneswar
+school,Indian Institute of Technology Bhubaneswar,iit-bhubaneswar
+school,"IIT Bhubaneswar, Odisha",iit-bhubaneswar
+school,"Shri Ram College of Commerce, Delhi",srcc-delhi
+school,SRCC,srcc-delhi
+school,SRCC Delhi,srcc-delhi
+school,Shri Ram College of Commerce,srcc-delhi
+school,"Shri Ram College of Commerce, University of Delhi",srcc-delhi
+school,"Shri Ram College of Commerce, Delhi University",srcc-delhi
+school,"St. Stephen's College, Delhi",st-stephens-delhi
+school,St. Stephen's College,st-stephens-delhi
+school,St Stephen's College,st-stephens-delhi
+school,St Stephens College,st-stephens-delhi
+school,"St. Stephen's College, University of Delhi",st-stephens-delhi
+school,"St. Stephen's College, Delhi University",st-stephens-delhi
+school,"St. Stephen’s College, Delhi",st-stephens-delhi
+school,IIT Bombay,iit-bombay
+school,IITB,iit-bombay
+school,IIT Mumbai,iit-bombay
+school,Indian Institute of Technology Bombay,iit-bombay
+school,"Indian Institute of Technology (IIT), Bombay",iit-bombay
+school,"IIT Bombay, Mumbai",iit-bombay
+topic,Healthtech,health technology
+topic,Foodtech,food technology
+topic,EVs,electric vehicles
+topic,Agri-tech,agricultural technology
+topic,Agritech,agricultural technology
+topic,Cleantech,climate technology
+school,IIM Calcutta,iim-calcutta
+school,IIM Kolkata,iim-calcutta
+school,IIMC,iim-calcutta
+school,Indian Institute of Management Calcutta,iim-calcutta
+school,Indian Institute of Management Kolkata,iim-calcutta
+school,BITS Pilani (campus unspecified),bits-campus-unspecified
+school,Birla Institute of Technology and Science,bits-campus-unspecified
+school,BITS (campus unspecified),bits-campus-unspecified
+school,XLRI Jamshedpur,xlri-jamshedpur
+school,XLRI,xlri-jamshedpur
+school,XLRI Xavier School of Management,xlri-jamshedpur
+school,Xavier School of Management Jamshedpur,xlri-jamshedpur
+school,ITM Gwalior,itm-gwalior
+school,Institute of Technology and Management Gwalior,itm-gwalior
+school,ITM Gwalior Madhya Pradesh,itm-gwalior
+school,Delhi Technological University,dtu-delhi
+school,DTU,dtu-delhi
+school,DTU Delhi,dtu-delhi
+school,Delhi College of Engineering,dtu-delhi
+school,DCE Delhi,dtu-delhi
+school,"St. Xavier's College, Kolkata",st-xaviers-kolkata
+school,St Xavier's College Kolkata,st-xaviers-kolkata
+school,St Xaviers College Kolkata,st-xaviers-kolkata
+school,"St. Xavier’s College, Kolkata",st-xaviers-kolkata
+school,SXC Kolkata,st-xaviers-kolkata
+school,BIT Mesra,bit-mesra
+school,BIT Mesra Ranchi,bit-mesra
+school,Birla Institute of Technology Mesra,bit-mesra
+school,Birla Institute of Technology Mesra Ranchi,bit-mesra
+school,HBTU Kanpur,hbtu-kanpur
+school,HBTI Kanpur,hbtu-kanpur
+school,HBTU,hbtu-kanpur
+school,HBTI,hbtu-kanpur
+school,Harcourt Butler Technical Institute,hbtu-kanpur
+school,Harcourt Butler Technical University,hbtu-kanpur
+school,Harcourt Butler Technical University Kanpur,hbtu-kanpur
+school,"IIT (BHU), Varanasi",iit-bhu
+school,IIT BHU,iit-bhu
+school,IIT Varanasi,iit-bhu
+school,IIT BHU Varanasi,iit-bhu
+school,Indian Institute of Technology BHU,iit-bhu
+school,Indian Institute of Technology (Banaras Hindu University),iit-bhu
+school,ICT Mumbai,ict-mumbai
+school,Institute of Chemical Technology Mumbai,ict-mumbai
+school,Institute of Chemical Technology,ict-mumbai
+school,ICT (UDCT) Mumbai,ict-mumbai
+school,UDCT Mumbai,ict-mumbai
+school,"SASTRA University, Thanjavur",sastra-thanjavur
+school,SASTRA,sastra-thanjavur
+school,SASTRA University,sastra-thanjavur
+school,SASTRA Thanjavur,sastra-thanjavur
+school,SASTRA Deemed University,sastra-thanjavur
+school,"Shanmugha Arts, Science, Technology and Research Academy",sastra-thanjavur
+school,VNIT Nagpur,vnit-nagpur
+school,VNIT,vnit-nagpur
+school,NIT Nagpur,vnit-nagpur
+school,Visvesvaraya National Institute of Technology,vnit-nagpur
+school,Visvesvaraya National Institute of Technology Nagpur,vnit-nagpur
+school,IIM Lucknow,iim-lucknow
+school,IIML,iim-lucknow
+school,Indian Institute of Management Lucknow,iim-lucknow
+school,IIT Guwahati,iit-guwahati
+school,IITG,iit-guwahati
+school,Indian Institute of Technology Guwahati,iit-guwahati
+school,IIT Guwahati Assam,iit-guwahati
+topic,EdTech,education technology
+topic,Food preservation,food processing
+topic,Ad tech,advertising technology
+school,IIT Jodhpur,iit-jodhpur
+school,IITJ,iit-jodhpur
+school,Indian Institute of Technology Jodhpur,iit-jodhpur
+school,IIT Jodhpur Rajasthan,iit-jodhpur
+school,IIIT Hyderabad,iiit-hyderabad
+school,IIITH,iiit-hyderabad
+school,IIIT-H,iiit-hyderabad
+school,International Institute of Information Technology Hyderabad,iiit-hyderabad
+school,IIIT Hyderabad Telangana,iiit-hyderabad
+school,Panjab University,panjab-university
+school,Panjab University Chandigarh,panjab-university
+school,PU Chandigarh,panjab-university
+school,"Chhatrapati Shahu Ji Maharaj University, Kanpur",csjmu-kanpur
+school,Chhatrapati Shahu Ji Maharaj University,csjmu-kanpur
+school,CSJMU,csjmu-kanpur
+school,Kanpur University,csjmu-kanpur
+school,Shri Shahu Ji Maharaj University Kanpur,csjmu-kanpur
+school,IIST Thiruvananthapuram,iist-thiruvananthapuram
+school,IIST,iist-thiruvananthapuram
+school,IIST Trivandrum,iist-thiruvananthapuram
+school,Indian Institute of Space Science and Technology,iist-thiruvananthapuram
+school,Indian Institute of Space Science and Technology Thiruvananthapuram,iist-thiruvananthapuram
+school,University of Mumbai,mumbai-university
+school,Mumbai University,mumbai-university
+school,University of Bombay,mumbai-university
+school,"NMIMS MPSTME, Mumbai",nmims-mpstme-mumbai
+school,NMIMS Mumbai,nmims-mpstme-mumbai
+school,MPSTME Mumbai,nmims-mpstme-mumbai
+school,Mukesh Patel School of Technology Management and Engineering,nmims-mpstme-mumbai
+school,Mukesh Patel School of Technology Management & Engineering,nmims-mpstme-mumbai
+school,MNNIT Allahabad,mnnit-allahabad
+school,MNNIT,mnnit-allahabad
+school,MNNIT Prayagraj,mnnit-allahabad
+school,NIT Allahabad,mnnit-allahabad
+school,Motilal Nehru National Institute of Technology Allahabad,mnnit-allahabad
+school,AIIMS New Delhi,aiims-delhi
+school,AIIMS Delhi,aiims-delhi
+school,All India Institute of Medical Sciences New Delhi,aiims-delhi
+school,IIM Indore,iim-indore
+school,IIMI,iim-indore
+school,Indian Institute of Management Indore,iim-indore
+school,IIM Indore Madhya Pradesh,iim-indore
+topic,Agri IoT,farm monitoring
+topic,Prefab construction,modular construction
+topic,Digital health devices,medical devices
+school,Plaksha University,plaksha-mohali
+school,Plaksha,plaksha-mohali
+school,"Plaksha University, Mohali",plaksha-mohali
+school,Plaksha Mohali,plaksha-mohali
+school,Stanford University,stanford
+school,Stanford,stanford

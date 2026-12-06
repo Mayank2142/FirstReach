@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Globe, Users, Bookmark } from "lucide-react";
 import "./hero.css";
 
-export function Hero({ navigate }: { navigate: (path: string) => void }) {
+export function Hero({ navigate, signedIn }: { navigate: (path: string) => void; signedIn: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const frame = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -43,7 +43,9 @@ export function Hero({ navigate }: { navigate: (path: string) => void }) {
             {["Your background", "Founders", "Tracker"].map(label => <button key={label} onClick={() => open(label)} className="bg-transparent border-0 text-inherit hover:text-white">{label}</button>)}
           </div>
         </div>
-        <button onClick={() => open("Sign in")} className="liquid-glass rounded-full px-6 py-2 text-sm">Sign in</button>
+        <button onClick={() => navigate(signedIn ? "/background" : "/login")} className="liquid-glass rounded-full px-6 py-2 text-sm">
+          {signedIn ? "Open workspace" : "Sign in"}
+        </button>
       </nav>
     </header>
     <main id="main" tabIndex={-1} className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center md:-translate-y-[20%]">

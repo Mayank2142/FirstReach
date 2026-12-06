@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { createUserWithEmailAndPassword, GoogleAuthProvider, sendPasswordResetEmail,
   signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
 import { authErrorMessage, firebaseAuth } from "../services/auth";
-import { Link } from "../ui/navigation";
 
 type Mode = "signin" | "signup" | "reset";
 
@@ -98,6 +97,5 @@ export function Login() {
         </> : <button type="button" className="button text-button" disabled={busy} onClick={() => changeMode("signin")}>Back to sign in</button>}
       </div>
     </> : <p className="notice" role="status">Firebase sign-in is not configured for this build.</p>}
-    <Link to="/background" className="button text-button">Continue as guest</Link>
   </section>;
 }

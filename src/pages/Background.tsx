@@ -38,24 +38,13 @@ export function Background({ profile, catalog, onConfirm }: {
 
   return <>
     <section className="hero">
-      <div className="hero-copy">
-        <h1>Find founders to contact</h1>
-        <p>See how your projects, skills, or education connect to what founders are building.</p>
-        <div className="sample-actions">
-          <button className="button primary" type="button" onClick={() => onConfirm(samples.engineering)}>Try a sample</button>
-          {form.school.trim() ? <button type="button" className="button text-button" onClick={() => confirm("campus")}>Try a campus match</button>
-            : <Link className="button text-button" to="/matches/campus">Try a campus match</Link>}
-        </div>
+      <h1>Find founders to contact</h1>
+      <p>See how your projects, skills, or education connect to what founders are building.</p>
+      <div className="sample-actions">
+        <button className="button primary" type="button" onClick={() => onConfirm(samples.engineering)}>Try a sample</button>
+        {form.school.trim() ? <button type="button" className="button text-button" onClick={() => confirm("campus")}>Try a campus match</button>
+          : <Link className="button text-button" to="/matches/campus">Try a campus match</Link>}
       </div>
-      <aside className="preview" aria-label="Example match">
-        <div className="preview-top">Example match</div>
-        <div className="preview-company"><span className="avatar avatar-large" aria-hidden="true">SN</span><div><strong>SigNoz</strong><span>Observability</span></div></div>
-        <div className="preview-reason">
-          <span className="pill">Project fit</span>
-          <p>SigNoz works on application logs, which fits a project about finding recurring errors.</p>
-          <a href="https://signoz.io/docs/logs-management/overview/" target="_blank" rel="noreferrer">View the source <span aria-hidden="true">↗</span></a>
-        </div>
-      </aside>
     </section>
     <section className="panel profile-panel" id="profile">
       <div className="section-heading">

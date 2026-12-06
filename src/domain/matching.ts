@@ -89,17 +89,19 @@ export function findCampusMatches(matches: Match[], catalog: Catalog, school: st
   if (!schools.size) schools.add("vit");
 
   return matches.flatMap((match) => {
-    const exactSchool = match.evidence.find((item) => item.kind === "affiliation" && item.affiliationKind === "school" &&
+    const exactSchools = match.evidence.filter((item) => item.kind === "affiliation" && item.affiliationKind === "school" &&
       schools.has(item.affiliationId));
-    const evidence = exactSchool ?? (schools.has("vit") ? match.evidence.find(isVitAffiliation) : undefined);
-    if (!evidence) return [];
-    const id = evidence.affiliationId;
-    const label = vitCampusNames[id] ?? catalog.aliases.find((alias) => alias.kind === "school" && alias.canonical === id)?.label ?? id;
-    const reason: Reason = {
-      kind: "shared_school", label, description: evidence.fact,
-      field: null, evidence, points: 0,
-    };
-    return [{ ...match, reasons: [reason, ...match.reasons.filter((item) => item.evidence.id !== evidence.id)] }];
+    const relatedSchools = schools.has("vit")
+      ? match.evidence.filter((item) => isVitAffiliation(item) && !schools.has(item.affiliationId)) : [];
+    const campusEvidence = [...exactSchools, ...relatedSchools];
+    if (!campusEvidence.length) return [];
+    const reasons = campusEvidence.map((evidence): Reason => {
+      const id = evidence.affiliationId;
+      const label = vitCampusNames[id] ?? catalog.aliases.find((alias) => alias.kind === "school" && alias.canonical === id)?.label ?? id;
+      return { kind: "shared_school", label, description: evidence.fact, field: null, evidence, points: 0 };
+    });
+    const matchedEvidence = new Set(campusEvidence.map((item) => item.id));
+    return [{ ...match, reasons: [...reasons, ...match.reasons.filter((item) => !matchedEvidence.has(item.evidence.id))] }];
   });
 }
 

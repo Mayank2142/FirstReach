@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
 import type { Evidence } from "../domain/catalog";
-import { validationMessage, type Capture, type Draft, type OwnerAttempt } from "../domain/outreach";
+import { validationMessage, type Capture, type Draft, type GmailAttempt, type OwnerAttempt } from "../domain/outreach";
 import type { Match } from "../domain/matching";
 import { sendOwnerTest } from "../services/api";
+import { GmailSend } from "../ui/GmailSend";
 import { EmptyState, Link } from "../ui/navigation";
 import { SourceLink } from "./Discovery";
 
@@ -11,13 +12,17 @@ interface DraftPageProps {
   match?: Match;
   evidence?: Evidence;
   ownerTestConfigured: boolean;
+  account: { uid: string; email: string | null };
+  gmailAttempts: GmailAttempt[];
+  onGmailAttempt: (attempt: GmailAttempt) => void;
   onChange: (changes: Partial<Pick<Draft, "subject" | "body">>) => void;
   onCapture: () => void;
   onAttempt: (attempt: OwnerAttempt) => void;
 }
 
-export function DraftPage({ draft, match, evidence, ownerTestConfigured, onChange, onCapture, onAttempt }: DraftPageProps) {
+export function DraftPage({ draft, match, evidence, ownerTestConfigured, account, gmailAttempts, onGmailAttempt, onChange, onCapture, onAttempt }: DraftPageProps) {
   const [sending, setSending] = useState(false);
+  const [gmailSending, setGmailSending] = useState(false);
   const [confirmation, setConfirmation] = useState(false);
   const [secret, setSecret] = useState("");
   const [notice, setNotice] = useState("");
@@ -55,13 +60,14 @@ export function DraftPage({ draft, match, evidence, ownerTestConfigured, onChang
     <div className="split">
       <section className="panel content-panel editor" aria-label="Draft editor">
         <label className="field"><span>Subject</span>
-          <input maxLength={160} value={draft.subject} onChange={(event) => onChange({ subject: event.target.value })} />
+          <input maxLength={160} value={draft.subject} readOnly={gmailSending} onChange={(event) => onChange({ subject: event.target.value })} />
         </label>
         <label className="field"><span>Message</span>
-          <textarea rows={12} maxLength={5000} value={draft.body} onChange={(event) => onChange({ body: event.target.value })} />
+          <textarea rows={12} maxLength={5000} value={draft.body} readOnly={gmailSending} onChange={(event) => onChange({ body: event.target.value })} />
         </label>
-        <div className="editor-footer"><span>Test drafts stay in this browser.</span><button className="button primary" onClick={capture}>Save test draft</button></div>
+        <div className="editor-footer"><span>Test drafts stay in this browser.</span><button className="button secondary" disabled={gmailSending} onClick={capture}>Save test draft</button></div>
         {notice && <p className="notice" role="status">{notice}</p>}
+        <GmailSend account={account} draft={draft} attempts={gmailAttempts} onAttempt={onGmailAttempt} onBusy={setGmailSending} />
         {ownerTestConfigured && <details className="owner-settings">
           <summary>Owner-only inbox test</summary>
           <form onSubmit={send}>
@@ -88,19 +94,30 @@ function formatDate(value: string) {
   return Number.isNaN(parsed.getTime()) ? "Date unavailable" : dateDisplay.format(parsed);
 }
 
-export function Tracker({ captures, attempts, matches, onReply, onNote, onReceipt }: {
+export function Tracker({ captures, attempts, gmailAttempts, matches, onReply, onNote, onReceipt }: {
   captures: Capture[]; attempts: OwnerAttempt[]; matches: Match[];
+  gmailAttempts: GmailAttempt[];
   onReply: (id: string) => void; onNote: (id: string, note: string) => void; onReceipt: (id: string) => void;
 }) {
   const names = new Map(matches.map(({ founder, company }) => [founder.id, `${founder.name} · ${company.name}`]));
   return <>
     <div className="page-heading">
-      <div><h1>Outreach tracker</h1><p>See your saved test drafts and test email results.</p></div>
+      <div><h1>Outreach tracker</h1><p>See your saved drafts and email results.</p></div>
       <Link to="/matches" className="button secondary">Find a founder</Link>
     </div>
-    {captures.length === 0 && attempts.length === 0 && <EmptyState title="No test drafts yet" action={<Link to="/matches" className="button primary">Go to matches</Link>}>
+    {captures.length === 0 && attempts.length === 0 && gmailAttempts.length === 0 && <EmptyState title="No test drafts yet" action={<Link to="/matches" className="button primary">Go to matches</Link>}>
       Open a founder and save a test draft to see it here.
     </EmptyState>}
+    {gmailAttempts.length > 0 && <section className="tracker-section" aria-label="Gmail sends">
+      <div className="list-heading"><strong>Gmail sends</strong><span>{gmailAttempts.length} recorded</span></div>
+      <div className="stack">{gmailAttempts.map((attempt) => <article className="panel content-panel tracker-card" key={attempt.id}>
+        <div className="tracker-top"><div><h2>{attempt.subject}</h2>
+          <p className="gmail-address">To {attempt.to} · {formatDate(attempt.attemptedAt)}</p></div>
+          <span className="pill">{attempt.state === "sent" ? "Sent through Gmail" : "Check Gmail Sent"}</span>
+        </div>
+        <details className="snapshot"><summary>View sent draft</summary><pre>{attempt.body}</pre></details>
+      </article>)}</div>
+    </section>}
     {captures.length > 0 && <section className="tracker-section" aria-label="Test drafts">
       <div className="list-heading"><strong>Test drafts</strong><span>{captures.length} saved</span></div>
       <div className="stack">{captures.map((capture) => <article className="panel content-panel tracker-card" key={capture.id}>

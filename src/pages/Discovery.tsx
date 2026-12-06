@@ -35,8 +35,13 @@ export function Matches({ matches, profile }: { matches: Match[]; profile: Profi
 export function CampusMatches({ matches, school }: { matches: Match[]; school: string }) {
   const [campus, setCampus] = useState("");
   const schools = profileAffiliations(school);
-  const available = new Map(matches.map(({ reasons: [reason] }) => [reason.evidence.affiliationId, reason.label]));
-  const visible = campus ? matches.filter((match) => match.reasons[0]?.evidence.affiliationId === campus) : matches;
+  const available = new Map(matches.flatMap(({ reasons }) => reasons.filter((reason) =>
+    reason.kind === "shared_school" && reason.field === null).map((reason) => [reason.evidence.affiliationId, reason.label])));
+  const visible = campus ? matches.flatMap((match) => {
+    const reason = match.reasons.find((item) => item.kind === "shared_school" && item.field === null &&
+      item.evidence.affiliationId === campus);
+    return reason ? [{ ...match, reasons: [reason, ...match.reasons.filter((item) => item !== reason)] }] : [];
+  }) : matches;
   return <>
     <div className="page-heading">
       <div>
@@ -72,7 +77,7 @@ function MatchList({ matches, campus = false }: { matches: Match[]; campus?: boo
           <span className="avatar" aria-hidden="true">{initials(match.founder.name)}</span>
           <div>
             <h2><Link to={url}>{match.founder.name}</Link></h2>
-            <p>{match.founder.title} · {match.company.name}</p>
+            <p>{match.founder.title} · {match.company.name}{campus && ` · ${match.company.sector}`}</p>
           </div>
         </div>
         <div className="match-reason">
