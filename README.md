@@ -12,7 +12,7 @@ node scripts/serve-preview.mjs
 
 Open [http://127.0.0.1:4173](http://127.0.0.1:4173). Choose **Try a sample** for a SigNoz project match or **Try a campus match** for a Thinkerbell Labs shared-school match. Open a founder, review the source, edit a draft, select **Save test draft**, and try **Simulate reply**. Your profile and drafts stay in this browser.
 
-Use **Import résumé text or PDF** to review suggested profile fields before copying them into the editor. Pasted text is available in the base build. Optional PDF extraction needs the pinned PDF.js files described below. The résumé stays in the browser.
+The Background page shows **Import résumé text or PDF** by default. Choose a PDF to see its extracted text and profile suggestions, or paste text and select **Suggest profile fields**. Review the suggested education, employers, projects, and skills, then copy the fields you want. The résumé stays in the browser.
 
 ## Develop and test
 
@@ -36,7 +36,7 @@ npm run evaluate:openings
 
 To use an existing Chromium installation, point `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable before running the browser test.
 
-For the optional PDF parser, run `npm run setup:pdf` and rebuild. The setup copies a pinned PDF.js release into same-origin static assets. The parser uses the text layer from up to the first five pages. Manual entry and paste-based intake support scanned or unreadable documents. [PDF.js project](https://mozilla.github.io/pdf.js/getting_started/)
+PDF import is included in the preview and production build. FirstReach reads selectable text from up to 10 pages and 40,000 characters in PDFs up to 8 MB. For image-only scans, paste text from a searchable copy or fill in the fields directly. [PDF.js project](https://mozilla.github.io/pdf.js/getting_started/)
 
 ## Project layout
 

@@ -147,11 +147,15 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-sp
 summary { cursor: pointer; color: var(--green); font-size: 14px; font-weight: 650; }
 .owner-settings, .more-reasons { margin-top: 15px; padding-top: 12px; border-top: 1px solid #dfe6dc; }
 .resume-import { background: #f3f5ee; border: 1px solid #dfe6dc; border-radius: 8px; margin-bottom: 17px; padding: 12px; }
+.resume-import h3 { margin: 0; font-size: 17px; }
 .resume-import p { color: var(--muted); font-size: 14px; margin: 9px 0; }
+.resume-text { margin-top: 12px; }
+.import-file-name { overflow-wrap: anywhere; }
 .import-actions { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 9px; }
 .file-field { flex: 0 1 250px; }
 .import-review { display: grid; gap: 8px; border: 1px solid #dfe6dc; border-radius: 7px; margin-top: 9px; }
 .import-review .button { justify-self: start; }
+.import-value { display: block; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow-y: auto; }
 .owner-settings form { display: grid; gap: 12px; margin-top: 5px; }
 .owner-settings form .button { justify-self: start; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 14px; }

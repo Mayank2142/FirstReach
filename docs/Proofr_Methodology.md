@@ -30,7 +30,7 @@ One trace is **log-analysis project → SigNoz log-management documentation → 
 
 FirstReach uses a React, Vite and TypeScript app, npm, Vitest, Playwright, and small offline scripts. The draft editor opens with a template that the user can edit. The separate Workers AI evaluation sends an approved topic and a constrained question format to the model. Founder names, affiliations and match reasons come from reviewed catalog data. [Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/)
 
-Pasted résumé text is processed locally and suggestions require explicit selection before copying. The optional PDF.js adapter uses same-origin assets when installed. The repository could not download the pinned PDF.js package in this environment. Browser coverage for the PDF suggestion path used a parser fixture. [PDF.js](https://mozilla.github.io/pdf.js/getting_started/)
+Pasted text and PDF files are processed in the browser. The parser reads education, employers, skill categories, project descriptions and technologies, and explicit career interests. The user reviews suggestions before copying them. The same-origin PDF.js build extracts the text layer and exposes the full extracted text for review. [PDF.js](https://mozilla.github.io/pdf.js/getting_started/)
 
 ## 6. Tech stack and architecture
 
@@ -51,7 +51,7 @@ An illustrative Granite compute cost is **about $0.022 per 1,000 calls** before 
 | Core local demo | Production build, 18 automated tests, desktop and mobile Chromium walkthrough, keyboard check, résumé review, and controlled SMTP smoke test passed. The walkthrough captured exact draft text and preserved it across refresh. [Recorded demo](Proofr_Demo.gif) |
 | Hosted release | Cloudflare Worker configuration is in the project. Account credentials, a live deployment and verified owner addressing were unavailable during this pass. |
 | Live AI and sender | Automated API and protocol evidence is available. Live model quality, external mail receipt and verifier pass remain unmeasured. |
-| PDF | Paste-based import works directly. The optional PDF parser setup requires registry access. Text-only handling covers up to five pages after setup. |
+| PDF | The build includes a PDF.js worker and tests the upload flow with a real, synthetic PDF. Text extraction covers up to 10 pages, 40,000 characters, and 8 MB. Image-only scans need a searchable copy or manual entry. |
 | Source install | A fresh npm install could not reach the registry in this workspace. The Windows-local production build and browser checks used available dependencies. |
 | External submission | The README and methodology are available in the project. External publication and form submission are separate from the local build. |
 

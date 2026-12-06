@@ -1,14 +1,15 @@
 import { useState, type FormEvent } from "react";
 import type { Catalog } from "../domain/catalog";
 import { emptyProfile, samples, type Profile } from "../domain/matching";
+import { profileFieldLimits } from "../services/resume";
 import { ResumeImport } from "../ui/ResumeImport";
 
-const fields: { key: keyof Profile; label: string; placeholder: string; required?: boolean }[] = [
+const fields: { key: keyof Profile; label: string; placeholder: string; required?: boolean; rows?: number }[] = [
   { key: "name", label: "Your name", placeholder: "e.g. Aarav Rao", required: true },
-  { key: "school", label: "School and campus", placeholder: "e.g. BITS Pilani, Goa Campus" },
-  { key: "employer", label: "Previous employer", placeholder: "e.g. a company you worked at" },
+  { key: "school", label: "School and campus", placeholder: "One school per line", rows: 2 },
+  { key: "employer", label: "Previous employers", placeholder: "One company per line", rows: 2 },
   { key: "role", label: "Role you’re interested in", placeholder: "e.g. Backend engineering" },
-  { key: "skills", label: "Skills", placeholder: "e.g. TypeScript, Python" },
+  { key: "skills", label: "Skills", placeholder: "e.g. TypeScript, Python", rows: 3 },
   { key: "sector", label: "Industry or area of interest", placeholder: "e.g. Developer tools" },
 ];
 
@@ -61,19 +62,22 @@ export function Background({ profile, catalog, onConfirm }: {
       }} />
       <form onSubmit={submit}>
         <div className="form-grid">
-          {fields.map((field) => <label className="field" key={field.key}>
-            <span>{field.label}{field.required && <span className="required"> *</span>}</span>
-            <input value={form[field.key]} onChange={(event) => set(field.key, event.target.value)}
-              required={field.required} placeholder={field.placeholder} maxLength={100} autoComplete={field.key === "name" ? "name" : "off"} />
+          {fields.map(({ key, label, required, placeholder, rows }) => <label className="field" key={key}>
+            <span id={key + "-label"}>{label}{required && <span className="required"> *</span>}</span>
+            {rows ? <textarea rows={rows} value={form[key]} onChange={(event) => set(key, event.target.value)}
+              aria-labelledby={key + "-label"} placeholder={placeholder} maxLength={profileFieldLimits[key]} />
+              : <input value={form[key]} onChange={(event) => set(key, event.target.value)}
+                required={required} placeholder={placeholder} maxLength={profileFieldLimits[key]} autoComplete={key === "name" ? "name" : "off"} />}
           </label>)}
-          <label className="field"><span>A project you’ve built</span>
-            <textarea rows={2} value={form.project} onChange={(event) => set("project", event.target.value)}
-              placeholder="Describe one project in your own words" maxLength={450} />
+          <label className="field"><span id="projects-label">Projects you've built</span>
+            <textarea rows={5} value={form.project} onChange={(event) => set("project", event.target.value)}
+              aria-labelledby="projects-label" placeholder="Add a name and description for each project" maxLength={profileFieldLimits.project} />
           </label>
-          <label className="field"><span>Project topics</span>
-            <input value={form.projectTopics} onChange={(event) => set("projectTopics", event.target.value)}
-              placeholder="e.g. Log analysis, Observability" maxLength={120} />
-            <small>Separate each topic with a comma.</small>
+          <label className="field"><span id="project-topics-label">Project topics</span>
+            <textarea rows={3} value={form.projectTopics} onChange={(event) => set("projectTopics", event.target.value)}
+              aria-labelledby="project-topics-label" aria-describedby="project-topics-help"
+              placeholder="e.g. Log analysis, Observability" maxLength={profileFieldLimits.projectTopics} />
+            <small id="project-topics-help">Separate each topic with a comma.</small>
           </label>
         </div>
         {error && <p className="notice error" role="alert">{error}</p>}

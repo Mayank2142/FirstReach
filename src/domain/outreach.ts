@@ -1,5 +1,5 @@
 import type { Evidence } from "./catalog.ts";
-import { contextReason, type Match, type Profile, type ReasonKind } from "./matching.ts";
+import { contextReason, profileAffiliations, splitProfileValues, type Match, type Profile, type ReasonKind } from "./matching.ts";
 
 export interface Draft {
   id: string;
@@ -41,21 +41,30 @@ export function baseOpening(evidence: Evidence): string {
   return `I read that ${evidence.fact.replace(/[.!?]+$/, "")}.`;
 }
 
+function projectExcerpt(value: string): string {
+  const [title, description] = value.trim().split(/\n/);
+  const excerpt = description?.startsWith("• ") ? `${title}. ${description.slice(2)}` : value.trim();
+  return excerpt.length > 600 ? excerpt.slice(0, 600).replace(/\s+\S*$/, "") + "…" : excerpt.replace(/[.!?]+$/, "");
+}
+
 export function createDraft(match: Match, profile: Profile, version: string): Draft {
   const reason = match.reasons[0] ?? contextReason(match.product);
   const greeting = match.founder.name.split(/\s+/)[0];
   const opening = baseOpening(reason.evidence);
   const name = profile.name.trim();
-  const project = profile.project.trim().replace(/[.!?]+$/, "");
-  const skills = profile.skills.trim().replace(/[.!?]+$/, "");
+  const project = projectExcerpt(profile.project);
+  const skills = splitProfileValues(profile.skills).slice(0, 4).join(", ").replace(/[.!?]+$/, "");
+  const [school] = profileAffiliations(profile.school);
+  const [employer] = profileAffiliations(profile.employer);
   const candidateFact = (reason.field === "school" || reason.field === "employer") && profile[reason.field].trim()
-    ? { label: reason.field === "school" ? "Your education" : "Your experience", value: profile[reason.field].trim() }
+    ? { label: reason.field === "school" ? "Your education" : "Your experience",
+      value: reason.profileValue ?? (reason.field === "school" ? school : employer) ?? profile[reason.field].trim() }
     : project ? { label: "Your project", value: project }
     : skills ? { label: "Your skills", value: skills }
     : profile.role.trim() ? { label: "Your role interest", value: profile.role.trim() }
     : profile.sector.trim() ? { label: "Your sector interest", value: profile.sector.trim() }
-    : profile.school.trim() ? { label: "Your education", value: profile.school.trim() }
-    : profile.employer.trim() ? { label: "Your experience", value: profile.employer.trim() } : undefined;
+    : school ? { label: "Your education", value: school }
+    : employer ? { label: "Your experience", value: employer } : undefined;
   const detail = candidateFact?.label === "Your education" ? `I studied at ${candidateFact.value}.`
     : candidateFact?.label === "Your experience" ? `I previously worked at ${candidateFact.value}.`
     : project ? `One project I built was ${project}.`

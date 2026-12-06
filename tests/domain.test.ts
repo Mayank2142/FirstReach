@@ -36,6 +36,19 @@ describe("deterministic matches", () => {
     }
   });
 
+  it("uses a later employer for ranking and mentions only that employer in the email", () => {
+    const profile = { ...emptyProfile, name: "Riya Mehta", employer: "Other Employer\nIndigo Labs" };
+    const employerCatalog = {
+      ...catalog,
+      evidence: catalog.evidence.map((item) => item.kind === "affiliation" && item.affiliationKind === "school"
+        ? { ...item, affiliationKind: "employer" as const, affiliationId: "indigo labs" }
+        : item),
+    };
+    const match = rankFounders(employerCatalog, profile).find(({ founder }) => founder.id === campusFounder)!;
+    expect(match.reasons[0]).toMatchObject({ kind: "shared_employer", profileValue: "Indigo Labs" });
+    expect(createDraft(match, profile, catalog.catalogVersion).body).toContain("I previously worked at Indigo Labs.");
+  });
+
   it("finds a sourced project match and keeps zero-score ties stable", () => {
     const top = rankFounders(catalog, samples.engineering)[0];
     expect(top.company.id).toBe("signoz");

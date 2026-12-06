@@ -18,3 +18,30 @@ describe("local résumé intake", () => {
     expect(suggestProfileFields("Resume\nName: private@example.invalid\nSkills\nExperience")).toEqual([]);
   });
 });
+
+describe("section-based résumé intake", () => {
+  it("reads multiple employers and projects, joins wrapped descriptions, and collects every skill group", () => {
+    const source = [
+      "Riya Mehta", "private@example.invalid", "EDUCATION", "Example University     Pune, Maharashtra",
+      "B.Tech in Computer Science   2022 – 2026",
+      "WORK EXPERIENCE", "Indigo Labs    Remote", "Software Engineer Intern    Jun 2025 – Aug 2025",
+      "– Maintained an API.", "Web Developer Intern | Harbor Software | 2025", "– Built interfaces.",
+      "PROJECTS", "City Routes – Transit Planner | TypeScript, PostgreSQL | GitHub",
+      "– Built a live route planner", "with a fallback routing service.",
+      "Equipment Monitor | Python, MQTT | Live Demo", "– Tracked equipment outages.",
+      "ACHIEVEMENTS, HACKATHONS & CERTIFICATIONS", "• Won a local competition.",
+      "TECHNICAL SKILLS", "Languages: TypeScript, Python", "Data: PostgreSQL (Joins, Schema Design), Redis",
+      "Testing: Playwright, pytest", "Career interests", "Developer tools",
+    ].join("\n");
+    const fields = Object.fromEntries(suggestProfileFields(source).map(({ field, value }) => [field, value]));
+    expect(fields).toEqual({
+      name: "Riya Mehta",
+      school: "Example University, Pune, Maharashtra",
+      employer: "Indigo Labs\nHarbor Software",
+      project: "City Routes – Transit Planner\n• Built a live route planner with a fallback routing service.\n\nEquipment Monitor\n• Tracked equipment outages.",
+      projectTopics: "Transit Planner, TypeScript, PostgreSQL, Python, MQTT",
+      skills: "TypeScript, Python, PostgreSQL (Joins, Schema Design), Redis, Playwright, pytest",
+      sector: "Developer tools",
+    });
+  });
+});

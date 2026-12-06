@@ -37,6 +37,7 @@ export interface Reason {
   field: keyof Profile | null;
   evidence: Evidence;
   points: number;
+  profileValue?: string;
 }
 
 export interface Match {
@@ -48,8 +49,17 @@ export interface Match {
   evidence: Evidence[];
 }
 
+export function splitProfileValues(value: string): string[] {
+  return value.split(/[;,\n](?![^()]*\))/).map((part) => part.trim()).filter(Boolean);
+}
+
+export function profileAffiliations(value: string): string[] {
+  return value.split(/[;\n]+/).map((part) => part.trim()).filter(Boolean);
+}
+
 function topics(input: string, catalog: Catalog): Set<string> {
-  return new Set(input.split(/[,;\n]+/).map((value) => canonicalize(value, "topic", catalog)).filter(Boolean));
+  const terms = splitProfileValues(input).flatMap((value) => [value, value.replace(/\s+\([^()]+\)$/, "")]);
+  return new Set(terms.map((value) => canonicalize(value, "topic", catalog)).filter(Boolean));
 }
 
 function overlaps(item: Evidence, possible: Set<string>, catalog: Catalog): boolean {
@@ -66,6 +76,10 @@ export function rankFounders(catalog: Catalog, profile: Profile, today = new Dat
   const skills = topics(profile.skills, catalog);
   const sector = topics(profile.sector, catalog);
   const role = topics(profile.role, catalog);
+  const affiliations = {
+    school: new Map(profileAffiliations(profile.school).map((value) => [canonicalize(value, "school", catalog), value])),
+    employer: new Map(profileAffiliations(profile.employer).map((value) => [canonicalize(value, "employer", catalog), value])),
+  };
   const millisPerDay = 86_400_000;
   const companies = new Map(catalog.companies.map((company) => [company.id, company]));
 
@@ -75,14 +89,15 @@ export function rankFounders(catalog: Catalog, profile: Profile, today = new Dat
     const product = evidence.find((item) => item.kind === "product")!;
     const roleFact = evidence.find((item) => item.kind === "role")!;
     const reasons: Reason[] = [];
-    const shared = evidence.find((item) => item.kind === "affiliation" && item.affiliationKind &&
-      canonicalize(profile[item.affiliationKind], item.affiliationKind, catalog) === item.affiliationId);
+    const shared = evidence.find((item) => item.kind === "affiliation" && item.affiliationKind && item.affiliationId &&
+      affiliations[item.affiliationKind].has(item.affiliationId));
     if (shared?.affiliationKind) {
       const field = shared.affiliationKind;
       reasons.push({
         kind: field === "school" ? "shared_school" : "shared_employer",
         label: field === "school" ? "Shared school" : "Shared employer",
         description: shared.fact, field, evidence: shared, points: 35,
+        profileValue: affiliations[field].get(shared.affiliationId!),
       });
     }
     if (overlaps(product, projects, catalog)) {

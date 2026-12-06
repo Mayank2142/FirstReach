@@ -12,6 +12,27 @@ if (demoDirectory) await mkdir(demoDirectory, { recursive: true });
 async function captureDemoFrame(page, label) {
   if (demoDirectory) await page.screenshot({ path: join(demoDirectory, label + ".png") });
 }
+function makePdf(lines) {
+  const escape = (line) => line.replace(/[\\()]/g, "\\$&");
+  const stream = "BT /F1 12 Tf 14 TL 40 740 Td\n" + lines.map((line) => "(" + escape(line) + ") Tj T*").join("\n") + "\nET";
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    "<< /Length " + Buffer.byteLength(stream) + " >>\nstream\n" + stream + "\nendstream",
+  ];
+  let pdf = "%PDF-1.4\n";
+  const offsets = objects.map((object, index) => {
+    const offset = Buffer.byteLength(pdf);
+    pdf += (index + 1) + " 0 obj\n" + object + "\nendobj\n";
+    return String(offset).padStart(10, "0") + " 00000 n \n";
+  });
+  const xref = Buffer.byteLength(pdf);
+  return Buffer.from(pdf + "xref\n0 6\n0000000000 65535 f \n" + offsets.join("") +
+    "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+}
+
 let browser;
 try {
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
@@ -103,37 +124,52 @@ try {
   await intake.goto(base, { waitUntil: "networkidle" });
   await intake.keyboard.press("Tab");
   assert.equal(await intake.locator(":focus").textContent(), "Skip to content");
-  await intake.getByText("Import résumé text or PDF", { exact: true }).click();
-  await intake.getByLabel("Paste résumé text").fill("Name: Asha Kumar\nSkills: TypeScript\nProject: a sample workflow");
+  await intake.getByRole("heading", { name: "Import résumé text or PDF" }).waitFor();
+  const pasted = "Name: Asha Kumar\nSkills: TypeScript\nProject: a sample workflow";
+  await intake.getByLabel("Paste résumé text").fill(pasted);
   await intake.getByRole("button", { name: "Suggest profile fields" }).click();
   await intake.getByRole("group", { name: "Suggested fields" }).waitFor();
   assert.equal(await intake.getByLabel("Your name *").inputValue(), "");
-  await intake.getByRole("checkbox", { name: "Skills · TypeScript", exact: true }).uncheck();
+  await intake.getByRole("checkbox", { name: /Skills.*TypeScript/ }).uncheck();
   await intake.getByRole("button", { name: "Copy selected fields" }).click();
   assert.equal(await intake.getByLabel("Your name *").inputValue(), "Asha Kumar");
   assert.equal(await intake.locator(".form-grid").getByLabel("Skills", { exact: true }).inputValue(), "");
+  assert.equal(await intake.getByLabel("Paste résumé text").inputValue(), pasted);
+  await intake.getByRole("button", { name: "Clear résumé text" }).click();
   assert.equal(await intake.getByLabel("Paste résumé text").inputValue(), "");
-  await intake.getByLabel("Choose a PDF").setInputFiles({
-    name: "missing-parser.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-fixture", "utf8"),
-  });
-  await intake.getByText(/PDF import is unavailable|This PDF could not be read/).waitFor();
-  assert.equal(await intake.getByLabel("Your name *").inputValue(), "Asha Kumar");
-  assert.deepEqual(outgoingRequests, []);
 
-  const pdfIntake = await browser.newPage();
-  // Exercise the file-selection and suggestion flow with a controlled parser module.
-  await pdfIntake.route("**/pdfjs/build/pdf.mjs", (route) => route.fulfill({
-    contentType: "text/javascript",
-    body: "export const GlobalWorkerOptions = {}; export const getDocument = () => ({ promise: Promise.resolve({ numPages: 1, getPage: async () => ({ getTextContent: async () => ({ items: [{str:'Name: Priya Sen', hasEOL:true}, {str:'Skills: Python', hasEOL:true}] }) }) }), destroy: async () => {} });",
-  }));
-  await pdfIntake.goto(base, { waitUntil: "networkidle" });
-  await pdfIntake.getByText("Import résumé text or PDF", { exact: true }).click();
-  await pdfIntake.getByLabel("Choose a PDF").setInputFiles({
-    name: "controlled.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-fixture", "utf8"),
+  const pdfInput = intake.getByLabel("Choose a PDF");
+  await pdfInput.setInputFiles({
+    name: "broken.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-broken", "utf8"),
   });
-  await pdfIntake.getByRole("group", { name: "Suggested fields" }).waitFor();
-  await pdfIntake.getByRole("button", { name: "Copy selected fields" }).click();
-  assert.equal(await pdfIntake.getByLabel("Your name *").inputValue(), "Priya Sen");
+  await intake.getByText(/This PDF could not be read/).waitFor();
+  await pdfInput.setInputFiles({ name: "scan.pdf", mimeType: "application/pdf", buffer: makePdf([]) });
+  await intake.getByText(/This PDF has no selectable text/).waitFor();
+
+  await pdfInput.setInputFiles({
+    name: "sample-resume.pdf", mimeType: "application/pdf", buffer: makePdf([
+      "Priya Sen", "Education", "Example Institute, Delhi", "Work Experience", "Indigo Labs     Remote",
+      "Software Engineer Intern Jun 2025 - Aug 2025", "- Developed a service.", "Harbor Software", "Web Developer Intern",
+      "Projects", "Clean Air Dashboard | Python, PostgreSQL | GitHub", "- Built a dashboard.",
+      "Bus Tracker | TypeScript, MapLibre", "- Reported bus arrivals.", "Achievements", "- Won a demo prize.",
+      "Technical Skills", "Languages: Python, TypeScript", "Databases: PostgreSQL, Redis",
+    ]),
+  });
+  await intake.getByRole("group", { name: "Suggested fields" }).waitFor();
+  const rawText = await intake.getByLabel("Extracted résumé text").inputValue();
+  assert.match(rawText, /Won a demo prize/);
+  assert.equal(await intake.getByRole("checkbox", { name: /Your name.*Priya Sen/ }).isChecked(), false);
+  const projectSuggestion = intake.getByRole("checkbox", { name: /^Projects/ });
+  assert.equal(await projectSuggestion.isChecked(), false);
+  await projectSuggestion.check();
+  await intake.getByRole("button", { name: "Copy selected fields" }).click();
+  assert.equal(await intake.getByLabel("Your name *").inputValue(), "Asha Kumar");
+  assert.equal(await intake.getByLabel("School and campus").inputValue(), "Example Institute, Delhi");
+  assert.equal(await intake.getByLabel("Previous employers").inputValue(), "Indigo Labs\nHarbor Software");
+  assert.match(await intake.getByLabel("Projects you've built").inputValue(), /Clean Air Dashboard[\s\S]*Bus Tracker/);
+  assert.match(await intake.getByLabel("Project topics").inputValue(), /MapLibre/);
+  assert.equal(await intake.getByLabel("Skills", { exact: true }).inputValue(), "Python, TypeScript, PostgreSQL, Redis");
+  assert.deepEqual(outgoingRequests, []);
   if (process.env.PROOFR_SCREENSHOT) {
     await desktop.goto(base, { waitUntil: "networkidle" });
     await desktop.screenshot({ path: process.env.PROOFR_SCREENSHOT, fullPage: true });
