@@ -1,16 +1,28 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { apolloProfilePath, localApolloProfile } from "../scripts/local-apollo.mjs";
+import { apolloProfilePath, isApolloProfilePath, localApolloProfile } from "../scripts/local-apollo.mjs";
 
 const origin = "http://127.0.0.1:4173";
 const catalog = new URL("../public/catalog/v1.json", import.meta.url);
 const providerKey = "synthetic-test-key";
-const request = (token?: string) => new Request(origin + apolloProfilePath + "pranay-prateek", {
+const request = (token?: string) => new Request(origin + apolloProfilePath + "?personId=pranay-prateek", {
   method: "POST", headers: { Origin: origin, ...(token ? { Authorization: "Bearer " + token } : {}) },
 });
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Apollo enrichment", () => {
+  it("matches the fixed and legacy routes without catching other API paths", async () => {
+    expect(isApolloProfilePath(apolloProfilePath)).toBe(true);
+    expect(isApolloProfilePath(apolloProfilePath + "/pranay-prateek")).toBe(true);
+    expect(isApolloProfilePath(apolloProfilePath + "-other")).toBe(false);
+    const lookup = localApolloProfile({}, catalog);
+    const missing = await lookup(new Request(origin + apolloProfilePath, { method: "POST" }));
+    expect(missing.status).toBe(400);
+    expect(await missing.json()).toMatchObject({ code: "invalid_profile" });
+    const diagnostic = await lookup(new Request(origin + apolloProfilePath));
+    expect(diagnostic.status).toBe(405);
+    expect(await diagnostic.json()).toMatchObject({ code: "method_not_allowed" });
+  });
   it("blocks hosted requests when ownership is unconfigured or the caller is not the owner", async () => {
     const auth = vi.fn(async () => Response.json({ users: [{ localId: "other-user" }] }));
     const provider = vi.fn<typeof fetch>();

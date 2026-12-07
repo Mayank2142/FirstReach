@@ -9,11 +9,15 @@
       "destination": "/demo/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api(?:/|$)).*)",
       "destination": "/index.html"
     }
   ],
   "functions": {
+    "api/apollo/profile.mjs": {
+      "includeFiles": "public/catalog/v1.json",
+      "maxDuration": 20
+    },
     "api/apollo/profile/*.mjs": {
       "includeFiles": "public/catalog/v1.json"
     },

@@ -59,7 +59,7 @@ export function Matches({ matches, profile, onPrepare }: {
         <option value="sector_fit">Sector fit</option>
       </select></label>
     </div>
-    <div className="sample-actions">
+    <div className="sample-actions match-draft-actions">
       <button className="button text-button" type="button" aria-expanded={selecting} onClick={() => setSelecting(!selecting)}>Select people for drafts</button>
       {selecting && <button className="button secondary" type="button" disabled={!selected.length} onClick={() => {
         const count = onPrepare(selected);

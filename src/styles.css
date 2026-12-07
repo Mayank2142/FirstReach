@@ -104,6 +104,7 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-sp
 .page-heading .button { flex: 0 0 auto; }
 .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
 .list-heading strong { color: var(--ink); }
+.match-draft-actions { margin-block: 16px; }
 .campus-filters { align-items: end; flex-wrap: wrap; }
 .match-list, .stack { display: grid; gap: 12px; }
 .match-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr) auto; align-items: center; gap: 19px; padding: 17px 19px; }

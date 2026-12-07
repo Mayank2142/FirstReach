@@ -1,7 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { authenticateFirebase } from "../worker/contact-email.mjs";
 
-export const apolloProfilePath = "/api/apollo/profile/";
+export const apolloProfilePath = "/api/apollo/profile";
+
+export function isApolloProfilePath(pathname) {
+  return pathname === apolloProfilePath || pathname.startsWith(apolloProfilePath + "/");
+}
 
 function response(status, data) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -97,9 +101,11 @@ export function localApolloProfile(env, catalogUrl, fetchImpl = fetch) {
 
   return async (request) => {
     const url = new URL(request.url);
-    const id = url.pathname.slice(apolloProfilePath.length);
-    if (!url.pathname.startsWith(apolloProfilePath) || !/^[\w-]{1,100}$/.test(id)) return response(404, {});
-    if (request.method !== "POST") return response(405, {});
+    if (!isApolloProfilePath(url.pathname)) return response(404, {});
+    if (request.method !== "POST") return response(405, failure("method_not_allowed", "Use POST for Apollo lookups."));
+    const id = url.pathname === apolloProfilePath
+      ? url.searchParams.get("personId") ?? "" : url.pathname.slice(apolloProfilePath.length + 1);
+    if (!/^[\w-]{1,100}$/.test(id)) return response(400, failure("invalid_profile", "Choose a reviewed profile to look up."));
     if (request.headers.get("Origin") !== url.origin) return response(403, {});
     if (hosted ? !hostedApolloReady(env) : !apolloKey) {
       const message = hosted ? "Apollo is not configured for this live site. Add the Apollo key and Firebase owner ID in Vercel Production, then redeploy."

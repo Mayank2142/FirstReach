@@ -6,7 +6,7 @@ import { Readable } from "node:stream";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { contactEmailPath } from "../worker/contact-email.mjs";
 import { localContactEmail } from "./local-contact-email.mjs";
-import { apolloProfilePath, localApolloProfile } from "./local-apollo.mjs";
+import { isApolloProfilePath, localApolloProfile } from "./local-apollo.mjs";
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -31,17 +31,19 @@ export async function startPreview(port = 4173, apiHandler, { reviewer = false }
   const contactEmail = localContactEmail(process.env.VITE_FIREBASE_API_KEY, catalogUrl);
   const apollo = localApolloProfile({
     APOLLO_API_KEY: process.env.APOLLO_API_KEY, VITE_FIREBASE_API_KEY: process.env.VITE_FIREBASE_API_KEY,
+    VITE_FIREBASE_AUTH_EMULATOR_URL: process.env.VITE_FIREBASE_AUTH_EMULATOR_URL,
   }, catalogUrl);
   const server = createServer(async (request, response) => {
     const method = request.method;
-    let pathname;
+    let url;
     try {
-      pathname = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+      url = new URL(request.url ?? "/", "http://127.0.0.1");
     } catch {
       send(response, 400, "text/plain", "Invalid request path.");
       return;
     }
-    const routeHandler = pathname.startsWith(apolloProfilePath) ? apollo
+    const { pathname, search } = url;
+    const routeHandler = isApolloProfilePath(pathname) ? apollo
       : pathname.startsWith(contactEmailPath) ? contactEmail : apiHandler;
     if (!reviewer && routeHandler && pathname.startsWith("/api/")) {
       const port = request.socket.localPort;
@@ -51,7 +53,7 @@ export async function startPreview(port = 4173, apiHandler, { reviewer = false }
         return;
       }
       try {
-        const apiRequest = new Request(`http://${host}${pathname}`, {
+        const apiRequest = new Request(`http://${host}${pathname}${search}`, {
           method,
           headers: new Headers(request.rawHeaders.flatMap((value, index) => index % 2 === 0
             ? [[value, request.rawHeaders[index + 1]]] : [])),

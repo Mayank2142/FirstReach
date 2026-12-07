@@ -2,7 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { localContactEmail } from "./scripts/local-contact-email.mjs";
 import { contactEmailPath } from "./worker/contact-email.mjs";
-import { apolloProfilePath, localApolloProfile } from "./scripts/local-apollo.mjs";
+import { isApolloProfilePath, localApolloProfile } from "./scripts/local-apollo.mjs";
 
 const contactEmailPlugin: Plugin = {
   name: "firstreach-contact-email",
@@ -16,7 +16,8 @@ const contactEmailPlugin: Plugin = {
     const apollo = localApolloProfile(env, catalogUrl);
     server.middlewares.use(async (request, response, next) => {
       if (!request.url) return next();
-      const useApollo = request.url.startsWith(apolloProfilePath);
+      const pathname = request.url.split("?", 1)[0];
+      const useApollo = isApolloProfilePath(pathname);
       if (!useApollo && !request.url.startsWith(contactEmailPath)) return next();
       const port = request.socket.localPort;
       const host = request.headers.host;
@@ -24,7 +25,7 @@ const contactEmailPlugin: Plugin = {
         response.writeHead(403).end();
         return;
       }
-      if (request.method !== (useApollo ? "POST" : "GET")) {
+      if (!useApollo && request.method !== "GET") {
         response.writeHead(405).end();
         return;
       }
