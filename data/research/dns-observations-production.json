@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-07T16:45:13.019Z",
+  "source": "https://first-reach-iota.vercel.app/api/contact-routing",
+  "scope": "domain_routing_only",
+  "results": [
+    {
+      "domain": "thinkerbelllabs.com",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "signoz.io",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "appsmith.com",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "tooljet.com",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "frappe.io",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "postman.com",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "browserstack.com",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "razorpay.com",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "pixxel.space",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "sarvam.ai",
+      "routing": "mx_present"
+    },
+    {
+      "domain": "juspay.io",
+      "routing": "mx_present"
+    }
+  ]
+}

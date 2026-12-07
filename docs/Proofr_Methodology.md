@@ -28,7 +28,7 @@ Across the local reviewed contact file, three people have named founder work ema
 
 Apollo offers an optional check for a selected profile already in the directory. The local server submits the reviewed name and company domain, checks the returned name and employer domain, and displays available LinkedIn, role, location, and work-email details. Apollo supplies the LinkedIn link. Personal email, phone, and waterfall options are disabled. Results stay separate from the public catalog. Apollo's email status is a provider signal. A syntax check and domain routing check describe the address format and domain, while mailbox deliverability remains a separate measurement. [Apollo People Enrichment](https://docs.apollo.io/reference/people-enrichment)
 
-The DNS rerun returned unknown for all domains after resolver timeouts. Mailbox-provider submissions and paid lookup credits were zero. The main lead workflow displays the source and allows a manually confirmed address in the signed-in workspace. [Dated pilot and calculator](../data/research/README.md#reviewer-release-recheck--7-december-2026-ist)
+The local DNS rerun timed out for all 11 domains. A separate production DNS-over-HTTPS run returned an explicit MX record for each of the 11 domains. This confirms domain-level routing. [Recorded production results](../data/research/dns-observations-production.json) Mailbox-provider submissions and paid lookup credits were zero. The main lead workflow displays the source and allows a manually confirmed address in the signed-in workspace. [Dated pilot and calculator](../data/research/README.md#reviewer-release-recheck--7-december-2026-ist)
 
 The redacted pilot uses a separate sample of **12 founders across 11 domains**. The first-party sweep produced **one clearly attributed work-contact candidate**, **five role inboxes**, **one ambiguous attribution**, and **five outcomes where no founder address appeared in the source checked**. Candidate coverage was **1/12, or 8.3%**. The ambiguous attribution was excluded. No inferred address was counted.
 
@@ -67,7 +67,7 @@ An illustrative Granite compute cost is **about $0.022 per 1,000 calls** before 
 | Release item | Status |
 | --- | --- |
 | Reviewer release | Credential-free production build with desktop and mobile browser coverage for contact evidence, exact draft capture, opportunity matching, local storage recovery, and the sample PDF. [Recorded reviewer walkthrough](FirstReach_Reviewer_Demo.webm) |
-| Release channel | Reproducible reviewer build from the GitHub repository. Cloudflare configuration is available for separate hosting. [Run commands](../README.md#reviewer-demo) |
+| Release channel | Public reviewer build on Vercel and reproducible setup from GitHub. [Open the demo](https://first-reach-iota.vercel.app/demo/) · [Run locally](../README.md#reviewer-demo) |
 | Live AI and sender | Automated API and protocol evidence is available. Live model quality, external mail receipt and verifier pass remain unmeasured. |
 | PDF | The build includes a PDF.js worker and tests the upload flow with a real, synthetic PDF. Text extraction covers up to 10 pages, 40,000 characters, and 8 MB. Image-only scans need a searchable copy or manual entry. |
 | Source install | The reviewer recipe uses the pinned npm dependencies and builds the catalog from the reviewed files. |

@@ -29,3 +29,7 @@ The initial sample contains 12 founders across 11 domains. The first-party sweep
 The pilot uses public facts and redacts addresses. Routing results describe the domain, and a published contact is a discovery outcome. The controlled loopback SMTP test exercises acceptance, rejection and catch-all behavior with synthetic addresses. A live verifier pass and external inbox receipt remain unmeasured. Effort and cost per 1,000 founders are unmeasured for this first-party sweep.
 
 Re-run routing with `npm run research:dns`. The dated run is in [dns-observations.json](dns-observations.json). The [opening fixture evaluation](opening-evaluation.json) is a separate measurement of Worker validation.
+
+## Hosted routing recheck
+
+The production endpoint reported explicit MX records for all 11 pilot domains at 10:15 PM IST on 7 December 2026. The earlier local resolver recheck timed out after 3.172 seconds. This is automated runtime. Researcher time, the mailbox verifier pass rate, and external inbox receipt remain unmeasured. [Recorded results](dns-observations-production.json) · [Production endpoint](https://first-reach-iota.vercel.app/api/contact-routing)
