@@ -6,7 +6,7 @@
 
 FirstReach helps an early-career candidate connect a confirmed personal detail to a founder and review a short introduction. The reviewer build starts with a sample, opens sourced founder and contact evidence, captures the exact edited draft, and supports a simulated reply. A separate account workspace supports signed-in outreach. [Reviewer setup](../README.md#reviewer-demo)
 
-Mapped's public site demonstrates résumé intake, ranked people, profile context, message drafting, and outreach status. This review covered the public pages. Seedreach contributed the dry-run and deduplication idea. Job Outreach contributed the separation between research, matching and drafting. Cold Emailer contributed clear form feedback. [Mapped](https://mpped.com/) · [Mapped FAQ](https://mpped.com/faq) · [Seedreach](https://github.com/Poushali-02/seedreach) · [Job Outreach](https://github.com/Aariz1001/job-outreach) · [Cold Emailer](https://github.com/harshmriduhash/Cold-Emailer)
+Mapped’s public product video shows résumé intake, ranked contacts with common connections, draft review, batch scheduling, and a calendar. FirstReach uses the review flow for India-linked startup outreach and shows the source behind each match and draft. Seedreach contributed the dry-run and deduplication idea. Job Outreach contributed the separation between research, matching and drafting. Cold Emailer contributed clear form feedback. [Mapped product video](https://mpped.com/) · [Mapped FAQ](https://mpped.com/faq) · [Seedreach](https://github.com/Poushali-02/seedreach) · [Job Outreach](https://github.com/Aariz1001/job-outreach) · [Cold Emailer](https://github.com/harshmriduhash/Cold-Emailer)
 
 ## 2. Data sourcing
 
@@ -30,7 +30,7 @@ The DNS rerun returned unknown for all domains after resolver timeouts. Mailbox-
 
 The redacted pilot uses a separate sample of **12 founders across 11 domains**. The first-party sweep produced **one clearly attributed work-contact candidate**, **five role inboxes**, **one ambiguous attribution**, and **five outcomes where no founder address appeared in the source checked**. Candidate coverage was **1/12, or 8.3%**. The ambiguous attribution was excluded. No inferred address was counted.
 
-Node DNS attempted all **11 unique domains**. All were **unknown** because the available resolver refused the lookups. Zero candidates were submitted to a mailbox verification provider. Verified mailbox coverage, provider pass rate, and external receipt are unmeasured. The controlled local SMTP test exercises recipient acceptance, explicit refusal, exact MIME body, and catch-all acceptance with synthetic addresses. Catch-all acceptance demonstrates why a transport response alone cannot prove a particular mailbox received the draft. [Pilot rows](../data/research/pilot.csv) · [DNS observations](../data/research/dns-observations.json) · [Node DNS](https://nodejs.org/api/dns.html) · [Null MX](https://www.rfc-editor.org/rfc/rfc7505.html)
+Node DNS attempted all **11 unique domains**. All were **unknown** after resolver timeouts. Zero candidates were submitted to a mailbox verification provider. Verified mailbox coverage, provider pass rate, and external receipt are unmeasured. The controlled local SMTP test exercises recipient acceptance, explicit refusal, exact MIME body, and catch-all acceptance with synthetic addresses. Catch-all acceptance demonstrates why a transport response alone cannot prove a particular mailbox received the draft. [Pilot rows](../data/research/pilot.csv) · [DNS observations](../data/research/dns-observations.json) · [Node DNS](https://nodejs.org/api/dns.html) · [Null MX](https://www.rfc-editor.org/rfc/rfc7505.html)
 
 ## 4. Matching and personalisation
 
@@ -69,7 +69,7 @@ An illustrative Granite compute cost is **about $0.022 per 1,000 calls** before 
 | Live AI and sender | Automated API and protocol evidence is available. Live model quality, external mail receipt and verifier pass remain unmeasured. |
 | PDF | The build includes a PDF.js worker and tests the upload flow with a real, synthetic PDF. Text extraction covers up to 10 pages, 40,000 characters, and 8 MB. Image-only scans need a searchable copy or manual entry. |
 | Source install | The reviewer recipe uses the pinned npm dependencies and builds the catalog from the reviewed files. |
-| External submission | The README and methodology are available in the project. External publication and form submission are separate from the local build. |
+| External submission | The README and methodology are available in the project. The public Google Doc grants anyone with the link Viewer access. [Public methodology](https://docs.google.com/document/d/1dVoV0h9zbPSzIbPdp86KHB2RnUJxmXzbOFgrZqUX5X0/edit?usp=sharing) |
 
 The reviewer and account workspaces each use their own browser storage. Catalog coverage depends on public evidence and the quality of the confirmed profile. Routing tests describe domains. Mailbox ownership and external receipt require their own checks.
 

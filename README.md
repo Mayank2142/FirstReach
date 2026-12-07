@@ -4,11 +4,15 @@ FirstReach helps students find founders, recruiters, and engineering teams at co
 
 **208 source-backed profiles · 108 companies · 600 evidence records**
 
+<a name="reviewer-demo"></a>
+
 ## Run the reviewer demo
 
 You need Node.js 22.12 or newer. The reviewer demo uses sample data and runs without accounts or API keys.
 
 ~~~powershell
+git clone https://github.com/Mayank2142/FirstReach.git
+cd FirstReach
 npm ci
 npm run build:reviewer
 npm run preview:reviewer
@@ -65,6 +69,8 @@ Apollo separates People Search from People Enrichment. Search discovers candidat
 
 Drafts keep the reviewed subject and body. The reviewer captures drafts locally. The signed-in app can optionally use Gmail OAuth with the Gmail API enabled, authorized JavaScript origins, and **VITE_GOOGLE_OAUTH_CLIENT_ID** configured before building. Choose **My inbox** for a self-test. The included SMTP test runs against a controlled loopback mailbox. [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)
 
+<a name="tech-stack"></a>
+
 ## Tech stack and project layout
 
 | Area | Tools |
@@ -101,4 +107,4 @@ npm run test:smtp
 
 The résumé parser reads text-based PDFs. Pasting résumé text or entering details manually works for scanned documents. Profiles, drafts, and tracker data are stored in the current browser. Reviewed contact coverage is incomplete, and mail routing alone cannot establish whether a specific mailbox works.
 
-[Methodology](docs/Proofr_Methodology.md) · [Redacted email research and cost model](data/research/README.md)
+[Public methodology Google Doc](https://docs.google.com/document/d/1dVoV0h9zbPSzIbPdp86KHB2RnUJxmXzbOFgrZqUX5X0/edit?usp=sharing) · [Methodology in the repository](docs/Proofr_Methodology.md) · [Redacted email research and cost model](data/research/README.md)
