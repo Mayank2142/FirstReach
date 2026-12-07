@@ -14,7 +14,7 @@ import { getApolloProfile, getOwnerTestConfigured, getReviewedEmail } from "./se
 import { authErrorMessage, firebaseAuth } from "./services/auth";
 import { accountWorkspaceKey, loadWorkspace, newWorkspace, reviewerWorkspaceKey, saveWorkspace } from "./storage/workspace";
 import { usableContact } from "./ui/ContactEvidence";
-import { EmptyState, Link, Navigation } from "./ui/navigation";
+import { EmptyState, Link, Navigation, workspaceHref, workspacePath } from "./ui/navigation";
 
 const reviewer = import.meta.env.MODE === "reviewer";
 
@@ -22,14 +22,14 @@ export function App() {
   const [user, setUser] = useState<User | null | undefined>(!reviewer && firebaseAuth ? undefined : null);
   const [signingOut, setSigningOut] = useState(false);
   const [sessionError, setSessionError] = useState("");
-  const [route, setRoute] = useState(window.location.pathname);
+  const [route, setRoute] = useState(() => workspacePath(window.location.pathname));
 
   useEffect(() => {
     if (!reviewer && firebaseAuth) return onAuthStateChanged(firebaseAuth, setUser);
   }, []);
 
   useEffect(() => {
-    const onHistory = () => setRoute(window.location.pathname);
+    const onHistory = () => setRoute(workspacePath(window.location.pathname));
     addEventListener("popstate", onHistory);
     return () => removeEventListener("popstate", onHistory);
   }, []);
@@ -51,7 +51,8 @@ export function App() {
   }, [user, route]);
 
   function navigate(path: string) {
-    if (window.location.pathname !== path) window.history.pushState({}, "", path);
+    const href = workspaceHref(path);
+    if (window.location.pathname !== href) window.history.pushState({}, "", href);
     setRoute(path);
     setSessionError("");
     window.scrollTo(0, 0);
