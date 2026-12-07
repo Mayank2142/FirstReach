@@ -1,7 +1,7 @@
 import { isObject } from "../domain/catalog";
 import { isMailAddress, type Draft } from "../domain/outreach";
 
-async function jsonRequest(path: string, input?: unknown, secret?: string): Promise<{ response: Response; data: unknown }> {
+async function jsonRequest(path: string, input?: unknown, secret?: string, timeoutMs = 15000): Promise<{ response: Response; data: unknown }> {
   const response = await fetch(path, {
     method: input ? "POST" : "GET",
     headers: {
@@ -10,7 +10,7 @@ async function jsonRequest(path: string, input?: unknown, secret?: string): Prom
       ...(secret ? { Authorization: `Bearer ${secret}` } : {}),
     },
     ...(input ? { body: JSON.stringify(input) } : {}),
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Unexpected API response.");
   const data: unknown = await response.json();
@@ -41,7 +41,13 @@ export type ApolloProfile = {
 };
 
 export async function getApolloProfile(personId: string, idToken: string): Promise<ApolloProfile> {
-  const { response, data } = await jsonRequest("/api/apollo/profile/" + encodeURIComponent(personId), {}, idToken);
+  let lookup: Awaited<ReturnType<typeof jsonRequest>>;
+  try {
+    lookup = await jsonRequest("/api/apollo/profile/" + encodeURIComponent(personId), {}, idToken, 22000);
+  } catch {
+    throw new Error("FirstReach could not reach its Apollo endpoint. Check the connection and try again.");
+  }
+  const { response, data } = lookup;
   if (!response.ok && isObject(data) && typeof data.message === "string") throw new Error(data.message);
   if (!response.ok || !isObject(data) ||
     !["title", "company", "location", "linkedinUrl", "workEmail", "emailStatus"].every((field) => typeof data[field] === "string")) {

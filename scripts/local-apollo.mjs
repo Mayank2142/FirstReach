@@ -7,6 +7,14 @@ function response(status, data) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+function failure(code, message) {
+  return { code, message };
+}
+
+export function hostedApolloReady(env) {
+  return Boolean(env.APOLLO_API_KEY?.trim() && env.FIRSTREACH_OWNER_UID?.trim() && env.VITE_FIREBASE_API_KEY?.trim());
+}
+
 function text(value) {
   return typeof value === "string" ? value.trim().slice(0, 240) : "";
 }
@@ -56,12 +64,11 @@ export function localApolloProfile(env, catalogUrl, fetchImpl = fetch) {
       redirect: "error", signal: AbortSignal.timeout(9000),
     });
     if (upstream.status === 401 || upstream.status === 403) {
-      return [403, { message: "Apollo rejected this lookup. Check your key’s People Enrichment access and account eligibility." }];
+      return [403, failure("apollo_access_denied", "Apollo rejected the API key or this account lacks People Enrichment access.")];
     }
-    if (upstream.status === 402 || upstream.status === 429) {
-      return [upstream.status, { message: "Apollo’s credit balance or rate limit blocked this lookup. Check your Apollo dashboard." }];
-    }
-    if (!upstream.ok) return [502, { message: "Apollo could not complete the lookup." }];
+    if (upstream.status === 402) return [402, failure("apollo_credits_required", "Apollo reported a credit or payment issue. Check your Apollo usage dashboard.")];
+    if (upstream.status === 429) return [429, failure("apollo_rate_limited", "Apollo is rate-limiting lookups. Wait before trying again.")];
+    if (!upstream.ok) return [502, failure("apollo_provider_error", "Apollo could not complete the lookup.")];
 
     const data = await upstream.json();
     const person = data?.person;
@@ -71,7 +78,7 @@ export function localApolloProfile(env, catalogUrl, fetchImpl = fetch) {
     const name = person?.name || [person?.first_name, person?.last_name].filter(Boolean).join(" ");
     if (!person || confidence === "low" || confidence === "none" ||
         identity(name) !== identity(profile.name) || domain !== company.domain) {
-      return [404, { message: "Apollo returned no reliable match for this name and company." }];
+      return [404, failure("apollo_no_match", "Apollo returned no reliable match for this name and company.")];
     }
 
     const email = text(person.email);
@@ -94,14 +101,15 @@ export function localApolloProfile(env, catalogUrl, fetchImpl = fetch) {
     if (!url.pathname.startsWith(apolloProfilePath) || !/^[\w-]{1,100}$/.test(id)) return response(404, {});
     if (request.method !== "POST") return response(405, {});
     if (request.headers.get("Origin") !== url.origin) return response(403, {});
-    if (!apolloKey || (hosted && !ownerUid)) {
-      const message = hosted ? "Apollo lookup is unavailable on this deployment."
+    if (hosted ? !hostedApolloReady(env) : !apolloKey) {
+      const message = hosted ? "Apollo is not configured for this live site. Add the Apollo key and Firebase owner ID in Vercel Production, then redeploy."
         : "Set APOLLO_API_KEY in .env.local and restart FirstReach to enable Apollo.";
-      return response(503, { message });
+      return response(503, failure("apollo_configuration_required", message));
     }
     const auth = await authenticateFirebase(request, { apiKey, emulatorOrigin });
-    if (auth.status !== 200) return response(auth.status, { message: "Sign in again to look up this profile." });
-    if (hosted && auth.uid !== ownerUid) return response(403, { message: "Hosted Apollo lookup is available to the workspace owner." });
+    if (auth.status === 503) return response(503, failure("firebase_unavailable", "FirstReach could not check your Firebase session. Try again shortly."));
+    if (auth.status !== 200) return response(401, failure("apollo_sign_in_required", "Sign in again to look up this profile."));
+    if (hosted && auth.uid !== ownerUid) return response(403, failure("apollo_owner_required", "Sign in with the FirstReach owner account to use Apollo on this site."));
 
     try {
       const catalog = JSON.parse(await readFile(catalogUrl, "utf8"));
@@ -116,7 +124,7 @@ export function localApolloProfile(env, catalogUrl, fetchImpl = fetch) {
       const [status, data] = await lookup;
       return response(status, data);
     } catch {
-      return response(502, { message: "Apollo could not complete the lookup. Check your connection and Apollo usage before retrying." });
+      return response(502, failure("apollo_lookup_failed", "FirstReach could not complete the lookup. Check Apollo usage before retrying."));
     }
   };
 }

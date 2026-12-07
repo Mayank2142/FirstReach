@@ -18,12 +18,32 @@ describe("Apollo enrichment", () => {
     const env = { VERCEL: "1", APOLLO_API_KEY: providerKey, VITE_FIREBASE_API_KEY: "test" };
 
     const unavailable = localApolloProfile(env, catalog, provider);
-    expect((await unavailable(request("identity-token"))).status).toBe(503);
+    const missing = await unavailable(request("identity-token"));
+    expect(missing.status).toBe(503);
+    expect(await missing.json()).toMatchObject({ code: "apollo_configuration_required" });
     expect(auth).not.toHaveBeenCalled();
 
     const ownerOnly = localApolloProfile({ ...env, FIRSTREACH_OWNER_UID: "owner" }, catalog, provider);
-    expect((await ownerOnly(request("identity-token"))).status).toBe(403);
+    const forbidden = await ownerOnly(request("identity-token"));
+    expect(forbidden.status).toBe(403);
+    expect(await forbidden.json()).toMatchObject({ code: "apollo_owner_required" });
     expect(provider).not.toHaveBeenCalled();
+  });
+
+  it("distinguishes provider rejection and rate limits for a signed-in hosted owner", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ users: [{ localId: "owner" }] })));
+    const provider = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 403 }))
+      .mockResolvedValueOnce(new Response(null, { status: 429 }));
+    const lookup = localApolloProfile({
+      VERCEL: "1", FIRSTREACH_OWNER_UID: "owner", APOLLO_API_KEY: providerKey, VITE_FIREBASE_API_KEY: "test",
+    }, catalog, provider);
+    const rejected = await lookup(request("identity-token"));
+    expect(rejected.status).toBe(403);
+    expect(await rejected.json()).toMatchObject({ code: "apollo_access_denied" });
+    const throttled = await lookup(request("identity-token"));
+    expect(throttled.status).toBe(429);
+    expect(await throttled.json()).toMatchObject({ code: "apollo_rate_limited" });
   });
 
   it("requires sign-in and returns only work details for the reviewed identity", async () => {

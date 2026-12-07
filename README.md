@@ -55,7 +55,9 @@ A student with a log-analysis project can match with SigNoz through its document
 
 The Vercel deployment serves the Firebase workspace at the root and the public reviewer demo at `/demo/`. Save the Firebase web settings and optional Gmail OAuth client ID as Production environment variables. Add the stable hostname to Firebase Authentication’s authorized domains and the HTTPS origin to the Gmail OAuth client.
 
-To enable the private lookup features on Vercel, set `FIRSTREACH_OWNER_UID` to the owner’s Firebase user ID, and set `APOLLO_API_KEY` or `FOUNDER_CONTACTS_JSON` as server-only Production secrets. Keep the Apollo key and private contact file outside Git and the browser build.
+For Apollo on Vercel, set `FIRSTREACH_OWNER_UID` to the owner’s UID from Firebase Authentication and save `APOLLO_API_KEY` as a server-only Production secret with People Enrichment access. Redeploy, then sign in as that Firebase user and open **Matches → View profile → Look up with Apollo**. The [deployment capability](https://first-reach-iota.vercel.app/api/capabilities) reports whether the settings are present. A successful profile lookup separately confirms provider access.
+
+Set `FOUNDER_CONTACTS_JSON` only to enable the separate private contact file. Keep the Apollo key and private contact file outside Git and the browser build.
 
 ## Signed-in workspace and Apollo
 
