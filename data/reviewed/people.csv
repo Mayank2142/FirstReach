@@ -1,0 +1,26 @@
+id,companyId,name,title,roleGroup
+sumit-premi,razorpay,Sumit Premi,Senior Director and Global Head of Talent Acquisition,talent_acquisition
+anish-mahale,swiggy,Anish Mahale,Director of Talent Acquisition,talent_acquisition
+lazar-selvarasu,swiggy,Lazar Selvarasu,General Manager of Talent Acquisition,talent_acquisition
+shubham-bhargav,postman,Shubham Bhargav,Senior Engineering Manager,engineering_manager
+pankaj-khandelwal,postman,Pankaj Khandelwal,Engineering Manager,engineering_manager
+varun-sood,browserstack,Varun Sood,Senior Engineering Manager,engineering_manager
+ashish-virmani,browserstack,Ashish Virmani,Director of Engineering,technical_leadership
+arpan-shukla,browserstack,Arpan Shukla,Technical Lead,technical_leadership
+rucha-mahabal,frappe,Rucha Mahabal,Engineering Lead,technical_leadership
+saurabh-palande,frappe,Saurabh Palande,Engineering Lead,technical_leadership
+vinit-shahdeo,postman,Vinit Shahdeo,Software Engineer II,engineering
+arvind-khadri,postman,Arvind Khadri,Software Engineer II,engineering
+udit-vasu,postman,Udit Vasu,Staff Engineer,engineering
+prathamesh-kurunkar,frappe,Prathamesh Kurunkar,Software Engineer,engineering
+gursheen-kaur-anand,frappe,Gursheen Kaur Anand,Product Engineer,engineering
+ritvik-sardana,frappe,Ritvik Sardana,Product Engineer,engineering
+michelle-alva,frappe,Michelle Alva,Director of Products,product
+dipen-gala,frappe,Dipen Gala,Product Manager,product
+malvika-chaudhary,postman,Malvika Chaudhary,Product Manager,product
+nishant-vora,frappe,Nishant Vora,Principal Designer,design
+pratiksha-chettiar,frappe,Pratiksha Chettiar,Designer,design
+sabu-siyad,frappe,Sabu Siyad,Security Engineer,security
+pooja-mistry,postman,Pooja Mistry,Developer Advocate,developer_relations
+johanna-jackman,freshworks,Johanna Jackman,Chief People Officer,people_operations
+faraz-khatri,frappe,Faraz Khatri,Partner Manager,partnerships

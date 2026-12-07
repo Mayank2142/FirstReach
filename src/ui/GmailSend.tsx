@@ -1,32 +1,37 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { validationMessage, type Draft, type GmailAttempt } from "../domain/outreach";
+import { isMailAddress, validationMessage, type Draft, type GmailAttempt } from "../domain/outreach";
 import { firebaseAuth } from "../services/auth";
-import { gmailConfigured, isMailAddress, loadGoogleOAuth, requestGmailToken, sendGmail } from "../services/gmail";
+import { gmailConfigured, loadGoogleOAuth, requestGmailToken, sendGmail } from "../services/gmail";
 import { Link } from "./navigation";
 
 type Sender = { uid: string; email: string };
 
-export function GmailSend({ draft, account, attempts, onAttempt, onBusy }: {
+export function GmailSend({ draft, account, attempts, onAttempt, onBusy, reviewedEmail, disabled }: {
   draft: Draft;
   account: { uid: string; email: string | null };
   attempts: GmailAttempt[];
   onAttempt: (attempt: GmailAttempt) => void;
   onBusy: (busy: boolean) => void;
+  reviewedEmail?: string;
+  disabled: boolean;
 }) {
   if (!gmailConfigured) return <p className="gmail-section">Gmail sending is unavailable on this site until it's configured.</p>;
   if (!account.email) return <p className="gmail-section">Use a FirstReach account with an email address to send through Gmail.</p>;
-  return <GmailForm draft={draft} sender={{ uid: account.uid, email: account.email }} attempts={attempts} onAttempt={onAttempt} onBusy={onBusy} />;
+  return <GmailForm draft={draft} sender={{ uid: account.uid, email: account.email }} attempts={attempts}
+    onAttempt={onAttempt} onBusy={onBusy} reviewedEmail={reviewedEmail} disabled={disabled} />;
 }
 
-function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
+function GmailForm({ draft, sender, attempts, onAttempt, onBusy, reviewedEmail, disabled }: {
   draft: Draft;
   sender: Sender;
   attempts: GmailAttempt[];
   onAttempt: (attempt: GmailAttempt) => void;
   onBusy: (busy: boolean) => void;
+  reviewedEmail?: string;
+  disabled: boolean;
 }) {
-  const [recipient, setRecipient] = useState<"self" | "founder">("self");
-  const [founderEmail, setFounderEmail] = useState("");
+  const [recipient, setRecipient] = useState<"self" | "founder">(reviewedEmail ? "founder" : "self");
+  const [founderEmail, setFounderEmail] = useState(reviewedEmail ?? "");
   const [confirmed, setConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   const [sending, setSending] = useState(false);
@@ -50,7 +55,7 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!oauth || operation.current || previous || (recipient === "founder" && !confirmed)) return;
+    if (disabled || !oauth || operation.current || previous || (recipient === "founder" && !confirmed)) return;
     const message = validationMessage(draft.subject, draft.body) || (!isMailAddress(to) ? "Enter one valid recipient email address." : "");
     if (message) { setNotice(message); return; }
 
@@ -90,11 +95,11 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
         setNotice("");
       }}>
         <option value="self">My inbox</option>
-        <option value="founder">Founder</option>
+        <option value="founder">Contact</option>
       </select>
     </label>
     {recipient === "self" ? <p className="gmail-address"><strong>To</strong> {sender.email}</p> :
-      <><label className="field"><span>Founder email address</span>
+      <><label className="field"><span>Recipient email address</span>
         <input type="email" required maxLength={254} value={founderEmail} disabled={sending} onChange={(event) => {
           setFounderEmail(event.target.value);
           setConfirmed(false);
@@ -107,8 +112,8 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
       </>}
     {loadFailed ? <div><p role="status">Google authorization couldn't load.</p><button className="button secondary" type="button" onClick={load}>Retry Google connection</button></div> :
       <div className="gmail-actions">
-        <button className="button primary" type="submit" disabled={!oauth || sending || Boolean(previous) || (recipient === "founder" && !confirmed)}>
-          {sending ? "Connecting to Gmail…" : !oauth ? "Loading Gmail…" : recipient === "self" ? "Send to my inbox" : "Send to founder"}
+        <button className="button primary" type="submit" disabled={disabled || !oauth || sending || Boolean(previous) || (recipient === "founder" && !confirmed)}>
+          {sending ? "Connecting to Gmail…" : !oauth ? "Loading Gmail…" : recipient === "self" ? "Send to my inbox" : "Send to contact"}
         </button>
         {oauth && !previous && <span>Google may ask for permission to send from your account.</span>}
       </div>}

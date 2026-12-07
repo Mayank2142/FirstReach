@@ -1,8 +1,12 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, isAbsolute, relative, resolve } from "node:path";
+import { loadEnvFile } from "node:process";
 import { Readable } from "node:stream";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { contactEmailPath } from "../worker/contact-email.mjs";
+import { localContactEmail } from "./local-contact-email.mjs";
+import { apolloProfilePath, localApolloProfile } from "./local-apollo.mjs";
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -23,6 +27,11 @@ function send(response, status, type, body) {
 export async function startPreview(port = 4173, apiHandler, { reviewer = false } = {}) {
   const dist = fileURLToPath(new URL(reviewer ? "../dist-reviewer/" : "../dist/", import.meta.url));
   const index = await readFile(resolve(dist, "index.html"));
+  const catalogUrl = new URL("../dist/catalog/v1.json", import.meta.url);
+  const contactEmail = localContactEmail(process.env.VITE_FIREBASE_API_KEY, catalogUrl);
+  const apollo = localApolloProfile({
+    APOLLO_API_KEY: process.env.APOLLO_API_KEY, VITE_FIREBASE_API_KEY: process.env.VITE_FIREBASE_API_KEY,
+  }, catalogUrl);
   const server = createServer(async (request, response) => {
     const method = request.method;
     let pathname;
@@ -32,7 +41,9 @@ export async function startPreview(port = 4173, apiHandler, { reviewer = false }
       send(response, 400, "text/plain", "Invalid request path.");
       return;
     }
-    if (!reviewer && apiHandler && pathname.startsWith("/api/")) {
+    const routeHandler = pathname.startsWith(apolloProfilePath) ? apollo
+      : pathname.startsWith(contactEmailPath) ? contactEmail : apiHandler;
+    if (!reviewer && routeHandler && pathname.startsWith("/api/")) {
       const port = request.socket.localPort;
       const host = request.headers.host;
       if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) {
@@ -46,8 +57,9 @@ export async function startPreview(port = 4173, apiHandler, { reviewer = false }
             ? [[value, request.rawHeaders[index + 1]]] : [])),
           ...(method === "GET" || method === "HEAD" ? {} : { body: Readable.toWeb(request), duplex: "half" }),
         });
-        const result = await apiHandler(apiRequest);
-        send(response, result.status, result.headers.get("Content-Type") ?? types[".json"], Buffer.from(await result.arrayBuffer()));
+        const result = await routeHandler(apiRequest);
+        response.writeHead(result.status, Object.fromEntries(result.headers));
+        response.end(Buffer.from(await result.arrayBuffer()));
       } catch {
         send(response, 500, types[".json"], '{"code":"local_api_failed"}');
       }
@@ -101,6 +113,10 @@ export async function startPreview(port = 4173, apiHandler, { reviewer = false }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const reviewer = process.argv.includes("--reviewer");
+    if (!reviewer) {
+      try { loadEnvFile(new URL("../.env.local", import.meta.url)); }
+      catch (error) { if (error?.code !== "ENOENT") throw error; }
+    }
     const port = Number(process.env.PROOFR_PREVIEW_PORT || (reviewer ? 4174 : 4173));
     const server = await startPreview(port, undefined, { reviewer });
     console.log(`Open FirstReach${reviewer ? " reviewer demo" : ""} at http://127.0.0.1:${server.address().port}`);

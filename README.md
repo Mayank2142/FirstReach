@@ -1,132 +1,104 @@
 # FirstReach
 
-FirstReach helps students find founders at startups with ties to India. Open a profile to see why it matched, write an introduction, and save a test draft.
+FirstReach helps students find founders, recruiters, and engineering teams at companies with ties to India. Start with your résumé or a sample profile, see why someone matched, then review an introduction and track the outcome.
 
-## Reviewer demo
+**208 source-backed profiles · 108 companies · 600 evidence records**
 
-From a clean clone with Node.js installed:
+## Run the reviewer demo
 
-```powershell
+You need Node.js 22.12 or newer. The reviewer demo uses sample data and runs without accounts or API keys.
+
+~~~powershell
 npm ci
 npm run build:reviewer
 npm run preview:reviewer
-```
+~~~
 
-Open the [reviewer demo](http://127.0.0.1:4174). It starts with a synthetic project match. Open the first founder, check the contact source, edit a draft, save it, and simulate a reply. Choose **Try campus sample** for the campus workflow. Background includes a downloadable sample résumé. **Reset demo** clears reviewer activity in that browser.
+Open [FirstReach reviewer demo](http://127.0.0.1:4174).
 
-The reviewer build uses synthetic recipients and local test capture. It requires zero Firebase, Google, Cloudflare or mail credentials. The signed-in build uses the account workflow below. Run `npm run test:reviewer` against a reviewer build to verify the demo.
+1. Open **Background** and use the sample résumé, upload a text-based PDF, or enter your details. Confirm which details to use.
+2. Open **Matches**. Search by name or company, filter by role, or use **Find by campus**. The match card shows the reason and its source.
+3. Choose **View profile** to inspect the person’s role and company evidence. Save the profile or choose **Draft an email**.
+4. Pick a draft purpose, edit the subject and body, and select **Save test draft**. In reviewer mode this saves the exact revision to the tracker.
+5. Open **Tracker** to see drafts, shortlist activity, next actions, and simulated replies.
 
-For job-based outreach, open **Matches → Find for a role**, save a posting, and review how its requirements map to your background. Saved founders, draft history, and follow-up dates appear in **Tracker**. The batch action prepares editable introduction drafts for individual review.
+### Screenshots
 
-## Run the included build
+| Role filter | Source-backed profile |
+| --- | --- |
+| ![Matches showing the talent acquisition filter](docs/screenshots/01-matches.png) | ![Professional profile with role and company evidence](docs/screenshots/02-profile.png) |
 
-Open PowerShell in the project folder and run the following with Node.js installed. This preview uses the existing production build and requires no package installation.
+| Draft review | Outreach tracker |
+| --- | --- |
+| ![Editable outreach draft with supporting evidence](docs/screenshots/03-draft.png) | ![Tracker showing the saved test draft](docs/screenshots/04-tracker.png) |
 
-```powershell
-node scripts/serve-preview.mjs
-```
+[Recorded reviewer walkthrough](docs/FirstReach_Reviewer_Demo.webm)
 
-Open the local preview, sign in, and choose **Try a sample** for a SigNoz project match. **Find campus matches** saves your background and shows every reviewed founder affiliated with a school or campus you entered. Each card links to the affiliation source. **Try a campus match** without a school entered opens the 27-founder VIT example. [Local preview](http://127.0.0.1:4173)
+## What makes FirstReach different
 
-Open a founder, review the source, edit a draft, select **Save test draft**, and try **Simulate reply**. Your profile and drafts stay in this browser.
+- **India-focused company catalog.** Explore 183 founders and co-founders alongside 25 recruiters, engineers, managers, and other professionals.
+- **Evidence beside the recommendation.** Campus, employer, projects, skills, and sector signals help rank contacts. Each draft starts from a candidate-confirmed detail and a cited company or professional fact.
+- **From job posting to outreach.** Save a posting, mark its status, compare requirements with your profile, shortlist relevant people, and track the next action.
+- **Account-free assessment.** The reviewer can import a sample résumé, inspect a match, edit a draft, and check the tracker from a fresh checkout. The assignment flow uses test recipients.
+- **Optional Apollo lookup.** Check one reviewed profile for a LinkedIn link, reported role and location, and a company-domain work email when available. The curated catalog remains the source for ranking.
 
-The Background page shows **Import résumé text or PDF** by default. Choose a PDF to see its extracted text and profile suggestions, or paste text and select **Suggest profile fields**. Pick individual fields or use **Select all fields**, then choose **Copy selected fields**. Selected suggestions replace their corresponding fields. The résumé stays in the browser.
+## Signed-in workspace and Apollo
 
-## Sign in
+Copy the example configuration if you are setting up a fresh checkout. Keep existing values if the file already exists.
 
-Choose **Sign in** from the FirstReach home page. Sign in with an email and password or choose **Continue with Google** to open your workspace. You can create an account or request a password reset from the same screen. Each account has its own workspace in the current browser. A direct link to an application page opens after you sign in.
+~~~powershell
+Copy-Item .env.example .env.local
+~~~
 
-To configure another checkout, copy `.env.example` to `.env.local` and fill in the four values from your registered Firebase web app under **Project settings → General → Your apps**. Enable **Email/Password** and **Google** under **Authentication → Sign-in method**. Add the hostname where you run FirstReach to **Authentication → Settings → Authorized domains**. Run `npm run build` to update the preview. [Firebase web setup](https://firebase.google.com/docs/web/setup) · [Google sign-in](https://firebase.google.com/docs/auth/web/google-signin)
+1. Set the four Firebase web app settings shown in **.env.example**. Enable Email/Password and Google if you want both sign-in methods. Add your local hostname to Firebase Auth’s authorized domains if required.
+2. Add **APOLLO_API_KEY** in **.env.local** using an Apollo key with People Enrichment access. Use the server-side variable exactly as named.
+3. Run **npm run dev** and open the address Vite prints. You can also run **npm run build**, then **npm run preview** at [port 4173](http://127.0.0.1:4173).
+4. Sign in, open **Matches → View profile**, and click **Look up with Apollo**. Restart the server after changing the key.
 
-## Send a reviewed draft with Gmail
+The local server sends the reviewed name and company domain to Apollo’s People Enrichment endpoint. It displays returned details only after the name and current employer domain match. LinkedIn links are returned by Apollo. The app requests work details and leaves personal email, phone, and waterfall enrichment disabled. Results appear in the current profile view and are excluded from the public catalog, screenshots, and submission demo.
 
-Sign in to FirstReach with an address that has a Gmail or Google Workspace mailbox. On **Review your email**, check the sender and choose **My inbox** or **Founder**. For a founder, enter their email address. Click the send button and give Google permission using the same address shown in **From**. Gmail sends the exact reviewed subject and message. The tracker records Gmail's response in the signed-in workspace. If the result is uncertain, check Gmail's Sent folder before trying again.
+Apollo separates People Search from People Enrichment. Search discovers candidates and excludes email and phone fields. FirstReach enriches a selected person from its own directory. Endpoint access and credits depend on your account. Free-plan enrichment requires an eligible account registered with a work email. An eligible lookup can use credits. [People Search](https://docs.apollo.io/reference/people-api-search) · [People Enrichment](https://docs.apollo.io/reference/people-enrichment) · [Apollo credits](https://docs.apollo.io/docs/api-pricing)
 
-To enable this feature on a deployment, configure these settings in your Google Cloud project.
+### Contact evidence and email
 
-1. Enable the **Gmail API**. [Gmail API in Google Cloud](https://console.cloud.google.com/apis/library/gmail.googleapis.com)
-2. Configure the OAuth consent screen for `openid`, `email`, and `https://www.googleapis.com/auth/gmail.send`. For an external app in testing, add the sender under **Audience → Test users**. Public access to the send scope can require verification. [Consent screen setup](https://developers.google.com/workspace/guides/configure-oauth-consent) · [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)
-3. Use a **Web application** OAuth client with your website origin under **Authorized JavaScript origins**. For local testing, include the exact origin you use, such as `http://localhost:5173`. Set `VITE_GOOGLE_OAUTH_CLIENT_ID` to that client ID in `.env.local` or your build environment, then rebuild. [Web OAuth client setup](https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid)
+**Show founder email** and **Show company email** use documented contact routes when a private reviewed contact file is available. Shared inboxes are labeled separately. Apollo-reported email status and actual mailbox deliverability are separate checks.
 
-FirstReach uses the Google access token in the browser for the current send. The login session is managed by Firebase. Preview builds without the OAuth client ID continue to support test drafts.
+Drafts keep the reviewed subject and body. The reviewer captures drafts locally. The signed-in app can optionally use Gmail OAuth with the Gmail API enabled, authorized JavaScript origins, and **VITE_GOOGLE_OAUTH_CLIENT_ID** configured before building. Choose **My inbox** for a self-test. The included SMTP test runs against a controlled loopback mailbox. [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)
 
-## Develop and test
+## Tech stack and project layout
 
-Node.js 22.12 or newer is required for the source toolchain.
+| Area | Tools |
+| --- | --- |
+| Interface | React, TypeScript, Vite, CSS, Tailwind CSS, Lucide |
+| Résumé extraction | PDF.js and browser-side text parsing |
+| Directory and ranking | Reviewed CSVs, validated JSON, deterministic scoring and browser storage |
+| Authentication | Firebase Authentication for the signed-in workspace |
+| Optional services | Local Node.js Apollo lookup, Gmail OAuth, Cloudflare Workers for owner-test and model evaluation |
+| Tests | Vitest, Playwright, controlled SMTP fixture |
 
-```powershell
-npm ci
-npm run data:build
-npm run dev
-```
+| Path | Purpose |
+| --- | --- |
+| [src/pages](src/pages) | Background, search, profile, draft, and tracker screens |
+| [src/domain](src/domain) | Catalog validation, ranking, and draft rules |
+| [src/storage](src/storage) | Account-scoped and reviewer browser workspaces |
+| [data/reviewed](data/reviewed) | Companies, people, sources, contact evidence, and aliases |
+| [public/catalog/v1.json](public/catalog/v1.json) | Generated directory used by the app |
+| [scripts](scripts) | Catalog build, preview, local Apollo, and verification commands |
+| [worker](worker) | Optional Worker routes |
+| [tests](tests) | Automated tests |
+| [docs](docs) | Methodology, screenshots, and demo recordings |
 
-```powershell
-npm run typecheck
+## Verify the project
+
+~~~powershell
 npm test
 npm run build
+npm run build:reviewer
 npx playwright install chromium
+npm run test:reviewer
 npm run test:smtp
-npm run evaluate:openings
-```
+~~~
 
-Run the browser and sign-in checks with the Firebase Authentication emulator.
+The résumé parser reads text-based PDFs. Pasting résumé text or entering details manually works for scanned documents. Profiles, drafts, and tracker data are stored in the current browser. Reviewed contact coverage is incomplete, and mail routing alone cannot establish whether a specific mailbox works.
 
-```powershell
-firebase emulators:exec --only auth --project demo-firstreach "npm run test:browser && node scripts/auth-smoke.mjs"
-```
-
-To use an existing Chromium installation, point `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable before running the browser test.
-
-PDF import is included in the preview and production build. FirstReach reads selectable text from up to 10 pages and 40,000 characters in PDFs up to 8 MB. For image-only scans, paste text from a searchable copy or fill in the fields directly. [PDF.js project](https://mozilla.github.io/pdf.js/getting_started/)
-
-## Project layout
-
-| Path | Responsibility |
-| --- | --- |
-| `src/pages/` | Sign-in, Background, Matches, Founder detail, Draft review, and Tracker |
-| `src/domain/` | Catalog validation, explainable matching, draft and capture rules |
-| `src/storage/` | Versioned browser workspace and safe recovery |
-| `data/reviewed/` | Reviewed company, founder, evidence and alias rows |
-| `public/catalog/v1.json` | Versioned public catalog built from those rows |
-| `worker/` | Same-origin AI and fixed-recipient owner API |
-| `tests/` | Catalog, ranking, persistence, and Worker contract tests |
-
-The catalog includes 99 companies, 163 founders, and 514 source records, with founder affiliations across 49 campus and institution groups. Enter a school such as Plaksha University, IIT Jodhpur, IIIT Hyderabad, IIM Indore, or BIT Mesra to see its reviewed founders and their industries. Company products, India connections, founder roles, and campus affiliations have source links. Curated tags support matching. A hiring claim requires dated evidence.
-
-## Optional Cloudflare integration
-
-With the build present, use Cloudflare Wrangler to run or deploy `wrangler.jsonc` in your own account. The browser draft editor uses an editable template. The Worker has a separate Workers AI binding for running the opening evaluation. [React on Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/) · [Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/)
-
-The owner-test route stays unavailable until a private configuration supplies all of the following.
-
-- An `EMAIL` binding with `destination_address` set to the verified owner inbox.
-- `OWNER_FROM` and `OWNER_TEST_TO` set to the verified sender and that same owner inbox.
-- A private `OWNER_SEND_SECRET` of at least 24 characters and the owner cooldown binding.
-
-Keep private deployment config and credentials outside source control. The app accepts only the reviewed draft fields and uses the configured address. **Save test draft** stores a copy in the browser. Provider acceptance and actual inbox receipt are tracked separately. [Email Sending binding](https://developers.cloudflare.com/email-service/configuration/send-bindings/)
-
-The normal local preview keeps integrations off. The automated opening evaluation uses eight synthetic cases against the actual Worker validation. To evaluate a deployed model, set `PROOFR_EVALUATION_ORIGIN` to its HTTPS origin and `PROOFR_EVALUATION_MODEL` to the deployed model ID before running the same command. A live Cloudflare deployment, live AI comparison, and real owner receipt require the configured account.
-
-### Local SMTP fallback
-
-Use `npm run preview:owner` after a build. This starts a loopback-only server and reuses the same Worker API validation. The SMTP driver uses Python 3's standard library. Set the following in your private environment.
-
-| Variable | Value |
-| --- | --- |
-| `OWNER_FROM`, `OWNER_TEST_TO` | Your verified sender and the single verified owner inbox |
-| `OWNER_SEND_SECRET` | Private, at least 24 characters |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_MODE` | Your permitted SMTP host and port, with `starttls` or `ssl` |
-| `SMTP_USER`, `SMTP_PASSWORD` | Both if the SMTP server requires authentication |
-| `PROOFR_PYTHON` | Optional path to Python when the `python` command is unavailable |
-
-The isolated `npm run test:smtp` test uses a synthetic loopback mailbox to check recipient refusal, catch-all acceptance, exact MIME text and the authorization guard. [Python SMTP documentation](https://docs.python.org/3/library/smtplib.html)
-
-## Research notes
-
-The [redacted pilot](data/research/README.md) records an initial first-party review of 12 founders across 11 domains. Its contact discovery, DNS observations, and mailbox verification outcomes are reported separately.
-
-The [methodology and release status](docs/Proofr_Methodology.md) records the tested workflow, evidence, costs, and observed integration limits.
-
-## References
-
-FirstReach adapts review and deduplication ideas from [Seedreach](https://github.com/Poushali-02/seedreach), the pipeline separation in [Job Outreach](https://github.com/Aariz1001/job-outreach), and form feedback from [Cold Emailer](https://github.com/harshmriduhash/Cold-Emailer).
+[Methodology](docs/Proofr_Methodology.md) · [Redacted email research and cost model](data/research/README.md)

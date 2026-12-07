@@ -31,6 +31,36 @@ beforeEach(() => {
   ai.mockResolvedValue({ response: JSON.stringify({ opening: "How does your team approach [[EVIDENCE_TOPIC]]?" }) });
 });
 
+describe("reviewed contact email", () => {
+  it("returns only the matching address after Firebase accepts the signed-in session", async () => {
+    const route = catalog.contacts!.find((item) => item.founderId === "shubham-palriwala")!;
+    const fixtureEmail = "sample@agnost.ai";
+    const contactEnv = {
+      ...env, FIREBASE_WEB_API_KEY: "firebase-fixture",
+      FOUNDER_CONTACTS_JSON: JSON.stringify([{ ...route, email: fixtureEmail }]),
+    };
+    const endpoint = url + "/api/contact-email/" + route.id;
+    const signedIn = new Request(endpoint, { headers: { Authorization: "Bearer fixture-token" } });
+    const verify = vi.fn()
+      .mockResolvedValueOnce(Response.json({}, { status: 400 }))
+      .mockImplementation(async () => Response.json({ users: [{ localId: "uid-fixture" }] }));
+    vi.stubGlobal("fetch", verify);
+    try {
+      expect((await handleRequest(new Request(endpoint), contactEnv, catalog)).status).toBe(401);
+      expect(verify).not.toHaveBeenCalled();
+      expect((await handleRequest(signedIn, contactEnv, catalog)).status).toBe(401);
+      const response = await handleRequest(signedIn, contactEnv, catalog);
+      expect(response.headers.get("Cache-Control")).toBe("no-store");
+      expect(await response.json()).toEqual({ email: fixtureEmail });
+      expect(verify.mock.lastCall?.[1].body).toBe(JSON.stringify({ idToken: "fixture-token" }));
+      const mismatched = { ...contactEnv, FOUNDER_CONTACTS_JSON: JSON.stringify([{ ...route, email: "sample@example.test" }]) };
+      expect((await handleRequest(signedIn, mismatched, catalog)).status).toBe(404);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe("AI API", () => {
   it("exposes capabilities without exposing owner settings", async () => {
     const response = await handleRequest(new Request(url + "/api/capabilities"), env, catalog);

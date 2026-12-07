@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "ef5d82a08f96a735",
+  "catalogVersion": "a6a4fca8e925fbdd",
   "companies": [
     {
       "id": "thinkerbell",
@@ -693,6 +693,69 @@
       "domain": "bolna.ai",
       "url": "https://www.bolna.ai/",
       "sector": "Voice software"
+    },
+    {
+      "id": "agnost",
+      "name": "Agnost AI",
+      "domain": "agnost.ai",
+      "url": "https://agnost.ai/",
+      "sector": "Agent analytics"
+    },
+    {
+      "id": "floworks",
+      "name": "Floworks",
+      "domain": "floworks.ai",
+      "url": "https://floworks.ai/",
+      "sector": "Sales software"
+    },
+    {
+      "id": "gobblecube",
+      "name": "GobbleCube",
+      "domain": "gobblecube.ai",
+      "url": "https://gobblecube.ai/",
+      "sector": "Commerce analytics"
+    },
+    {
+      "id": "green-hermitage",
+      "name": "Green Hermitage",
+      "domain": "greenhermitage.com",
+      "url": "https://greenhermitage.com/",
+      "sector": "Sustainable accessories"
+    },
+    {
+      "id": "clickpe",
+      "name": "ClickPe",
+      "domain": "clickpe.ai",
+      "url": "https://clickpe.ai/",
+      "sector": "Lending technology"
+    },
+    {
+      "id": "sarla-aviation",
+      "name": "Sarla Aviation",
+      "domain": "sarla-aviation.com",
+      "url": "https://www.sarla-aviation.com/",
+      "sector": "Electric aviation"
+    },
+    {
+      "id": "ideaforge",
+      "name": "ideaForge",
+      "domain": "ideaforgetech.com",
+      "url": "https://ideaforgetech.com/",
+      "sector": "Unmanned aircraft systems"
+    },
+    {
+      "id": "speed-kitchen",
+      "name": "Speed Kitchen",
+      "domain": "speedkitchen.in",
+      "url": "https://www.speedkitchen.in/",
+      "sector": "Food-service infrastructure"
+    },
+    {
+      "id": "renaura-wellness",
+      "name": "Renaura Wellness",
+      "domain": "renaura.com",
+      "url": "https://renaura.com/",
+      "sector": "Haircare and formulation"
     }
   ],
   "founders": [
@@ -1673,6 +1736,301 @@
       "companyId": "bolna-ai",
       "name": "Prateek Sachan",
       "title": "Co-founder"
+    },
+    {
+      "id": "shubham-palriwala",
+      "companyId": "agnost",
+      "name": "Shubham Palriwala",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "parth-ajmera",
+      "companyId": "agnost",
+      "name": "Parth Ajmera",
+      "title": "Co-founder and CTO"
+    },
+    {
+      "id": "sarthak-shrivastava",
+      "companyId": "floworks",
+      "name": "Sarthak Shrivastava",
+      "title": "Co-founder"
+    },
+    {
+      "id": "sudipta-biswas",
+      "companyId": "floworks",
+      "name": "Sudipta Biswas",
+      "title": "Co-founder"
+    },
+    {
+      "id": "manas-gupta-gobblecube",
+      "companyId": "gobblecube",
+      "name": "Manas Gupta",
+      "title": "Co-founder and CEO"
+    },
+    {
+      "id": "srikumar-nair",
+      "companyId": "gobblecube",
+      "name": "Srikumar Nair",
+      "title": "Co-founder"
+    },
+    {
+      "id": "nitesh-jindal",
+      "companyId": "gobblecube",
+      "name": "Nitesh Jindal",
+      "title": "Co-founder"
+    },
+    {
+      "id": "gayatri-varun",
+      "companyId": "green-hermitage",
+      "name": "Gayatri Varun",
+      "title": "Founder and CEO"
+    },
+    {
+      "id": "anubhav-pratap-rai",
+      "companyId": "green-hermitage",
+      "name": "Anubhav Pratap Rai",
+      "title": "Co-founder and Chief of Operations"
+    },
+    {
+      "id": "shashwat-shrikhande",
+      "companyId": "clickpe",
+      "name": "Shashwat Shrikhande",
+      "title": "Co-founder"
+    },
+    {
+      "id": "saurabh-gupta-clickpe",
+      "companyId": "clickpe",
+      "name": "Saurabh Gupta",
+      "title": "Co-founder"
+    },
+    {
+      "id": "rakesh-gaonkar",
+      "companyId": "sarla-aviation",
+      "name": "Rakesh Gaonkar",
+      "title": "Co-founder"
+    },
+    {
+      "id": "adrian-schmidt",
+      "companyId": "sarla-aviation",
+      "name": "Adrian Schmidt",
+      "title": "Co-founder"
+    },
+    {
+      "id": "ankit-mehta-ideaforge",
+      "companyId": "ideaforge",
+      "name": "Ankit Mehta",
+      "title": "Co-founder"
+    },
+    {
+      "id": "rahul-singh-ideaforge",
+      "companyId": "ideaforge",
+      "name": "Rahul Singh",
+      "title": "Co-founder"
+    },
+    {
+      "id": "ashish-bhat-ideaforge",
+      "companyId": "ideaforge",
+      "name": "Ashish Bhat",
+      "title": "Co-founder"
+    },
+    {
+      "id": "paurav-rastogi",
+      "companyId": "speed-kitchen",
+      "name": "Paurav Rastogi",
+      "title": "Co-founder"
+    },
+    {
+      "id": "shamin-kapoor",
+      "companyId": "speed-kitchen",
+      "name": "Shamin Kapoor",
+      "title": "Co-founder"
+    },
+    {
+      "id": "palash-pandey",
+      "companyId": "renaura-wellness",
+      "name": "Palash Pandey",
+      "title": "Co-founder"
+    },
+    {
+      "id": "nishant-gupta-renaura",
+      "companyId": "renaura-wellness",
+      "name": "Nishant Gupta",
+      "title": "Co-founder"
+    },
+    {
+      "id": "sumit-premi",
+      "companyId": "razorpay",
+      "name": "Sumit Premi",
+      "title": "Senior Director and Global Head of Talent Acquisition",
+      "roleGroup": "talent_acquisition"
+    },
+    {
+      "id": "anish-mahale",
+      "companyId": "swiggy",
+      "name": "Anish Mahale",
+      "title": "Director of Talent Acquisition",
+      "roleGroup": "talent_acquisition"
+    },
+    {
+      "id": "lazar-selvarasu",
+      "companyId": "swiggy",
+      "name": "Lazar Selvarasu",
+      "title": "General Manager of Talent Acquisition",
+      "roleGroup": "talent_acquisition"
+    },
+    {
+      "id": "shubham-bhargav",
+      "companyId": "postman",
+      "name": "Shubham Bhargav",
+      "title": "Senior Engineering Manager",
+      "roleGroup": "engineering_manager"
+    },
+    {
+      "id": "pankaj-khandelwal",
+      "companyId": "postman",
+      "name": "Pankaj Khandelwal",
+      "title": "Engineering Manager",
+      "roleGroup": "engineering_manager"
+    },
+    {
+      "id": "varun-sood",
+      "companyId": "browserstack",
+      "name": "Varun Sood",
+      "title": "Senior Engineering Manager",
+      "roleGroup": "engineering_manager"
+    },
+    {
+      "id": "ashish-virmani",
+      "companyId": "browserstack",
+      "name": "Ashish Virmani",
+      "title": "Director of Engineering",
+      "roleGroup": "technical_leadership"
+    },
+    {
+      "id": "arpan-shukla",
+      "companyId": "browserstack",
+      "name": "Arpan Shukla",
+      "title": "Technical Lead",
+      "roleGroup": "technical_leadership"
+    },
+    {
+      "id": "rucha-mahabal",
+      "companyId": "frappe",
+      "name": "Rucha Mahabal",
+      "title": "Engineering Lead",
+      "roleGroup": "technical_leadership"
+    },
+    {
+      "id": "saurabh-palande",
+      "companyId": "frappe",
+      "name": "Saurabh Palande",
+      "title": "Engineering Lead",
+      "roleGroup": "technical_leadership"
+    },
+    {
+      "id": "vinit-shahdeo",
+      "companyId": "postman",
+      "name": "Vinit Shahdeo",
+      "title": "Software Engineer II",
+      "roleGroup": "engineering"
+    },
+    {
+      "id": "arvind-khadri",
+      "companyId": "postman",
+      "name": "Arvind Khadri",
+      "title": "Software Engineer II",
+      "roleGroup": "engineering"
+    },
+    {
+      "id": "udit-vasu",
+      "companyId": "postman",
+      "name": "Udit Vasu",
+      "title": "Staff Engineer",
+      "roleGroup": "engineering"
+    },
+    {
+      "id": "prathamesh-kurunkar",
+      "companyId": "frappe",
+      "name": "Prathamesh Kurunkar",
+      "title": "Software Engineer",
+      "roleGroup": "engineering"
+    },
+    {
+      "id": "gursheen-kaur-anand",
+      "companyId": "frappe",
+      "name": "Gursheen Kaur Anand",
+      "title": "Product Engineer",
+      "roleGroup": "engineering"
+    },
+    {
+      "id": "ritvik-sardana",
+      "companyId": "frappe",
+      "name": "Ritvik Sardana",
+      "title": "Product Engineer",
+      "roleGroup": "engineering"
+    },
+    {
+      "id": "michelle-alva",
+      "companyId": "frappe",
+      "name": "Michelle Alva",
+      "title": "Director of Products",
+      "roleGroup": "product"
+    },
+    {
+      "id": "dipen-gala",
+      "companyId": "frappe",
+      "name": "Dipen Gala",
+      "title": "Product Manager",
+      "roleGroup": "product"
+    },
+    {
+      "id": "malvika-chaudhary",
+      "companyId": "postman",
+      "name": "Malvika Chaudhary",
+      "title": "Product Manager",
+      "roleGroup": "product"
+    },
+    {
+      "id": "nishant-vora",
+      "companyId": "frappe",
+      "name": "Nishant Vora",
+      "title": "Principal Designer",
+      "roleGroup": "design"
+    },
+    {
+      "id": "pratiksha-chettiar",
+      "companyId": "frappe",
+      "name": "Pratiksha Chettiar",
+      "title": "Designer",
+      "roleGroup": "design"
+    },
+    {
+      "id": "sabu-siyad",
+      "companyId": "frappe",
+      "name": "Sabu Siyad",
+      "title": "Security Engineer",
+      "roleGroup": "security"
+    },
+    {
+      "id": "pooja-mistry",
+      "companyId": "postman",
+      "name": "Pooja Mistry",
+      "title": "Developer Advocate",
+      "roleGroup": "developer_relations"
+    },
+    {
+      "id": "johanna-jackman",
+      "companyId": "freshworks",
+      "name": "Johanna Jackman",
+      "title": "Chief People Officer",
+      "roleGroup": "people_operations"
+    },
+    {
+      "id": "faraz-khatri",
+      "companyId": "frappe",
+      "name": "Faraz Khatri",
+      "title": "Partner Manager",
+      "roleGroup": "partnerships"
     }
   ],
   "evidence": [
@@ -8931,6 +9289,1213 @@
       "affiliationKind": "school",
       "affiliationId": "iit-delhi",
       "publishedOn": ""
+    },
+    {
+      "id": "agnost-product",
+      "subject": "company",
+      "entityId": "agnost",
+      "kind": "product",
+      "fact": "Agnost AI analyzes conversations from chat and voice agents to find recurring user issues and failure patterns.",
+      "tags": [
+        "product analytics",
+        "voice software",
+        "conversational analytics"
+      ],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "agnost-india",
+      "subject": "company",
+      "entityId": "agnost",
+      "kind": "india",
+      "fact": "Agnost AI lists Bengaluru, India, as a company location on its Y Combinator profile.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "floworks-product",
+      "subject": "company",
+      "entityId": "floworks",
+      "kind": "product",
+      "fact": "Floworks builds software for outbound sales research, outreach, and sales operations.",
+      "tags": [
+        "sales automation",
+        "sales operations",
+        "business software"
+      ],
+      "url": "https://www.ycombinator.com/companies/floworks",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "floworks-india",
+      "subject": "company",
+      "entityId": "floworks",
+      "kind": "india",
+      "fact": "Y Combinator lists Floworks in Bengaluru, India.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/floworks/jobs",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gobblecube-product",
+      "subject": "company",
+      "entityId": "gobblecube",
+      "kind": "product",
+      "fact": "GobbleCube helps consumer brands track sales and make decisions across online commerce channels.",
+      "tags": [
+        "commerce analytics",
+        "e-commerce",
+        "revenue reporting"
+      ],
+      "url": "https://kae-capital.com/investments/gobblecube/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gobblecube-india",
+      "subject": "company",
+      "entityId": "gobblecube",
+      "kind": "india",
+      "fact": "GobbleCube's investor Kae Capital identifies the company as based in Gurugram, India.",
+      "tags": [],
+      "url": "https://kae-capital.com/investments/gobblecube/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "green-hermitage-product",
+      "subject": "company",
+      "entityId": "green-hermitage",
+      "kind": "product",
+      "fact": "Green Hermitage makes bags and accessories using materials marketed as plant-based leather alternatives.",
+      "tags": [
+        "sustainable fashion",
+        "consumer products",
+        "materials"
+      ],
+      "url": "https://greenhermitage.com/pages/about-us-green-hermitage",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "green-hermitage-india",
+      "subject": "company",
+      "entityId": "green-hermitage",
+      "kind": "india",
+      "fact": "The Atal Innovation Mission profiles Green Hermitage and documents its work in India.",
+      "tags": [],
+      "url": "https://aim.gov.in/pdf/sdg-coffee-table-book.pdf#page=69",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "clickpe-product",
+      "subject": "company",
+      "entityId": "clickpe",
+      "kind": "product",
+      "fact": "ClickPe helps individuals and small businesses compare and apply for financial products through lending partners.",
+      "tags": [
+        "lending",
+        "financial technology",
+        "financial marketplaces"
+      ],
+      "url": "https://clickpe.ai/about-us",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "clickpe-india",
+      "subject": "company",
+      "entityId": "clickpe",
+      "kind": "india",
+      "fact": "ClickPe lists an Indian registered office and describes a marketplace serving borrowers in India.",
+      "tags": [],
+      "url": "https://clickpe.ai/contact",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sarla-aviation-product",
+      "subject": "company",
+      "entityId": "sarla-aviation",
+      "kind": "product",
+      "fact": "Sarla Aviation is developing electric vertical take-off and landing aircraft for urban transport.",
+      "tags": [
+        "electric aviation",
+        "urban mobility",
+        "aircraft engineering"
+      ],
+      "url": "https://www.sarla-aviation.com/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sarla-aviation-india",
+      "subject": "company",
+      "entityId": "sarla-aviation",
+      "kind": "india",
+      "fact": "Sarla Aviation lists a Bengaluru, India, office on its contact page.",
+      "tags": [],
+      "url": "https://www.sarla-aviation.com/legal/contact/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ideaforge-product",
+      "subject": "company",
+      "entityId": "ideaforge",
+      "kind": "product",
+      "fact": "ideaForge develops unmanned aircraft systems for uses including mapping and surveying.",
+      "tags": [
+        "unmanned aircraft",
+        "surveying",
+        "mapping"
+      ],
+      "url": "https://ideaforgetech.com/aboutus",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ideaforge-india",
+      "subject": "company",
+      "entityId": "ideaforge",
+      "kind": "india",
+      "fact": "ideaForge lists Indian offices including Navi Mumbai, New Delhi, and Bengaluru.",
+      "tags": [],
+      "url": "https://ideaforgetech.com/contactus",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "speed-kitchen-product",
+      "subject": "company",
+      "entityId": "speed-kitchen",
+      "kind": "product",
+      "fact": "Speed Kitchen provides ready-to-operate shared cloud kitchens for delivery-first food businesses.",
+      "tags": [
+        "cloud kitchens",
+        "food operations",
+        "commercial kitchens"
+      ],
+      "url": "https://www.speedkitchen.in/our-story",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "speed-kitchen-india",
+      "subject": "company",
+      "entityId": "speed-kitchen",
+      "kind": "india",
+      "fact": "Speed Kitchen lists its headquarters in New Delhi and kitchens in multiple Indian cities.",
+      "tags": [],
+      "url": "https://www.speedkitchen.in/contact-us/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "renaura-wellness-product",
+      "subject": "company",
+      "entityId": "renaura-wellness",
+      "kind": "product",
+      "fact": "Renaura Wellness researches, formulates, and manufactures professional haircare products through brands including iluvia.",
+      "tags": [
+        "haircare",
+        "product formulation",
+        "consumer goods"
+      ],
+      "url": "https://renaura.com/pages/about-us",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "renaura-wellness-india",
+      "subject": "company",
+      "entityId": "renaura-wellness",
+      "kind": "india",
+      "fact": "Renaura Wellness traces its research to VIT Vellore and manufactures its products in India.",
+      "tags": [],
+      "url": "https://renaura.com/pages/about-us",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shubham-palriwala-role",
+      "subject": "founder",
+      "entityId": "shubham-palriwala",
+      "kind": "role",
+      "fact": "Shubham Palriwala is co-founder and CEO of Agnost AI.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shubham-palriwala-cisco",
+      "subject": "founder",
+      "entityId": "shubham-palriwala",
+      "kind": "affiliation",
+      "fact": "Shubham Palriwala worked on Cisco's analytics team.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "cisco",
+      "publishedOn": ""
+    },
+    {
+      "id": "shubham-palriwala-formbricks",
+      "subject": "founder",
+      "entityId": "shubham-palriwala",
+      "kind": "affiliation",
+      "fact": "Shubham Palriwala previously worked at Formbricks.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "formbricks",
+      "publishedOn": ""
+    },
+    {
+      "id": "parth-ajmera-role",
+      "subject": "founder",
+      "entityId": "parth-ajmera",
+      "kind": "role",
+      "fact": "Parth Ajmera is co-founder and CTO of Agnost AI.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "parth-ajmera-iit-madras",
+      "subject": "founder",
+      "entityId": "parth-ajmera",
+      "kind": "affiliation",
+      "fact": "Parth Ajmera graduated in computer science from IIT Madras.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "iit-madras",
+      "publishedOn": ""
+    },
+    {
+      "id": "parth-ajmera-microsoft",
+      "subject": "founder",
+      "entityId": "parth-ajmera",
+      "kind": "affiliation",
+      "fact": "Parth Ajmera previously built data pipelines at Microsoft.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "microsoft",
+      "publishedOn": ""
+    },
+    {
+      "id": "parth-ajmera-infurnia",
+      "subject": "founder",
+      "entityId": "parth-ajmera",
+      "kind": "affiliation",
+      "fact": "Parth Ajmera previously led graphics engineering at Infurnia.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "infurnia",
+      "publishedOn": ""
+    },
+    {
+      "id": "sarthak-shrivastava-role",
+      "subject": "founder",
+      "entityId": "sarthak-shrivastava",
+      "kind": "role",
+      "fact": "Sarthak Shrivastava co-founded Floworks.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/floworks",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sudipta-biswas-role",
+      "subject": "founder",
+      "entityId": "sudipta-biswas",
+      "kind": "role",
+      "fact": "Sudipta Biswas co-founded Floworks.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/floworks",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sudipta-biswas-iit-kharagpur",
+      "subject": "founder",
+      "entityId": "sudipta-biswas",
+      "kind": "affiliation",
+      "fact": "Sudipta Biswas graduated from IIT Kharagpur.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/floworks",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "iit-kharagpur",
+      "publishedOn": ""
+    },
+    {
+      "id": "sudipta-biswas-goldman-sachs",
+      "subject": "founder",
+      "entityId": "sudipta-biswas",
+      "kind": "affiliation",
+      "fact": "Sudipta Biswas began his career at Goldman Sachs.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/floworks",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "goldman-sachs",
+      "publishedOn": ""
+    },
+    {
+      "id": "manas-gupta-gobblecube-role",
+      "subject": "founder",
+      "entityId": "manas-gupta-gobblecube",
+      "kind": "role",
+      "fact": "Manas Gupta is co-founder and CEO of GobbleCube.",
+      "tags": [],
+      "url": "https://gobblecube.ai/blog/authors/manas-gupta/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "manas-gupta-gobblecube-blinkit",
+      "subject": "founder",
+      "entityId": "manas-gupta-gobblecube",
+      "kind": "affiliation",
+      "fact": "Manas Gupta previously worked at Blinkit.",
+      "tags": [],
+      "url": "https://kae-capital.com/investments/gobblecube/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "blinkit",
+      "publishedOn": ""
+    },
+    {
+      "id": "srikumar-nair-role",
+      "subject": "founder",
+      "entityId": "srikumar-nair",
+      "kind": "role",
+      "fact": "Srikumar Nair co-founded GobbleCube.",
+      "tags": [],
+      "url": "https://gobblecube.ai/blog/our-next-chapter-we-made-analytics-simple-now-were-simplifying-growth-for-brands/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "srikumar-nair-blinkit",
+      "subject": "founder",
+      "entityId": "srikumar-nair",
+      "kind": "affiliation",
+      "fact": "Srikumar Nair previously worked at Blinkit.",
+      "tags": [],
+      "url": "https://kae-capital.com/investments/gobblecube/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "blinkit",
+      "publishedOn": ""
+    },
+    {
+      "id": "nitesh-jindal-role",
+      "subject": "founder",
+      "entityId": "nitesh-jindal",
+      "kind": "role",
+      "fact": "Nitesh Jindal co-founded GobbleCube.",
+      "tags": [],
+      "url": "https://gobblecube.ai/blog/our-next-chapter-we-made-analytics-simple-now-were-simplifying-growth-for-brands/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "nitesh-jindal-blinkit",
+      "subject": "founder",
+      "entityId": "nitesh-jindal",
+      "kind": "affiliation",
+      "fact": "Nitesh Jindal previously worked at Blinkit.",
+      "tags": [],
+      "url": "https://kae-capital.com/investments/gobblecube/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "blinkit",
+      "publishedOn": ""
+    },
+    {
+      "id": "gayatri-varun-role",
+      "subject": "founder",
+      "entityId": "gayatri-varun",
+      "kind": "role",
+      "fact": "Gayatri Varun is founder and CEO of Green Hermitage.",
+      "tags": [],
+      "url": "https://greenhermitage.com/pages/people",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "anubhav-pratap-rai-role",
+      "subject": "founder",
+      "entityId": "anubhav-pratap-rai",
+      "kind": "role",
+      "fact": "Anubhav Pratap Rai is co-founder and chief of operations of Green Hermitage.",
+      "tags": [],
+      "url": "https://greenhermitage.com/pages/people",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shashwat-shrikhande-role",
+      "subject": "founder",
+      "entityId": "shashwat-shrikhande",
+      "kind": "role",
+      "fact": "Shashwat Shrikhande co-founded ClickPe.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/clickpe",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shashwat-shrikhande-iit-kharagpur",
+      "subject": "founder",
+      "entityId": "shashwat-shrikhande",
+      "kind": "affiliation",
+      "fact": "Shashwat Shrikhande graduated from IIT Kharagpur in 2021.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/clickpe",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "iit-kharagpur",
+      "publishedOn": ""
+    },
+    {
+      "id": "shashwat-shrikhande-icici-bank",
+      "subject": "founder",
+      "entityId": "shashwat-shrikhande",
+      "kind": "affiliation",
+      "fact": "Shashwat Shrikhande previously worked at ICICI Bank.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/clickpe",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "icici-bank",
+      "publishedOn": ""
+    },
+    {
+      "id": "shashwat-shrikhande-lenskart",
+      "subject": "founder",
+      "entityId": "shashwat-shrikhande",
+      "kind": "affiliation",
+      "fact": "Shashwat Shrikhande previously worked at Lenskart.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/clickpe",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "lenskart",
+      "publishedOn": ""
+    },
+    {
+      "id": "saurabh-gupta-clickpe-role",
+      "subject": "founder",
+      "entityId": "saurabh-gupta-clickpe",
+      "kind": "role",
+      "fact": "Saurabh Gupta co-founded ClickPe.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/clickpe",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "saurabh-gupta-clickpe-finbox",
+      "subject": "founder",
+      "entityId": "saurabh-gupta-clickpe",
+      "kind": "affiliation",
+      "fact": "Saurabh Gupta previously built lending technology products at FinBox.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/clickpe",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "finbox",
+      "publishedOn": ""
+    },
+    {
+      "id": "rakesh-gaonkar-role",
+      "subject": "founder",
+      "entityId": "rakesh-gaonkar",
+      "kind": "role",
+      "fact": "Rakesh Gaonkar co-founded Sarla Aviation.",
+      "tags": [],
+      "url": "https://www.sarla-aviation.com/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "rakesh-gaonkar-lilium",
+      "subject": "founder",
+      "entityId": "rakesh-gaonkar",
+      "kind": "affiliation",
+      "fact": "Rakesh Gaonkar previously worked at Lilium.",
+      "tags": [],
+      "url": "https://www.sarla-aviation.com/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "lilium",
+      "publishedOn": ""
+    },
+    {
+      "id": "adrian-schmidt-role",
+      "subject": "founder",
+      "entityId": "adrian-schmidt",
+      "kind": "role",
+      "fact": "Adrian Schmidt co-founded Sarla Aviation.",
+      "tags": [],
+      "url": "https://www.sarla-aviation.com/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "adrian-schmidt-lilium",
+      "subject": "founder",
+      "entityId": "adrian-schmidt",
+      "kind": "affiliation",
+      "fact": "Adrian Schmidt previously worked at Lilium.",
+      "tags": [],
+      "url": "https://www.sarla-aviation.com/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "lilium",
+      "publishedOn": ""
+    },
+    {
+      "id": "ankit-mehta-ideaforge-role",
+      "subject": "founder",
+      "entityId": "ankit-mehta-ideaforge",
+      "kind": "role",
+      "fact": "Ankit Mehta co-founded ideaForge.",
+      "tags": [],
+      "url": "https://ideaforgetech.com/uploads/Other/ideaForge-Q1FY23Transcript-Final.pdf#page=2",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ankit-mehta-ideaforge-iit-bombay",
+      "subject": "founder",
+      "entityId": "ankit-mehta-ideaforge",
+      "kind": "affiliation",
+      "fact": "Ankit Mehta studied mechanical engineering at IIT Bombay.",
+      "tags": [],
+      "url": "https://ideaforgetech.com/uploads/Other/Investor_Presentation_08082023.pdf#page=28",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "iit-bombay",
+      "publishedOn": ""
+    },
+    {
+      "id": "rahul-singh-ideaforge-role",
+      "subject": "founder",
+      "entityId": "rahul-singh-ideaforge",
+      "kind": "role",
+      "fact": "Rahul Singh co-founded ideaForge.",
+      "tags": [],
+      "url": "https://ideaforgetech.com/uploads/Other/ideaForge-Q1FY23Transcript-Final.pdf#page=2",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "rahul-singh-ideaforge-iit-bombay",
+      "subject": "founder",
+      "entityId": "rahul-singh-ideaforge",
+      "kind": "affiliation",
+      "fact": "Rahul Singh studied mechanical engineering at IIT Bombay.",
+      "tags": [],
+      "url": "https://ideaforgetech.com/uploads/Other/Investor_Presentation_08082023.pdf#page=28",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "iit-bombay",
+      "publishedOn": ""
+    },
+    {
+      "id": "ashish-bhat-ideaforge-role",
+      "subject": "founder",
+      "entityId": "ashish-bhat-ideaforge",
+      "kind": "role",
+      "fact": "Ashish Bhat co-founded ideaForge.",
+      "tags": [],
+      "url": "https://ideaforgetech.com/uploads/Other/ideaForge-Q1FY23Transcript-Final.pdf#page=2",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ashish-bhat-ideaforge-iit-bombay",
+      "subject": "founder",
+      "entityId": "ashish-bhat-ideaforge",
+      "kind": "affiliation",
+      "fact": "Ashish Bhat studied electrical engineering at IIT Bombay.",
+      "tags": [],
+      "url": "https://ideaforgetech.com/uploads/Other/Investor_Presentation_08082023.pdf#page=28",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "iit-bombay",
+      "publishedOn": ""
+    },
+    {
+      "id": "paurav-rastogi-role",
+      "subject": "founder",
+      "entityId": "paurav-rastogi",
+      "kind": "role",
+      "fact": "Paurav Rastogi co-founded Speed Kitchen.",
+      "tags": [],
+      "url": "https://www.speedkitchen.in/our-story",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "paurav-rastogi-vit-vellore",
+      "subject": "founder",
+      "entityId": "paurav-rastogi",
+      "kind": "affiliation",
+      "fact": "Paurav Rastogi studied civil engineering at VIT Vellore.",
+      "tags": [],
+      "url": "https://startuphyderabad.com/speed-kitchen-transforming-indias-food-industry-with-cloud-kitchens/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "paurav-rastogi-oyo",
+      "subject": "founder",
+      "entityId": "paurav-rastogi",
+      "kind": "affiliation",
+      "fact": "Paurav Rastogi previously worked at OYO, according to Startup Hyderabad.",
+      "tags": [],
+      "url": "https://startuphyderabad.com/speed-kitchen-transforming-indias-food-industry-with-cloud-kitchens/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "employer",
+      "affiliationId": "oyo",
+      "publishedOn": ""
+    },
+    {
+      "id": "shamin-kapoor-role",
+      "subject": "founder",
+      "entityId": "shamin-kapoor",
+      "kind": "role",
+      "fact": "Shamin Kapoor co-founded Speed Kitchen.",
+      "tags": [],
+      "url": "https://www.speedkitchen.in/our-story",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "palash-pandey-role",
+      "subject": "founder",
+      "entityId": "palash-pandey",
+      "kind": "role",
+      "fact": "Palash Pandey co-founded Renaura Wellness.",
+      "tags": [],
+      "url": "https://stage.vit.ac.in/alumnus-startup-renaura-wellness-wins-startups-club",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "palash-pandey-vit-vellore",
+      "subject": "founder",
+      "entityId": "palash-pandey",
+      "kind": "affiliation",
+      "fact": "Palash Pandey studied at VIT Vellore.",
+      "tags": [],
+      "url": "https://renaura.com/pages/about-us",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "nishant-gupta-renaura-role",
+      "subject": "founder",
+      "entityId": "nishant-gupta-renaura",
+      "kind": "role",
+      "fact": "Nishant Gupta co-founded Renaura Wellness.",
+      "tags": [],
+      "url": "https://stage.vit.ac.in/alumnus-startup-renaura-wellness-wins-startups-club",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "nishant-gupta-renaura-vit-vellore",
+      "subject": "founder",
+      "entityId": "nishant-gupta-renaura",
+      "kind": "affiliation",
+      "fact": "Nishant Gupta studied at VIT Vellore.",
+      "tags": [],
+      "url": "https://renaura.com/pages/about-us",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "school",
+      "affiliationId": "vit-vellore",
+      "publishedOn": ""
+    },
+    {
+      "id": "sumit-premi-role",
+      "subject": "founder",
+      "entityId": "sumit-premi",
+      "kind": "role",
+      "fact": "RCM's 2026 event profile lists Sumit Premi as Razorpay’s global talent acquisition lead.",
+      "tags": [
+        "recruiting",
+        "talent acquisition"
+      ],
+      "url": "https://rcm.ac.in/ashwamedha-2026/speakers/sumit-premi/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "anish-mahale-role",
+      "subject": "founder",
+      "entityId": "anish-mahale",
+      "kind": "role",
+      "fact": "Swiggy's interview guide features Anish Mahale discussing recruitment and résumé review.",
+      "tags": [
+        "recruiting",
+        "talent acquisition"
+      ],
+      "url": "https://blog.swiggy.com/life-at-swiggy/meetthefaces/anish-mahale-and-lazar-selvarasu-from-swiggys-talent-acquisition-team-share-very-insightful-and-practical-tips-for-your-next-job-interview/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "lazar-selvarasu-role",
+      "subject": "founder",
+      "entityId": "lazar-selvarasu",
+      "kind": "role",
+      "fact": "Swiggy describes Lazar Selvarasu's work on technical recruiting and hiring processes.",
+      "tags": [
+        "recruiting",
+        "talent acquisition"
+      ],
+      "url": "https://blog.swiggy.com/life-at-swiggy/meetthefaces/lazar-selvarasu-transforms-swiggys-talent-acquisition-as-the-general-manager-over-seven-years-2/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shubham-bhargav-role",
+      "subject": "founder",
+      "entityId": "shubham-bhargav",
+      "kind": "role",
+      "fact": "Postman lists Shubham Bhargav as a senior engineering manager and publishes his article on engineering team structure.",
+      "tags": [
+        "engineering management"
+      ],
+      "url": "https://blog.postman.com/author/shubham-bhargav/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pankaj-khandelwal-role",
+      "subject": "founder",
+      "entityId": "pankaj-khandelwal",
+      "kind": "role",
+      "fact": "Postman lists Pankaj Khandelwal as Engineering Manager.",
+      "tags": [
+        "engineering management"
+      ],
+      "url": "https://blog.postman.com/author/pankaj-khandelwal/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "varun-sood-role",
+      "subject": "founder",
+      "entityId": "varun-sood",
+      "kind": "role",
+      "fact": "BrowserStack's Catapult speaker page describes Varun Sood's work leading accessibility and testing products.",
+      "tags": [
+        "engineering management"
+      ],
+      "url": "https://www.browserstack.com/events/browserstack-catapult-nov-2025",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ashish-virmani-role",
+      "subject": "founder",
+      "entityId": "ashish-virmani",
+      "kind": "role",
+      "fact": "BrowserStack's Catapult speaker page describes Ashish Virmani's work leading accessibility testing and platform teams.",
+      "tags": [
+        "engineering leadership"
+      ],
+      "url": "https://www.browserstack.com/events/browserstack-catapult-nov-2025",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arpan-shukla-role",
+      "subject": "founder",
+      "entityId": "arpan-shukla",
+      "kind": "role",
+      "fact": "BrowserStack's Catapult speaker page describes Arpan Shukla's work on payments, communication and web accessibility.",
+      "tags": [
+        "engineering leadership"
+      ],
+      "url": "https://www.browserstack.com/events/browserstack-catapult-nov-2025",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "rucha-mahabal-role",
+      "subject": "founder",
+      "entityId": "rucha-mahabal",
+      "kind": "role",
+      "fact": "Frappe's team profile describes Rucha Mahabal's contributions to its framework, ERPNext and Frappe Studio.",
+      "tags": [
+        "engineering leadership"
+      ],
+      "url": "https://frappe.io/about/rucha-mahabal",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "saurabh-palande-role",
+      "subject": "founder",
+      "entityId": "saurabh-palande",
+      "kind": "role",
+      "fact": "Frappe lists Saurabh Palande as Engineering Lead.",
+      "tags": [
+        "engineering leadership"
+      ],
+      "url": "https://frappe.io/about/saurabh-palande",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "vinit-shahdeo-role",
+      "subject": "founder",
+      "entityId": "vinit-shahdeo",
+      "kind": "role",
+      "fact": "Postman's author profile lists Vinit Shahdeo as a software engineer II and links to his Google Summer of Code posts.",
+      "tags": [
+        "software engineering"
+      ],
+      "url": "https://blog.postman.com/author/vinit-shahdeo/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "arvind-khadri-role",
+      "subject": "founder",
+      "entityId": "arvind-khadri",
+      "kind": "role",
+      "fact": "Postman lists Arvind Khadri as Software Engineer II.",
+      "tags": [
+        "software engineering"
+      ],
+      "url": "https://blog.postman.com/author/arvind-khadri/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "udit-vasu-role",
+      "subject": "founder",
+      "entityId": "udit-vasu",
+      "kind": "role",
+      "fact": "Postman lists Udit Vasu as Staff Engineer.",
+      "tags": [
+        "software engineering"
+      ],
+      "url": "https://blog.postman.com/author/udit-vasu/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "prathamesh-kurunkar-role",
+      "subject": "founder",
+      "entityId": "prathamesh-kurunkar",
+      "kind": "role",
+      "fact": "Prathamesh Kurunkar describes his current software engineering role on Frappe's team page.",
+      "tags": [
+        "software engineering"
+      ],
+      "url": "https://frappe.io/about/prathamesh--kurunkar",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gursheen-kaur-anand-role",
+      "subject": "founder",
+      "entityId": "gursheen-kaur-anand",
+      "kind": "role",
+      "fact": "Frappe lists Gursheen Kaur Anand as Product Engineer.",
+      "tags": [
+        "software engineering"
+      ],
+      "url": "https://frappe.io/about/gursheen-kaur-anand",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ritvik-sardana-role",
+      "subject": "founder",
+      "entityId": "ritvik-sardana",
+      "kind": "role",
+      "fact": "Frappe lists Ritvik Sardana as Product Engineer.",
+      "tags": [
+        "software engineering"
+      ],
+      "url": "https://frappe.io/about",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "michelle-alva-role",
+      "subject": "founder",
+      "entityId": "michelle-alva",
+      "kind": "role",
+      "fact": "Frappe lists Michelle Alva as Director of Products.",
+      "tags": [
+        "product management"
+      ],
+      "url": "https://frappe.io/about/michelle-alva",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "dipen-gala-role",
+      "subject": "founder",
+      "entityId": "dipen-gala",
+      "kind": "role",
+      "fact": "Frappe lists Dipen Gala as Product Manager.",
+      "tags": [
+        "product management"
+      ],
+      "url": "https://frappe.io/about/dipen--gala",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "malvika-chaudhary-role",
+      "subject": "founder",
+      "entityId": "malvika-chaudhary",
+      "kind": "role",
+      "fact": "Postman lists Malvika Chaudhary as Product Manager.",
+      "tags": [
+        "product management"
+      ],
+      "url": "https://blog.postman.com/author/malvika-chaudhary/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "nishant-vora-role",
+      "subject": "founder",
+      "entityId": "nishant-vora",
+      "kind": "role",
+      "fact": "Frappe lists Nishant Vora as Principal Designer.",
+      "tags": [
+        "product design"
+      ],
+      "url": "https://frappe.io/about/nishant-vora",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pratiksha-chettiar-role",
+      "subject": "founder",
+      "entityId": "pratiksha-chettiar",
+      "kind": "role",
+      "fact": "Frappe lists Pratiksha Chettiar as Designer.",
+      "tags": [
+        "product design"
+      ],
+      "url": "https://frappe.io/about/pratiksha--chettiar",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "sabu-siyad-role",
+      "subject": "founder",
+      "entityId": "sabu-siyad",
+      "kind": "role",
+      "fact": "Frappe lists Sabu Siyad as Security Engineer.",
+      "tags": [
+        "security engineering"
+      ],
+      "url": "https://frappe.io/about/sabu-siyad",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "pooja-mistry-role",
+      "subject": "founder",
+      "entityId": "pooja-mistry",
+      "kind": "role",
+      "fact": "Postman lists Pooja Mistry as Developer Advocate.",
+      "tags": [
+        "developer relations"
+      ],
+      "url": "https://blog.postman.com/author/pooja-mistry/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "johanna-jackman-role",
+      "subject": "founder",
+      "entityId": "johanna-jackman",
+      "kind": "role",
+      "fact": "Freshworks lists Johanna Jackman as Chief People Officer.",
+      "tags": [
+        "people operations"
+      ],
+      "url": "https://www.freshworks.com/company/leadership/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "faraz-khatri-role",
+      "subject": "founder",
+      "entityId": "faraz-khatri",
+      "kind": "role",
+      "fact": "Frappe lists Faraz Khatri as Partner Manager.",
+      "tags": [
+        "partnerships"
+      ],
+      "url": "https://frappe.io/about",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
     }
   ],
   "aliases": [
@@ -10213,6 +11778,61 @@
       "kind": "school",
       "label": "Stanford",
       "canonical": "stanford"
+    },
+    {
+      "kind": "employer",
+      "label": "Cisco",
+      "canonical": "cisco"
+    },
+    {
+      "kind": "employer",
+      "label": "Formbricks",
+      "canonical": "formbricks"
+    },
+    {
+      "kind": "employer",
+      "label": "Microsoft",
+      "canonical": "microsoft"
+    },
+    {
+      "kind": "employer",
+      "label": "Infurnia",
+      "canonical": "infurnia"
+    },
+    {
+      "kind": "employer",
+      "label": "Goldman Sachs",
+      "canonical": "goldman-sachs"
+    },
+    {
+      "kind": "employer",
+      "label": "Blinkit",
+      "canonical": "blinkit"
+    },
+    {
+      "kind": "employer",
+      "label": "ICICI Bank",
+      "canonical": "icici-bank"
+    },
+    {
+      "kind": "employer",
+      "label": "Lenskart",
+      "canonical": "lenskart"
+    },
+    {
+      "kind": "employer",
+      "label": "FinBox",
+      "canonical": "finbox"
+    },
+    {
+      "kind": "employer",
+      "label": "Lilium",
+      "canonical": "lilium"
+    },
+    {
+      "kind": "employer",
+      "label": "OYO",
+      "canonical": "oyo"
     }
   ],
   "contacts": [
@@ -10354,6 +11974,246 @@
       "companyId": "juspay",
       "kind": "not_found",
       "sourceUrl": "https://juspay.io/about",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-shubham-palriwala",
+      "founderId": "shubham-palriwala",
+      "companyId": "agnost",
+      "kind": "named_work_route",
+      "sourceUrl": "https://www.ycombinator.com/companies/agnost-ai",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-parth-ajmera",
+      "founderId": "parth-ajmera",
+      "companyId": "agnost",
+      "kind": "company_inbox",
+      "sourceUrl": "https://github.com/AgnostAI",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-sarthak-shrivastava",
+      "founderId": "sarthak-shrivastava",
+      "companyId": "floworks",
+      "kind": "company_inbox",
+      "sourceUrl": "https://www.floworks.ai/contact",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-sudipta-biswas",
+      "founderId": "sudipta-biswas",
+      "companyId": "floworks",
+      "kind": "company_inbox",
+      "sourceUrl": "https://www.floworks.ai/contact",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-manas-gupta-gobblecube",
+      "founderId": "manas-gupta-gobblecube",
+      "companyId": "gobblecube",
+      "kind": "company_inbox",
+      "sourceUrl": "https://gobblecube.ai/contact-us",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-srikumar-nair",
+      "founderId": "srikumar-nair",
+      "companyId": "gobblecube",
+      "kind": "company_inbox",
+      "sourceUrl": "https://gobblecube.ai/contact-us",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-nitesh-jindal",
+      "founderId": "nitesh-jindal",
+      "companyId": "gobblecube",
+      "kind": "company_inbox",
+      "sourceUrl": "https://gobblecube.ai/contact-us",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-gayatri-varun",
+      "founderId": "gayatri-varun",
+      "companyId": "green-hermitage",
+      "kind": "named_work_route",
+      "sourceUrl": "https://aim.gov.in/pdf/sdg-coffee-table-book.pdf#page=69",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-anubhav-pratap-rai",
+      "founderId": "anubhav-pratap-rai",
+      "companyId": "green-hermitage",
+      "kind": "company_inbox",
+      "sourceUrl": "https://greenhermitage.com/pages/contact-us",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-shashwat-shrikhande",
+      "founderId": "shashwat-shrikhande",
+      "companyId": "clickpe",
+      "kind": "company_inbox",
+      "sourceUrl": "https://clickpe.ai/contact",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-saurabh-gupta-clickpe",
+      "founderId": "saurabh-gupta-clickpe",
+      "companyId": "clickpe",
+      "kind": "company_inbox",
+      "sourceUrl": "https://clickpe.ai/contact",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-rakesh-gaonkar",
+      "founderId": "rakesh-gaonkar",
+      "companyId": "sarla-aviation",
+      "kind": "company_inbox",
+      "sourceUrl": "https://www.sarla-aviation.com/legal/contact/",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-adrian-schmidt",
+      "founderId": "adrian-schmidt",
+      "companyId": "sarla-aviation",
+      "kind": "company_inbox",
+      "sourceUrl": "https://www.sarla-aviation.com/legal/contact/",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-ankit-mehta-ideaforge",
+      "founderId": "ankit-mehta-ideaforge",
+      "companyId": "ideaforge",
+      "kind": "company_inbox",
+      "sourceUrl": "https://ideaforgetech.com/contactus",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-rahul-singh-ideaforge",
+      "founderId": "rahul-singh-ideaforge",
+      "companyId": "ideaforge",
+      "kind": "company_inbox",
+      "sourceUrl": "https://ideaforgetech.com/contactus",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-ashish-bhat-ideaforge",
+      "founderId": "ashish-bhat-ideaforge",
+      "companyId": "ideaforge",
+      "kind": "company_inbox",
+      "sourceUrl": "https://ideaforgetech.com/contactus",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-paurav-rastogi",
+      "founderId": "paurav-rastogi",
+      "companyId": "speed-kitchen",
+      "kind": "company_inbox",
+      "sourceUrl": "https://www.speedkitchen.in/contact-us/",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-shamin-kapoor",
+      "founderId": "shamin-kapoor",
+      "companyId": "speed-kitchen",
+      "kind": "company_inbox",
+      "sourceUrl": "https://www.speedkitchen.in/contact-us/",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-palash-pandey",
+      "founderId": "palash-pandey",
+      "companyId": "renaura-wellness",
+      "kind": "company_inbox",
+      "sourceUrl": "https://renaura.com/pages/about-us",
+      "checkedOn": "2026-12-07",
+      "routingStatus": "unknown",
+      "routingCheckedOn": "",
+      "mailboxStatus": "unknown",
+      "mailboxCheckedOn": ""
+    },
+    {
+      "id": "reviewed-nishant-gupta-renaura",
+      "founderId": "nishant-gupta-renaura",
+      "companyId": "renaura-wellness",
+      "kind": "company_inbox",
+      "sourceUrl": "https://renaura.com/pages/about-us",
       "checkedOn": "2026-12-07",
       "routingStatus": "unknown",
       "routingCheckedOn": "",

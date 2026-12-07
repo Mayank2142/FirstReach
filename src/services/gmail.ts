@@ -1,5 +1,5 @@
 import { isObject } from "../domain/catalog";
-import { validationMessage } from "../domain/outreach";
+import { isMailAddress, validationMessage } from "../domain/outreach";
 
 const sendScope = "https://www.googleapis.com/auth/gmail.send";
 const libraryUrl = "https://accounts.google.com/gsi/client";
@@ -79,13 +79,6 @@ export function requestGmailToken(oauth: GoogleOAuth, sender: string): Promise<s
       },
     }).requestAccessToken();
   });
-}
-
-export function isMailAddress(value: string): boolean {
-  const [local, domain, extra] = value.split("@");
-  return value.length <= 254 && extra === undefined && local.length <= 64 &&
-    /^[\w!#$%&'*+/=?^`{|}~-]+(?:\.[\w!#$%&'*+/=?^`{|}~-]+)*$/.test(local) &&
-    /^(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(domain ?? "");
 }
 
 interface Message {

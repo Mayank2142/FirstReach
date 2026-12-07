@@ -166,7 +166,7 @@ export function rankFounders(catalog: Catalog, profile: Profile, today = new Dat
       reasons.push({ kind: "hiring_signal", label: "Recent role listing", description: hiring.fact,
         field: "role", evidence: hiring, points: 10 });
     } else if (overlaps(roleFact, role, catalog)) {
-      reasons.push({ kind: "role_proximity", label: "Related founder role", description: roleFact.fact,
+      reasons.push({ kind: "role_proximity", label: "Related role", description: roleFact.fact,
         field: "role", evidence: roleFact, points: 5 });
     }
     reasons.sort((a, b) => b.points - a.points);

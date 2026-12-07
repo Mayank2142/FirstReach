@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { normalize, type ContactRoute, type Evidence } from "../domain/catalog";
+import { normalize, profileRole, roleGroups, type ContactRoute, type Evidence } from "../domain/catalog";
 import { contextReason, profileSchools, type Match, type Profile } from "../domain/matching";
 import { draftIntents, intentLabels, type DraftIntent } from "../domain/pipeline";
-import { ContactEvidence } from "../ui/ContactEvidence";
+import type { ApolloProfile } from "../services/api";
+import { ContactEvidence, type RevealContactEmail } from "../ui/ContactEvidence";
 import { EmptyState, Link } from "../ui/navigation";
 
 const factLabels: Record<Evidence["kind"], string> = {
-  product: "Company work", india: "India connection", role: "Founder role",
+  product: "Company work", india: "India connection", role: "Professional role",
   affiliation: "Background", hiring: "Role listing",
 };
 
@@ -21,20 +22,24 @@ export function Matches({ matches, profile, onPrepare }: {
 }) {
   const [query, setQuery] = useState("");
   const [signal, setSignal] = useState("");
+  const [role, setRole] = useState("");
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
   const [batchStatus, setBatchStatus] = useState("");
   if (!profile) return <EmptyState title="Start with your background" action={<Link to="/background" className="button primary">Set up your profile</Link>}>
-    Add a few details or try a sample profile to see founder matches.
+    Add a few details or try a sample profile to see matches.
   </EmptyState>;
 
-  const term = normalize(query);
-  const visible = matches.filter(({ founder, company, reasons }) =>
-    (!term || normalize([founder.name, company.name, company.sector].join(" ")).includes(term)) &&
-    (!signal || reasons.some((reason) => reason.kind === signal)));
+  const searchText = (value: string) => normalize(value.replace(/[-–]/g, " "));
+  const term = searchText(query);
+  const visible = matches.filter(({ founder, company, reasons }) => {
+    const group = profileRole(founder);
+    return (!term || searchText([founder.name, founder.title, roleGroups[group], company.name, company.sector].join(" ")).includes(term)) &&
+      (!role || role === group) && (!signal || reasons.some((reason) => reason.kind === signal));
+  });
   return <>
     <div className="page-heading">
-      <div><h1>Your founder matches</h1><p>Open a profile to see why it matched.</p></div>
+      <div><h1>Your matches</h1><p>Open a profile to see why it matched.</p></div>
       <div className="sample-actions">
         <Link className="button primary" to="/matches/campus">{profile.school.trim() ? "View campus matches" : "Find by campus"}</Link>
         <Link className="button secondary" to="/opportunities">Find for a role</Link>
@@ -42,7 +47,12 @@ export function Matches({ matches, profile, onPrepare }: {
       </div>
     </div>
     <div className="form-grid pipeline-section">
-      <label className="field"><span>Search founders, companies, or sectors</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+      <label className="field"><span>Search people, roles, companies, or sectors</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+      <label className="field"><span id="profile-role-label">Role</span>
+        <select aria-labelledby="profile-role-label" value={role} onChange={(event) => setRole(event.target.value)}>
+        <option value="">All roles</option>
+        {Object.entries(roleGroups).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></label>
       <label className="field"><span>Match reason</span><select value={signal} onChange={(event) => setSignal(event.target.value)}>
         <option value="">All reasons</option><option value="shared_school">Shared campus</option>
         <option value="project_fit">Project fit</option><option value="skill_fit">Skill fit</option>
@@ -50,15 +60,15 @@ export function Matches({ matches, profile, onPrepare }: {
       </select></label>
     </div>
     <div className="sample-actions">
-      <button className="button text-button" type="button" aria-expanded={selecting} onClick={() => setSelecting(!selecting)}>Select founders for drafts</button>
+      <button className="button text-button" type="button" aria-expanded={selecting} onClick={() => setSelecting(!selecting)}>Select people for drafts</button>
       {selecting && <button className="button secondary" type="button" disabled={!selected.length} onClick={() => {
         const count = onPrepare(selected);
-        setBatchStatus(count ? `${count} ${count === 1 ? "draft" : "drafts"} ready for review.` : "The selected founders already have introduction drafts.");
+        setBatchStatus(count ? `${count} ${count === 1 ? "draft" : "drafts"} ready for review.` : "The selected profiles already have introduction drafts.");
         setSelected([]);
       }}>Prepare selected drafts ({selected.length}/10)</button>}
     </div>
     {batchStatus && <p className="notice" role="status">{batchStatus} <Link to="/tracker" className="source">Open tracker</Link></p>}
-    <div className="list-heading"><strong aria-live="polite">{visible.length} founders</strong><span>Closest matches first</span></div>
+    <div className="list-heading"><strong aria-live="polite">{visible.length} {visible.length === 1 ? "profile" : "profiles"}</strong><span>Closest matches first</span></div>
     <MatchList matches={visible} selection={selecting ? {
       selected, onToggle: (id) => setSelected((current) => current.includes(id)
         ? current.filter((item) => item !== id) : current.length < 10 ? [...current, id] : current),
@@ -79,13 +89,13 @@ export function CampusMatches({ matches, school }: { matches: Match[]; school: s
   return <>
     <div className="page-heading">
       <div>
-        <h1>{schools.length ? "Your campus matches" : "VIT founder matches"}</h1>
-        <p>{schools.length ? `Showing reviewed affiliations for ${schools.join(" · ")}.` : "Founders with a sourced connection to VIT."}</p>
+        <h1>{schools.length ? "Your campus matches" : "VIT campus matches"}</h1>
+        <p>{schools.length ? `Showing reviewed affiliations for ${schools.join(" · ")}.` : "People with a sourced connection to VIT."}</p>
       </div>
       <Link className="button secondary" to="/background">Back to background</Link>
     </div>
     <div className="list-heading campus-filters">
-      <strong aria-live="polite">{visible.length} {visible.length === 1 ? "founder" : "founders"}</strong>
+      <strong aria-live="polite">{visible.length} {visible.length === 1 ? "profile" : "profiles"}</strong>
       {available.size > 1 && <label className="field"><span id="campus-filter-label">Campus</span>
         <select aria-labelledby="campus-filter-label" value={campus} onChange={(event) => setCampus(event.target.value)}>
           <option value="">{schools.length ? "All matched campuses" : "All VIT campuses"}</option>
@@ -103,8 +113,8 @@ export function MatchList({ matches, campus = false, founderPath, selection }: {
   selection?: { selected: string[]; onToggle: (id: string) => void };
 }) {
   const basePath = founderPath ?? (campus ? "/matches/campus" : "/founders");
-  if (!matches.length) return <EmptyState title="No founders available">{campus
-    ? "There are no reviewed founders for this campus yet." : "Try changing the search or match reason."}</EmptyState>;
+  if (!matches.length) return <EmptyState title="No profiles available">{campus
+    ? "There are no reviewed profiles for this campus yet." : "Try changing your search or filters."}</EmptyState>;
 
   return <div className="match-list">{matches.map((match) => {
       const reason = match.reasons[0];
@@ -123,7 +133,7 @@ export function MatchList({ matches, campus = false, founderPath, selection }: {
           <SourceLink evidence={reason?.evidence ?? match.product} label={campus ? "Campus affiliation source" : undefined} />
         </div>
         <div className="sample-actions">
-          <Link to={url} className="button secondary">View founder</Link>
+          <Link to={url} className="button secondary">View profile</Link>
           {selection && <label className="check"><input type="checkbox" checked={selection.selected.includes(match.founder.id)}
             disabled={selection.selected.length >= 10 && !selection.selected.includes(match.founder.id)}
             onChange={() => selection.onToggle(match.founder.id)} aria-label={"Select " + match.founder.name} /> Select</label>}
@@ -132,8 +142,48 @@ export function MatchList({ matches, campus = false, founderPath, selection }: {
     })}</div>;
 }
 
-export function FounderDetail({ match, profile, contacts, savedDraftId, shortlisted, previousDraftId, onShortlist, onDraft, backTo = "/matches" }: {
+function ApolloDetails({ lookup }: { lookup: () => Promise<ApolloProfile> }) {
+  const [result, setResult] = useState<ApolloProfile>();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+
+  async function check() {
+    setPending(true);
+    setError("");
+    try {
+      setResult(await lookup());
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Apollo lookup failed.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return <section className="contact-evidence" aria-label="Apollo profile details">
+    <h3>Apollo profile details</h3>
+    {!result && <>
+      <p>Look up a LinkedIn profile, current role, and work email. This may use an Apollo credit.</p>
+      <button className="button secondary" type="button" onClick={() => void check()} disabled={pending}>
+        {pending ? "Looking up profile…" : "Look up with Apollo"}
+      </button>
+    </>}
+    {error && <p role="alert">{error}</p>}
+    {result && <div className="fact" aria-live="polite">
+      {result.title && <p>{result.title} · {result.company}</p>}
+      {result.location && <p>{result.location}</p>}
+      {result.linkedinUrl && <p><a href={result.linkedinUrl} className="source" target="_blank" rel="noreferrer">Open LinkedIn profile</a></p>}
+      {result.workEmail ? <p className="gmail-address"><strong>Work email</strong> {result.workEmail}<br />
+        Apollo status {result.emailStatus || "unavailable"}. Deliverability unconfirmed.</p>
+        : <p>Work email unavailable.</p>}
+      {!result.linkedinUrl && <p>LinkedIn profile unavailable.</p>}
+    </div>}
+  </section>;
+}
+
+export function FounderDetail({ match, profile, contacts, revealEmail, lookupApollo, savedDraftId, shortlisted, previousDraftId, onShortlist, onDraft, backTo = "/matches" }: {
   match: Match; profile: Profile | null; contacts: ContactRoute[]; savedDraftId?: string; shortlisted: boolean;
+  revealEmail?: RevealContactEmail;
+  lookupApollo?: () => Promise<ApolloProfile>;
   previousDraftId?: string; onShortlist: () => void; onDraft: (intent: DraftIntent) => void; backTo?: string;
 }) {
   const [intent, setIntent] = useState<DraftIntent>("intro");
@@ -148,7 +198,7 @@ export function FounderDetail({ match, profile, contacts, savedDraftId, shortlis
         <div><h1>{match.founder.name}</h1><p>{match.founder.title} · {match.company.name}</p></div>
       </div>
       <div className="sample-actions">
-        <button className="button secondary" onClick={onShortlist} disabled={shortlisted}>{shortlisted ? "Founder saved" : "Save founder"}</button>
+        <button className="button secondary" onClick={onShortlist} disabled={shortlisted}>{shortlisted ? "Profile saved" : "Save profile"}</button>
         {profile ? <>
         <label className="field"><span>Draft purpose</span>
           <select value={intent} onChange={(event) => setIntent(event.target.value as DraftIntent)}>
@@ -181,7 +231,8 @@ export function FounderDetail({ match, profile, contacts, savedDraftId, shortlis
           <summary>Other reasons</summary>
           {match.reasons.slice(1).map((item) => <p key={item.kind}>{item.label} · <SourceLink evidence={item.evidence} /></p>)}
         </details>}
-        <ContactEvidence routes={contacts} />
+        <ContactEvidence routes={contacts} revealEmail={revealEmail} />
+        {lookupApollo && <ApolloDetails lookup={lookupApollo} />}
       </aside>
     </div>
   </>;

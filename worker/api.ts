@@ -1,6 +1,7 @@
 import { evidenceFor, isObject, type Catalog, type Evidence } from "../src/domain/catalog.ts";
 import type { ReasonKind } from "../src/domain/matching.ts";
 import { validationMessage } from "../src/domain/outreach.ts";
+import { contactEmailPath, handleContactEmail } from "./contact-email.mjs";
 
 interface LimitBinding { limit(input: { key: string }): Promise<{ success: boolean }> }
 
@@ -14,6 +15,8 @@ export interface Environment {
   OWNER_SEND_SECRET?: string;
   OWNER_TEST_TO?: string;
   OWNER_FROM?: string;
+  FIREBASE_WEB_API_KEY?: string;
+  FOUNDER_CONTACTS_JSON?: string;
 }
 
 const topicToken = "[[EVIDENCE_TOPIC]]";
@@ -192,6 +195,11 @@ export async function handleRequest(request: Request, env: Environment, catalog:
   if (!url.pathname.startsWith("/api/")) {
     return env.ASSETS ? env.ASSETS.fetch(request) : error(404, "not_found", "This page is unavailable.");
   }
+  if (url.pathname.startsWith(contactEmailPath)) return handleContactEmail(request, {
+    apiKey: env.FIREBASE_WEB_API_KEY,
+    readContacts: env.FOUNDER_CONTACTS_JSON ? () => env.FOUNDER_CONTACTS_JSON! : undefined,
+    readCatalog: () => catalog,
+  });
   if (url.pathname === "/api/capabilities" && request.method === "GET") {
     return json({ aiPolishConfigured: Boolean(env.AI && env.AI_MODEL && env.AI_LIMIT), ownerTestConfigured: ownerReady(env) });
   }

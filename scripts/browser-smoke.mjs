@@ -65,7 +65,7 @@ try {
   await firstMatch.getByText("Project fit", { exact: true }).waitFor();
   assert.match(await firstMatch.innerText(), /SigNoz/);
   await captureDemoFrame(desktop, "02-match");
-  await firstMatch.getByRole("link", { name: "View founder" }).click();
+  await firstMatch.getByRole("link", { name: "View profile" }).click();
   await desktop.getByRole("heading", { name: "Why this match" }).waitFor();
   const source = await desktop.getByRole("link", { name: "Company source" }).getAttribute("href");
   assert.equal(source, "https://signoz.io/docs/logs-management/overview/");
@@ -102,30 +102,30 @@ try {
   await desktop.getByRole("link", { name: "Background", exact: true }).click();
   const savedName = await desktop.getByLabel("Your name *").inputValue();
   await desktop.getByRole("link", { name: "Try a campus match" }).click();
-  await desktop.getByRole("heading", { name: "VIT founder matches" }).waitFor();
+  await desktop.getByRole("heading", { name: "VIT campus matches" }).waitFor();
   const campusCards = desktop.locator(".match-card");
-  assert.equal(await campusCards.count(), 27);
-  assert.equal(await campusCards.getByRole("link", { name: /Campus affiliation source/ }).count(), 27);
+  assert.equal(await campusCards.count(), 30);
+  assert.equal(await campusCards.getByRole("link", { name: /Campus affiliation source/ }).count(), 30);
   assert.match(await campusCards.filter({ hasText: "Akhil Reddy K" }).innerText(), /Farm monitoring/);
   assert.equal(await campusCards.getByText("Sanskriti Dawle", { exact: true }).count(), 0);
   await desktop.getByLabel("Campus", { exact: true }).selectOption("vit-chennai");
   assert.equal(await campusCards.count(), 3);
   const chennaiFounder = campusCards.filter({ hasText: "Anuraag Jain" });
-  await chennaiFounder.getByRole("link", { name: "View founder" }).click();
+  await chennaiFounder.getByRole("link", { name: "View profile" }).click();
   await desktop.getByRole("heading", { name: "Anuraag Jain", exact: true }).waitFor();
   await desktop.getByRole("link", { name: /Back to matches/ }).click();
-  await desktop.getByRole("heading", { name: "VIT founder matches" }).waitFor();
+  await desktop.getByRole("heading", { name: "VIT campus matches" }).waitFor();
 
   await desktop.getByRole("link", { name: "Background", exact: true }).click();
   assert.equal(await desktop.getByLabel("Your name *").inputValue(), savedName);
   await desktop.getByLabel("Your name").fill("Local smoke tester");
   await desktop.getByLabel("School and campus").fill("BITS Pilani, Hyderabad Campus");
   await desktop.getByRole("button", { name: "Confirm and find matches" }).click();
-  await desktop.getByRole("heading", { name: "Your founder matches" }).waitFor();
+  await desktop.getByRole("heading", { name: "Your matches" }).waitFor();
   assert.equal(await desktop.getByText("Shared school", { exact: true }).count(), 0);
   await desktop.getByRole("link", { name: "View campus matches" }).click();
   await desktop.getByRole("heading", { name: "Your campus matches" }).waitFor();
-  await desktop.getByText("There are no reviewed founders for this campus yet.").waitFor();
+  await desktop.getByText("There are no reviewed profiles for this campus yet.").waitFor();
   assert.deepEqual(pageErrors, []);
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -139,7 +139,7 @@ try {
   await openWorkspace(mobile, base);
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   await mobile.getByRole("button", { name: "Try a sample", exact: true }).click();
-  await mobile.locator(".match-card").first().getByRole("link", { name: "View founder" }).click();
+  await mobile.locator(".match-card").first().getByRole("link", { name: "View profile" }).click();
   await mobile.getByRole("button", { name: "Draft an email" }).click();
   await mobile.getByRole("heading", { name: "Review your email" }).waitFor();
   await mobile.getByText("Owner-only inbox test", { exact: true }).waitFor();
@@ -221,8 +221,8 @@ try {
   assert.equal(await intake.getByLabel("Skills", { exact: true }).inputValue(), "TypeScript");
   await intake.getByRole("button", { name: "Find campus matches" }).click();
   await intake.getByRole("heading", { name: "Your campus matches" }).waitFor();
-  assert.equal(await intake.getByRole("link", { name: "Campus affiliation source" }).count(), 6);
-  assert.equal(await intake.locator(".match-card").getByText("VIT Vellore", { exact: true }).count(), 6);
+  assert.equal(await intake.getByRole("link", { name: "Campus affiliation source" }).count(), 9);
+  assert.equal(await intake.locator(".match-card").getByText("VIT Vellore", { exact: true }).count(), 9);
   await intake.getByRole("link", { name: "Back to background" }).click();
   await intake.getByLabel("School and campus").fill("NITK Surathkal\nIIM Bangalore\nNIFT Kolkata");
   await intake.getByRole("button", { name: "Find campus matches" }).click();

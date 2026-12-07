@@ -9,11 +9,33 @@ export interface Company {
   sector: string;
 }
 
+export const roleGroups = {
+  founder: "Founder",
+  co_founder: "Co-founder",
+  talent_acquisition: "Talent acquisition",
+  engineering_manager: "Engineering manager",
+  engineering: "Engineer",
+  technical_leadership: "Technical leadership",
+  product: "Product",
+  design: "Design",
+  security: "Security",
+  developer_relations: "Developer relations",
+  people_operations: "People operations",
+  partnerships: "Partnerships",
+} as const;
+
+export type RoleGroup = keyof typeof roleGroups;
+
 export interface Founder {
   id: string;
   companyId: string;
   name: string;
   title: string;
+  roleGroup?: RoleGroup;
+}
+
+export function profileRole(person: Founder): RoleGroup {
+  return person.roleGroup ?? (/\bco[-\s]?founder\b/i.test(person.title) ? "co_founder" : "founder");
 }
 
 export interface Evidence {
@@ -118,6 +140,9 @@ export function readCatalog(input: unknown): Catalog {
   for (const founder of catalog.founders) {
     requireFields(founder, ["id", "companyId", "name", "title"], "a founder");
     if (!companyIds.has(founder.companyId)) throw new Error(`Unknown company for ${founder.id}.`);
+    if (founder.roleGroup !== undefined && !Object.hasOwn(roleGroups, founder.roleGroup)) {
+      throw new Error(`Invalid role group for ${founder.id}.`);
+    }
     founderIds.add(founder.id);
     founderCompanies.set(founder.id, founder.companyId);
   }

@@ -10,15 +10,21 @@ Mapped's public site demonstrates résumé intake, ranked people, profile contex
 
 ## 2. Data sourcing
 
-The validated catalog includes **99 India-linked companies, 163 founders, and 514 evidence records**. Each company has product and India evidence, and each founder has a role source. The sources include company pages, university publications, regulatory filings, and public founder profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
+The validated catalog includes **108 India-linked companies, 208 people, and 600 evidence records**. This includes 183 founders and co-founders and 25 other professionals. Each company has product and India evidence, and each person has a role source. The sources include company pages, university publications, regulatory filings, and public professional profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
 
-The latest expansion used the YC India directory to discover 10 companies and checked founder roles and education for 20 people against company and university pages. Hunter email lookups are reserved for founders selected for outreach. This batch used zero lookup credits. [YC India directory](https://www.ycombinator.com/companies/location/india)
+The initial YC expansion added 10 companies and reviewed roles and education for 20 founders. The next expansion added 9 companies and 20 founders across lending, commerce analytics, consumer products, aviation, food-service infrastructure, and software. It used company pages, founder-authored YC profiles, public filings, and a government startup profile. Both expansions used zero paid lookup credits. [YC India directory](https://www.ycombinator.com/companies/location/india)
 
-The campus demonstration lists 27 founders with a VIT affiliation source and groups them by VIT Vellore, Chennai, VIT-AP, Bhopal, or VIT with the campus unspecified. The project-fit demonstration pairs a synthetic log-analysis project with SigNoz's documented product. [VIT alumni entrepreneurs](https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet) · [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
+I chose companies with documented products, a clear India connection, and engineering or product work a student could ask about specifically. SigNoz offers a concrete starting point for a student interested in observability, while Frappe gives a student interested in open-source product engineering a way to identify the people behind the software. The 25 additional professionals include recruiters, engineers, and engineering managers alongside design, product, and other roles. [SigNoz logs](https://signoz.io/docs/logs-management/overview/) · [Frappe team](https://frappe.io/about)
+
+The campus demonstration lists 30 founders with a VIT affiliation source and groups them by VIT Vellore, Chennai, VIT-AP, Bhopal, or VIT with the campus unspecified. The project-fit demonstration pairs a synthetic log-analysis project with SigNoz's documented product. [VIT alumni entrepreneurs](https://vit.ac.in/vit-alumni-entrepreneurs-gather-in-bengaluru-for-first-of-its-kind-networking-meet) · [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
 
 ## 3. Email-finding method
 
 The dated recheck covers 12 founders across 11 domains. It found one named work route, five general inboxes, three contact pages, one ambiguous attribution, and two pages without a founder contact. The public catalog carries contact status, source, and review date. Raw addresses and mailbox credentials are absent from the reviewer data.
+
+Across the local reviewed contact file, three people have named founder work emails and 20 profiles link to shared company inboxes. Several profiles can share one inbox. The signed-in draft can load a reviewed address for recipient confirmation. Deliverability remains unverified.
+
+Apollo offers an optional check for a selected profile already in the directory. The local server submits the reviewed name and company domain, checks the returned name and employer domain, and displays available LinkedIn, role, location, and work-email details. Apollo supplies the LinkedIn link. Personal email, phone, and waterfall options are disabled. Results stay separate from the public catalog. Apollo's email status is a provider signal. A syntax check and domain routing check describe the address format and domain, while mailbox deliverability remains a separate measurement. [Apollo People Enrichment](https://docs.apollo.io/reference/people-enrichment)
 
 The DNS rerun returned unknown for all domains after resolver timeouts. Mailbox-provider submissions and paid lookup credits were zero. The main lead workflow displays the source and allows a manually confirmed address in the signed-in workspace. [Dated pilot and calculator](../data/research/README.md#reviewer-release-recheck--7-december-2026-ist)
 
@@ -49,6 +55,8 @@ The local SMTP fallback uses Python's standard SMTP library behind the same Type
 ## 7. Costs
 
 The dated pilot incurred ₹0 in paid tooling. Its illustrative labor projection is **₹25,000 per 1,000 founders** assuming 60 minutes for 12 founder checks at ₹300 per hour. The original domain-and-exception estimate was ₹8,750 under a different workload model. Human labor time remains unmeasured. [Pilot assumptions and cost command](../data/research/README.md)
+
+The Apollo lookup is optional. The reviewer demo uses zero Apollo credits. Apollo documents that enrichment may use a credit when qualifying details are returned, with the balance and eligibility set by the account. The historical pilot figures above describe the public-source workflow. [Apollo pricing and credits](https://docs.apollo.io/docs/api-pricing)
 
 An illustrative Granite compute cost is **about $0.022 per 1,000 calls** before the free allocation, using 500 input and 120 output tokens per call at the published rates. A paid mailbox verification or finder comparison would also account for plan minimums, credit units and usable yield. [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Granite pricing](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) · [Hunter credits](https://help.hunter.io/en/articles/1911617-how-do-credits-work-in-hunter) · [ZeroBounce pricing](https://www.zerobounce.net/services)
 

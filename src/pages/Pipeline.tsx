@@ -91,8 +91,8 @@ export function OpportunityDetail({ opportunity, profile, catalog, matches, onCh
         {state !== "closed" && <button className="button text-button" onClick={() => onChange({ status: "closed" })}>Mark closed</button>}
       </div>
     </section>
-    <section className="pipeline-section" aria-label="Founders for this company">
-      <h2>Founders for this company</h2>
+    <section className="pipeline-section" aria-label="People at this company">
+      <h2>People at this company</h2>
       {contacts.length > 0 ? <MatchList matches={contacts} founderPath={base + "/founders"} /> :
         <EmptyState title="Company outside the reviewed catalog">Your posting and notes are saved here.</EmptyState>}
     </section>
@@ -149,11 +149,11 @@ export function OutreachPipeline({ records, opportunities, drafts, matches, revi
       const simulated = reviewer && (item.stage === "replied" || item.stage === "chat_booked");
       return <article className="panel content-panel tracker-card" key={item.id}>
         <div className="tracker-top">
-          <div><h3>{match?.founder.name ?? "Saved founder"}</h3>{opportunity && <p>{opportunity.title} · {opportunity.companyName}</p>}</div>
+          <div><h3>{match?.founder.name ?? "Saved profile"}</h3>{opportunity && <p>{opportunity.title} · {opportunity.companyName}</p>}</div>
           <span className="pill">{stages[item.stage]}{simulated && " (simulated)"}</span>
         </div>
         <div className="sample-actions">
-          <Link className="source" to={founderUrl}>View founder</Link>
+          <Link className="source" to={founderUrl}>View profile</Link>
           {draft && <Link className="source" to={"/drafts/" + draft.id}>Open latest draft</Link>}
         </div>
         {item.chatAt && <p>Chat · {item.chatAt.replace("T", " ")} {item.chatTimeZone}</p>}

@@ -10,7 +10,7 @@ import { CampusMatches, FounderDetail, Matches } from "./pages/Discovery";
 import { Login } from "./pages/Login";
 import { DraftPage, Tracker } from "./pages/Outreach";
 import { Opportunities, OpportunityDetail, OutreachPipeline } from "./pages/Pipeline";
-import { getOwnerTestConfigured } from "./services/api";
+import { getApolloProfile, getOwnerTestConfigured, getReviewedEmail } from "./services/api";
 import { authErrorMessage, firebaseAuth } from "./services/auth";
 import { accountWorkspaceKey, loadWorkspace, newWorkspace, reviewerWorkspaceKey, saveWorkspace } from "./storage/workspace";
 import { usableContact } from "./ui/ContactEvidence";
@@ -163,6 +163,7 @@ function WorkspaceApp({ mode, route, navigate }: {
     .filter((item) => item.founderId === founderId).map((item) => item.draftId));
   const previousDraftId = workspace.drafts.find((item) => pastDraftIds.has(item.id))?.id;
   const contactRoutes = (catalog?.contacts ?? []).filter((item) => item.founderId === (draft?.founderId ?? founderId));
+  const revealEmail = account ? async (contactId: string) => getReviewedEmail(contactId, await account.getIdToken()) : undefined;
   const needsCatalog = route === "/matches" || route === "/matches/campus" || route === "/opportunities" || Boolean(founderId || opportunityRoute);
   let page: ReactNode;
 
@@ -186,7 +187,7 @@ function WorkspaceApp({ mode, route, navigate }: {
   else if (draft) page = <DraftPage key={draft.id} draft={draft} match={draftMatch}
     evidence={catalog?.catalogVersion === draft.catalogVersion ? draftMatch?.evidence.find((item) => item.id === draft.evidenceId) : undefined}
     ownerTestConfigured={ownerTestConfigured}
-    contacts={contactRoutes} contactsReady={catalogState !== "loading"}
+    contacts={contactRoutes} revealEmail={revealEmail} contactsReady={catalogState !== "loading"}
     hasEarlierOutreach={[...workspace.captures, ...workspace.ownerAttempts, ...workspace.gmailAttempts]
       .some((item) => item.founderId === draft.founderId && item.draftId !== draft.id)}
     opportunity={workspace.opportunities.find((item) => item.id === draft.opportunityId)}
@@ -206,7 +207,7 @@ function WorkspaceApp({ mode, route, navigate }: {
   else if (needsCatalog && catalogState === "loading") {
     page = <section className="panel content-panel" role="status">Loading founders…</section>;
   } else if (needsCatalog && catalogState === "error") {
-    page = <EmptyState title="The founder list couldn't load" action={<button className="button secondary" onClick={() => window.location.reload()}>Try again</button>}>
+    page = <EmptyState title="The profile list couldn't load" action={<button className="button secondary" onClick={() => window.location.reload()}>Try again</button>}>
       You can still open your saved drafts in the tracker.
     </EmptyState>;
   } else if (route === "/matches" && catalog) page = <Matches matches={matches} profile={workspace.profile} onPrepare={(ids) => {
@@ -237,8 +238,9 @@ function WorkspaceApp({ mode, route, navigate }: {
         ? { ...item, ...changes, updatedAt: new Date().toISOString() } : item),
     }))} />;
   else if (match && catalog) page = <FounderDetail key={outreachId(match.founder.id, contextId)} match={match} profile={workspace.profile}
+    lookupApollo={account ? async () => getApolloProfile(match.founder.id, await account.getIdToken()) : undefined}
     backTo={opportunity ? "/opportunities/" + opportunity.id : campusDetailId ? "/matches/campus" : "/matches"}
-    contacts={contactRoutes} savedDraftId={savedDraft?.id} previousDraftId={previousDraftId}
+    contacts={contactRoutes} revealEmail={revealEmail} savedDraftId={savedDraft?.id} previousDraftId={previousDraftId}
     shortlisted={workspace.outreach.some((item) => item.id === outreachId(match.founder.id, contextId))}
     onShortlist={() => setWorkspace((state) => ({
       ...state, outreach: recordOutreach(state.outreach, match.founder.id, contextId, "saved"),
@@ -255,7 +257,7 @@ function WorkspaceApp({ mode, route, navigate }: {
     navigate(`/drafts/${next.id}`);
   }} />;
   else page = <EmptyState title={draftId ? "Draft not found" : "Page not found"} action={<Link to="/matches" className="button primary">Go to matches</Link>}>
-    Open a founder from the reviewed list to start a draft.
+    Open a profile from the reviewed list to start a draft.
   </EmptyState>;
 
   return <>

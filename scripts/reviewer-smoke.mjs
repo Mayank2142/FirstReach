@@ -33,11 +33,11 @@ try {
   await first.getByText("Project fit", { exact: true }).waitFor();
   assert.match(await first.innerText(), /SigNoz/);
   await holdFrame();
-  await first.getByRole("link", { name: "View founder" }).click();
+  await first.getByRole("link", { name: "View profile" }).click();
   const contact = page.getByRole("region", { name: "Contact evidence" });
   assert.match(await contact.getByRole("link", { name: "Contact source" }).getAttribute("href"), /signoz\.io/);
   await holdFrame();
-  await page.getByRole("button", { name: "Save founder", exact: true }).click();
+  await page.getByRole("button", { name: "Save profile", exact: true }).click();
   await page.getByRole("button", { name: "Draft an email", exact: true }).click();
   await page.getByRole("heading", { name: "Review your email" }).waitFor();
   assert.equal(await page.getByRole("form", { name: "Send with Gmail" }).count(), 0);
@@ -96,25 +96,25 @@ try {
   await followup.getByText("TypeScript · Skill", { exact: true }).waitFor();
   await followup.getByRole("button", { name: "I checked that this posting is open" }).click();
   await followup.getByText("Reviewed by you", { exact: true }).waitFor();
-  const roleFounder = followup.getByRole("region", { name: "Founders for this company" }).locator(".match-card").first();
-  await roleFounder.getByRole("link", { name: "View founder" }).click();
+  const roleFounder = followup.getByRole("region", { name: "People at this company" }).locator(".match-card").first();
+  await roleFounder.getByRole("link", { name: "View profile" }).click();
   await followup.getByLabel("Draft purpose").selectOption("role");
   await followup.getByRole("button", { name: "Draft an email", exact: true }).click();
   assert.match(await followup.getByLabel("Message").inputValue(), /Backend Engineer posting/);
-  await followup.getByText("This founder has earlier outreach.", { exact: false }).waitFor();
-  await followup.getByRole("link", { name: "Back to founder", exact: false }).click();
+  await followup.getByText("This profile has an outreach history.", { exact: false }).waitFor();
+  await followup.getByRole("link", { name: "Back to profile", exact: false }).click();
   await followup.getByRole("link", { name: "Back to matches", exact: false }).click();
   await followup.getByRole("button", { name: "Mark closed" }).click();
   await followup.getByText("Closed", { exact: true }).waitFor();
 
   await followup.getByRole("link", { name: "Matches", exact: true }).click();
-  await followup.getByRole("button", { name: "Select founders for drafts" }).click();
+  await followup.getByRole("button", { name: "Select people for drafts" }).click();
   await followup.locator(".match-card").nth(1).getByRole("checkbox", { name: /^Select / }).check();
   await followup.getByRole("button", { name: "Prepare selected drafts (1/10)", exact: true }).click();
   await followup.getByText("1 draft ready for review.", { exact: false }).waitFor();
   await followup.locator(".match-card").nth(1).getByRole("checkbox", { name: /^Select / }).check();
   await followup.getByRole("button", { name: "Prepare selected drafts (1/10)", exact: true }).click();
-  await followup.getByText("The selected founders already have introduction drafts.", { exact: false }).waitFor();
+  await followup.getByText("The selected profiles already have introduction drafts.", { exact: false }).waitFor();
 
   await followup.getByRole("link", { name: "Background", exact: true }).click();
   const sample = join("public", "samples", "firstreach-sample-resume.pdf");
@@ -127,18 +127,29 @@ try {
   assert.equal(await followup.getByLabel("School and campus").inputValue(), "Vellore Institute of Technology, Vellore");
   await followup.getByRole("button", { name: "Find campus matches" }).click();
   await followup.getByRole("heading", { name: "Your campus matches" }).waitFor();
-  assert.equal(await followup.getByRole("link", { name: "Campus affiliation source" }).count(), 6);
+  assert.equal(await followup.getByRole("link", { name: "Campus affiliation source" }).count(), 9);
   assert.equal(await followup.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await followup.getByRole("button", { name: "Reset demo" }).click();
   await followup.getByRole("link", { name: "Tracker", exact: true }).click();
   await followup.getByRole("heading", { name: "No test drafts yet" }).waitFor();
   assert.equal((await followup.request.post(base + "/api/test-send", { data: {} })).status(), 404);
 
+  await followup.getByRole("link", { name: "Matches", exact: true }).click();
+  await followup.getByLabel("Role", { exact: true }).selectOption("talent_acquisition");
+  const recruiters = followup.locator(".match-card");
+  assert.equal(await recruiters.count(), 3);
+  await recruiters.filter({ hasText: "Sumit Premi" }).getByRole("link", { name: "View profile" }).click();
+  await followup.getByRole("heading", { name: "Sumit Premi" }).waitFor();
+  assert.equal(await followup.locator(".fact a").filter({ hasText: "View source" })
+    .first().getAttribute("href"), "https://rcm.ac.in/ashwamedha-2026/speakers/sumit-premi/");
+  await followup.getByRole("button", { name: "Draft an email", exact: true }).click();
+  assert.match(await followup.getByLabel("Message").inputValue(), /^Hi Sumit,/);
+
   const blocked = await browser.newPage();
   await blocked.addInitScript(() => { Object.defineProperty(window, "localStorage", { get: () => { throw new Error("Blocked"); } }); });
   await blocked.goto(base);
   await blocked.getByText("Browser storage is blocked.", { exact: false }).waitFor();
-  await blocked.locator(".match-card").first().getByRole("link", { name: "View founder" }).waitFor();
+  await blocked.locator(".match-card").first().getByRole("link", { name: "View profile" }).waitFor();
   await blocked.close();
   console.log("Reviewer smoke passed: credential-free production build, contact evidence, exact draft, opportunity, tracker, PDF, reset, storage recovery, and zero mail calls.");
 } finally {

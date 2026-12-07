@@ -5,6 +5,7 @@ import { rankFounders, samples } from "../src/domain/matching";
 import { captureDraft, createDraft, reviseDraft } from "../src/domain/outreach";
 import { recordOutreach, requirementMatches, reviewState, type Opportunity } from "../src/domain/pipeline";
 import { parseWorkspace } from "../src/storage/workspace";
+import { readReviewedEmail } from "../src/services/contactFile";
 
 const catalog = readCatalog(rawCatalog);
 const match = rankFounders(catalog, samples.engineering)[0];
@@ -14,8 +15,20 @@ describe("reviewed contact evidence", () => {
 
   it("keeps the original catalog format and publishes only redacted rows", () => {
     expect(readCatalog({ ...catalog, contacts: undefined }).contacts).toBeUndefined();
-    expect(catalog.contacts).toHaveLength(12);
+    expect(catalog.contacts).toHaveLength(32);
     expect(JSON.stringify(catalog.contacts)).not.toMatch(/[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);
+  });
+
+  it("loads only a matching contact file row from the founder's work domain", () => {
+    const reviewed = catalog.contacts!.find(({ id }) => id === "reviewed-shubham-palriwala")!;
+    const example = { ...reviewed, email: "someone@example.test" };
+    const read = (rows: unknown, domain = "example.test") => readReviewedEmail(JSON.stringify(rows), reviewed, domain);
+    expect(read([example])).toBe(example.email);
+    expect(() => read([example], "example.org")).toThrow("company domain");
+    expect(() => read([{ ...example, id: "another-contact" }])).toThrow("no address");
+    expect(() => read([{ ...example, founderId: "another-founder" }])).toThrow("does not match");
+    expect(() => read([{ ...example, kind: "company_inbox" }])).toThrow("does not match");
+    expect(() => read([example, example])).toThrow("does not match");
   });
 
   it.each([

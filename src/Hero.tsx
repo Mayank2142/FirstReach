@@ -7,7 +7,6 @@ export function Hero({ navigate, signedIn }: { navigate: (path: string) => void;
   const frame = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const fadingOutRef = useRef(false);
-  const open = (label: string) => navigate(label === "Your background" ? "/background" : label === "Founders" ? "/matches" : label === "Tracker" ? "/tracker" : "/login");
   const [manifesto, setManifesto] = useState(false);
   function fade(target: number) {
     cancelAnimationFrame(frame.current);
@@ -40,7 +39,8 @@ export function Hero({ navigate, signedIn }: { navigate: (path: string) => void;
         <div className="flex items-center gap-8">
           <a href="/" className="flex items-center gap-2 font-semibold text-lg"><Globe size={24} />FirstReach</a>
           <div className="hidden md:flex gap-8 text-sm font-medium text-white/80">
-            {["Your background", "Founders", "Tracker"].map(label => <button key={label} onClick={() => open(label)} className="bg-transparent border-0 text-inherit hover:text-white">{label}</button>)}
+            {[["Your background", "/background"], ["Matches", "/matches"], ["Tracker", "/tracker"]].map(([label, path]) =>
+              <button key={path} onClick={() => navigate(path)} className="bg-transparent border-0 text-inherit hover:text-white">{label}</button>)}
           </div>
         </div>
         <button onClick={() => navigate(signedIn ? "/background" : "/login")} className="liquid-glass rounded-full px-6 py-2 text-sm">
@@ -52,16 +52,16 @@ export function Hero({ navigate, signedIn }: { navigate: (path: string) => void;
       <p className="text-white/60 text-xs uppercase tracking-[.25em] mb-6">Your ambition. Their next chapter.</p>
       <h1 className="text-5xl md:text-6xl lg:text-7xl text-white mb-8 tracking-tight" style={{ fontFamily: "'Instrument Serif', serif" }}>A first hello.<br className="md:hidden" /> A world of possibility.</h1>
       <div className="max-w-xl w-full space-y-4">
-        <button onClick={() => open("Your background")} className="liquid-glass rounded-full pl-6 pr-2 py-2 flex items-center justify-between gap-3 text-left w-full">
-          <span className="text-white/80">Find founders who share your drive</span><span className="bg-white rounded-full p-3 text-black"><ArrowRight size={20} /></span>
+        <button onClick={() => navigate("/background")} className="liquid-glass rounded-full pl-6 pr-2 py-2 flex items-center justify-between gap-3 text-left w-full">
+          <span className="text-white/80">Find people whose work fits your interests</span><span className="bg-white rounded-full p-3 text-black"><ArrowRight size={20} /></span>
         </button>
-        <p className="text-white text-sm leading-relaxed px-4">Discover founders at startups with ties to India. Connect your projects, interests, and campus to their work — then make your first introduction count.</p>
+        <p className="text-white text-sm leading-relaxed px-4">Discover founders, recruiters, and engineers at companies with ties to India. Find common ground through your projects, interests, or campus.</p>
         <button onClick={() => setManifesto(!manifesto)} aria-expanded={manifesto} className="liquid-glass rounded-full px-8 py-3 text-sm font-medium hover:bg-white/5 transition-colors">Our belief</button>
         {manifesto && <p className="liquid-glass rounded-2xl p-5 text-sm leading-relaxed">Opportunity starts with a thoughtful introduction. FirstReach helps you understand the person behind a startup, find common ground, and write a message in your own voice.</p>}
       </div>
     </main>
     <footer className="relative z-10 flex justify-center gap-4 pb-12">
-      {[{ icon: Users, label: "Explore founders", path: "/matches" }, { icon: Bookmark, label: "Open your tracker", path: "/tracker" }, { icon: Globe, label: "Build your background", path: "/background" }].map(({icon: Icon, label, path}) => <button key={path} aria-label={label} title={label} onClick={() => open(path === "/matches" ? "Founders" : path === "/tracker" ? "Tracker" : "Your background")} className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all"><Icon size={20}/></button>)}
+      {[{ icon: Users, label: "Explore profiles", path: "/matches" }, { icon: Bookmark, label: "Open your tracker", path: "/tracker" }, { icon: Globe, label: "Build your background", path: "/background" }].map(({icon: Icon, label, path}) => <button key={path} aria-label={label} title={label} onClick={() => navigate(path)} className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all"><Icon size={20}/></button>)}
     </footer>
   </div>;
 }

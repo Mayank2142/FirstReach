@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth, GoogleAuthProvider, signInWithCredential } from "firebase/auth";
 import { chromium } from "playwright";
@@ -88,7 +89,7 @@ try {
   assert.equal(await profileName.inputValue(), "Account workspace");
 
   await page.getByRole("link", { name: "Matches", exact: true }).click();
-  await page.getByRole("link", { name: "View founder" }).first().click();
+  await page.getByRole("link", { name: "View profile" }).first().click();
   await page.getByRole("button", { name: "Draft an email" }).click();
   const draftUrl = page.url();
   const gmail = page.getByRole("form", { name: "Send with Gmail" });
@@ -109,9 +110,9 @@ try {
   assert.equal(Buffer.from(sent[0].split("\r\n\r\n")[1], "base64").toString("utf8"), "Hi,\r\n\r\nThis is a test draft. धन्यवाद");
 
   await gmail.getByLabel("Send to").selectOption("founder");
-  const founderEmail = gmail.getByLabel("Founder email address");
+  const founderEmail = gmail.getByLabel("Recipient email address");
   await founderEmail.fill("founder@example.test");
-  const founderButton = gmail.getByRole("button", { name: "Send to founder" });
+  const founderButton = gmail.getByRole("button", { name: "Send to contact" });
   const recipientConfirmation = gmail.getByRole("checkbox", { name: "I confirmed this recipient address" });
   assert.equal(await founderButton.isDisabled(), true);
   await recipientConfirmation.check();
@@ -132,9 +133,58 @@ try {
   const gmailHistory = page.getByRole("region", { name: "Gmail sends" });
   assert.equal(await gmailHistory.getByText("Sent through Gmail", { exact: true }).count(), 2);
   await gmailHistory.getByText("Check Gmail Sent").waitFor();
+  const sentSnapshot = gmailHistory.locator(".tracker-card")
+    .filter({ has: page.getByText("Sent through Gmail", { exact: true }) }).first().locator("details");
+  const sentSummary = sentSnapshot.getByText("View sent draft", { exact: true });
+  const sentBody = sentSnapshot.locator("pre");
+  assert.equal(await sentSummary.evaluate((element) => getComputedStyle(element).listStyleType), "none");
+  await sentBody.waitFor({ state: "hidden" });
+  await sentSummary.click();
+  await sentBody.waitFor({ state: "visible" });
+  assert.match(await sentBody.textContent(), /This is a test draft\./);
+  await sentSummary.press("Enter");
+  await sentBody.waitFor({ state: "hidden" });
   await page.goto(draftUrl);
   await gmail.getByText(`Sent through Gmail to ${email}.`, { exact: false }).waitFor();
   assert.equal(await selfButton.isDisabled(), true);
+
+  await page.goto(origin + "/founders/shubham-palriwala");
+  await page.getByRole("heading", { name: "Shubham Palriwala", exact: true }).waitFor();
+  const privateRows = await readFile(new URL("../data/private/founder-work-contacts.json", import.meta.url), "utf8")
+    .then(JSON.parse, (error) => {
+      if (error.code !== "ENOENT") throw error;
+      return [];
+    });
+  const reviewed = privateRows.find((row) => row.founderId === "shubham-palriwala");
+  const contactSection = page.getByRole("region", { name: "Contact evidence" });
+  assert.equal((await page.request.get(origin + "/api/contact-email/reviewed-shubham-palriwala")).status(), 401);
+  if (reviewed) {
+    const address = contactSection.getByText(reviewed.email, { exact: true });
+    assert.equal(await address.count(), 0);
+    await contactSection.getByRole("button", { name: "Show founder email" }).click();
+    await address.waitFor({ state: "visible" });
+    await contactSection.getByRole("button", { name: "Hide founder email" }).click();
+    await address.waitFor({ state: "hidden" });
+    assert.equal(sent.length, 3);
+  }
+  await page.getByRole("button", { name: "Draft an email" }).click();
+  const { contacts } = await fetch(origin + "/catalog/v1.json").then((response) => response.json());
+  const reviewedRoute = contacts.find((route) => route.founderId === "shubham-palriwala");
+  const contactFile = page.getByLabel("Load reviewed email from file");
+  const fixtureEmail = "firstreach-smoke-test@agnost.ai";
+  await contactFile.setInputFiles({
+    name: "reviewed-contacts.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify([{ ...reviewedRoute, email: fixtureEmail }])),
+  });
+  await founderEmail.waitFor();
+  assert.equal(await founderEmail.inputValue(), fixtureEmail);
+  assert.equal(await recipientConfirmation.isChecked(), false);
+  assert.equal(await founderButton.isDisabled(), true);
+  assert.equal(sent.length, 3);
+  await page.getByLabel("Contact route").selectOption("");
+  await selfButton.waitFor();
+  assert.equal(await founderEmail.count(), 0);
 
   await signOut.click();
   await checkSignedOut();

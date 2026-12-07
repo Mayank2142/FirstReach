@@ -110,6 +110,13 @@ export function createDraft(match: Match, profile: Profile, version: string, opt
   };
 }
 
+export function isMailAddress(value: string): boolean {
+  const [local, domain, extra] = value.split("@");
+  return value.length <= 254 && extra === undefined && local.length <= 64 &&
+    /^[\w!#$%&'*+/=?^`{|}~-]+(?:\.[\w!#$%&'*+/=?^`{|}~-]+)*$/.test(local) &&
+    /^(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(domain ?? "");
+}
+
 export type DraftChanges = Partial<Pick<Draft, "subject" | "body" | "opening" | "contactId" | "testRecipient">>;
 
 export function reviseDraft(draft: Draft, changes: DraftChanges): Draft {

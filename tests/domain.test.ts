@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import catalogJson from "../public/catalog/v1.json";
-import { canonicalize, readCatalog } from "../src/domain/catalog";
+import { canonicalize, profileRole, readCatalog } from "../src/domain/catalog";
 import { emptyProfile, findCampusMatches, rankFounders, samples } from "../src/domain/matching";
 import { captureDraft, createDraft, reviseDraft, validationMessage } from "../src/domain/outreach";
 import { parseWorkspace } from "../src/storage/workspace";
@@ -9,9 +9,11 @@ const catalog = readCatalog(catalogJson);
 const campusFounder = "sanskriti-dawle";
 
 describe("reviewed catalog", () => {
-  it("ships the full reviewed seed and resolves every founder", () => {
-    expect(catalog.companies).toHaveLength(99);
-    expect(catalog.founders).toHaveLength(163);
+  it("ships reviewed profiles with role groups and keeps existing founder roles", () => {
+    expect(catalog.companies).toHaveLength(108);
+    expect(catalog.founders).toHaveLength(208);
+    expect(catalog.founders.filter((person) => profileRole(person) === "talent_acquisition")).toHaveLength(3);
+    expect(profileRole(catalog.founders.find((person) => person.id === campusFounder)!)).toBe("co_founder");
     expect(() => readCatalog({ ...catalog, companies: catalog.companies.slice(1) })).toThrow("Unknown company");
   });
 
@@ -29,7 +31,7 @@ describe("deterministic matches", () => {
   it("lists only sourced VIT founders in the campus view, without a self-reported profile", () => {
     const all = rankFounders(catalog, emptyProfile);
     const vit = findCampusMatches(all, catalog, "");
-    expect(vit).toHaveLength(27);
+    expect(vit).toHaveLength(30);
     expect(vit.find(({ founder }) => founder.id === "akhil-reddy-kuppismart")?.reasons[0].evidence.affiliationId).toBe("vit");
     expect(vit.some(({ founder }) => founder.id === campusFounder)).toBe(false);
     expect(new Set(vit.map(({ reasons }) => reasons[0].evidence.affiliationId))).toEqual(
@@ -40,9 +42,12 @@ describe("deterministic matches", () => {
   it("filters founders by the person's documented campuses, including colleges outside VIT", () => {
     const all = rankFounders(catalog, emptyProfile);
     const vellore = findCampusMatches(all, catalog, "Vellore Institute of Technology, Vellore, Tamil Nadu");
-    expect(vellore).toHaveLength(6);
+    expect(vellore).toHaveLength(9);
+    expect(vellore.map(({ founder }) => founder.id)).toEqual(expect.arrayContaining([
+      "nishant-gupta-renaura", "palash-pandey", "paurav-rastogi",
+    ]));
     expect(vellore.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-vellore")).toBe(true);
-    expect(findCampusMatches(all, catalog, "VIT Campus")).toHaveLength(27);
+    expect(findCampusMatches(all, catalog, "VIT Campus")).toHaveLength(30);
     const combined = findCampusMatches(all, catalog, "BITS Goa\nIndian Institute of Technology Roorkee");
     expect(combined.map(({ founder }) => founder.id)).toEqual([
       "harshil-mathur", "rahul-sharma-zetwerk", "sanskriti-dawle", "shashank-kumar",
@@ -72,9 +77,9 @@ describe("deterministic matches", () => {
     const profile = { ...emptyProfile, school: campus + ", CGPA: 8.91/10" };
     const ranked = rankFounders(catalog, profile);
     const campusMatches = findCampusMatches(ranked, catalog, profile.school);
-    expect(campusMatches).toHaveLength(6);
+    expect(campusMatches).toHaveLength(9);
     expect(campusMatches.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-vellore")).toBe(true);
-    expect(ranked.filter(({ reasons }) => reasons.some(({ kind }) => kind === "shared_school"))).toHaveLength(6);
+    expect(ranked.filter(({ reasons }) => reasons.some(({ kind }) => kind === "shared_school"))).toHaveLength(9);
     expect(createDraft(ranked[0], profile, catalog.catalogVersion).candidateFact)
       .toEqual({ label: "Your education", value: campus });
     expect(parseWorkspace(JSON.stringify({ schemaVersion: 1, profile })).profile?.school).toBe(campus);
@@ -111,7 +116,7 @@ describe("deterministic matches", () => {
     expect(chennai.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-chennai")).toBe(true);
     const acrossVIT = rankFounders(catalog, { ...emptyProfile, school: "VIT Campus" })
       .filter(({ reasons }) => reasons.some(({ kind }) => kind === "shared_school"));
-    expect(acrossVIT).toHaveLength(27);
+    expect(acrossVIT).toHaveLength(30);
   });
   it("matches the Goa campus exactly, including reviewed aliases", () => {
     const exact = rankFounders(catalog, { ...samples.campus, school: "BITS Goa" })[0];

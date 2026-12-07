@@ -1,5 +1,5 @@
 import { isObject } from "../domain/catalog";
-import type { Draft } from "../domain/outreach";
+import { isMailAddress, type Draft } from "../domain/outreach";
 
 async function jsonRequest(path: string, input?: unknown, secret?: string): Promise<{ response: Response; data: unknown }> {
   const response = await fetch(path, {
@@ -25,6 +25,29 @@ export async function getOwnerTestConfigured(): Promise<boolean> {
     // The local workspace works without the Worker.
     return false;
   }
+}
+
+export async function getReviewedEmail(contactId: string, idToken: string): Promise<string | undefined> {
+  const { response, data } = await jsonRequest("/api/contact-email/" + encodeURIComponent(contactId), undefined, idToken);
+  if (response.status === 404) return undefined;
+  if (!response.ok || !isObject(data) || typeof data.email !== "string" || !isMailAddress(data.email)) {
+    throw new Error("The reviewed email could not be loaded.");
+  }
+  return data.email;
+}
+
+export type ApolloProfile = {
+  title: string; company: string; location: string; linkedinUrl: string; workEmail: string; emailStatus: string;
+};
+
+export async function getApolloProfile(personId: string, idToken: string): Promise<ApolloProfile> {
+  const { response, data } = await jsonRequest("/api/apollo/profile/" + encodeURIComponent(personId), {}, idToken);
+  if (!response.ok && isObject(data) && typeof data.message === "string") throw new Error(data.message);
+  if (!response.ok || !isObject(data) ||
+    !["title", "company", "location", "linkedinUrl", "workEmail", "emailStatus"].every((field) => typeof data[field] === "string")) {
+    throw new Error("Apollo lookup is unavailable in this workspace.");
+  }
+  return data as ApolloProfile;
 }
 
 export async function sendOwnerTest(draft: Draft, secret: string): Promise<{

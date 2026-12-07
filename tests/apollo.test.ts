@@ -1,0 +1,47 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { apolloProfilePath, localApolloProfile } from "../scripts/local-apollo.mjs";
+
+const origin = "http://127.0.0.1:4173";
+const catalog = new URL("../public/catalog/v1.json", import.meta.url);
+const providerKey = "synthetic-test-key";
+const request = (token?: string) => new Request(origin + apolloProfilePath + "pranay-prateek", {
+  method: "POST", headers: { Origin: origin, ...(token ? { Authorization: "Bearer " + token } : {}) },
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("local Apollo enrichment", () => {
+  it("requires sign-in and returns only work details for the reviewed identity", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ users: [{ localId: "demo-user" }] })));
+    const provider = vi.fn<typeof fetch>().mockImplementation(async () => Response.json({
+      match_confidence: "high",
+      person: {
+        name: "Pranay Prateek", title: "Co-founder", email: "example@signoz.io",
+        email_status: "verified", city: "Bengaluru", country: "India",
+        linkedin_url: "https://www.linkedin.com/in/example-person/?trk=sample",
+        organization: { name: "SigNoz", primary_domain: "signoz.io" },
+        phone_number: "private", personal_emails: ["private@example.test"],
+      },
+    }));
+    const lookup = localApolloProfile({ APOLLO_API_KEY: providerKey, VITE_FIREBASE_API_KEY: "test" }, catalog, provider);
+
+    expect((await lookup(request())).status).toBe(401);
+    expect(provider).not.toHaveBeenCalled();
+    const result = await lookup(request("identity-token"));
+    expect(result.status).toBe(200);
+    expect(result.headers.get("Cache-Control")).toBe("no-store");
+    expect(await result.json()).toEqual({
+      title: "Co-founder", company: "SigNoz", location: "Bengaluru, India",
+      linkedinUrl: "https://www.linkedin.com/in/example-person/", workEmail: "example@signoz.io", emailStatus: "verified",
+    });
+    const [parameters, options] = provider.mock.calls[0];
+    expect(String(parameters)).toContain("domain=signoz.io");
+    expect(String(parameters)).toContain("reveal_phone_number=false");
+    expect(new Headers(options?.headers).get("X-Api-Key")).toBe(providerKey);
+
+    provider.mockImplementationOnce(async () => Response.json({
+      person: { name: "Pranay Prateek", organization: { primary_domain: "unrelated.example" } },
+    }));
+    expect((await lookup(request("identity-token"))).status).toBe(404);
+  });
+});

@@ -13,8 +13,13 @@ function nonnegative(text, label) {
 const wageInrPerHour = nonnegative(values.wage, "hourly wage in INR");
 const toolsInr = nonnegative(values.tools, "tool spend in INR");
 const estimatedMinutes = values.minutes === undefined ? null : nonnegative(values.minutes, "labor minutes");
-const contacts = parseRows(await readFile(new URL("../data/reviewed/contacts.csv", import.meta.url), "utf8"), "contacts.csv");
-const findings = contacts.filter((row) => row.published === "yes" && row.checkedOn && row.kind !== "not_checked");
+const [contacts, pilot] = await Promise.all([
+  readFile(new URL("../data/reviewed/contacts.csv", import.meta.url), "utf8").then((csv) => parseRows(csv, "contacts.csv")),
+  readFile(new URL("../data/research/pilot.csv", import.meta.url), "utf8").then((csv) => parseRows(csv, "pilot.csv")),
+]);
+const pilotIds = new Set(pilot.map((row) => row.pilotId.toLowerCase()));
+const findings = contacts.filter((row) =>
+  pilotIds.has(row.id) && row.published === "yes" && row.checkedOn && row.kind !== "not_checked");
 if (!findings.length) throw new Error("No reviewed contact observations.");
 const founders = new Set(findings.map((row) => row.founderId)).size;
 const companies = new Set(findings.map((row) => row.companyId)).size;
