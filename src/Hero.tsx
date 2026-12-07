@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Globe, Users, Bookmark } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, Users, Bookmark } from "lucide-react";
+import firstReachLogo from "./assets/firstreach-logo.png";
 import "./hero.css";
 
 const heroAction = "liquid-glass inline-flex min-h-11 items-center justify-center rounded-full px-5 py-3 text-sm font-medium leading-5 transition-colors sm:px-8";
@@ -36,16 +37,16 @@ export function Hero({ navigate, signedIn }: { navigate: (path: string) => void;
       onEnded={() => { cancelAnimationFrame(frame.current); const v = videoRef.current; if (!v) return; v.style.opacity = "0"; timer.current = setTimeout(() => { v.currentTime = 0; void v.play().catch(() => { if (v) v.style.opacity = "1"; }); }, 100); }}
       src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4" />
     <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/60 pointer-events-none" />
-    <header className="relative z-20 px-6 py-6">
-      <nav aria-label="Main navigation" className="liquid-glass rounded-full px-6 py-3 flex items-center justify-between max-w-5xl mx-auto">
+    <header className="relative z-20 px-4 py-6 sm:px-6">
+      <nav aria-label="Main navigation" className="liquid-glass mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full px-4 py-3 sm:px-6">
         <div className="flex items-center gap-8">
-          <a href="/" className="flex items-center gap-2 font-semibold text-lg"><Globe size={24} />FirstReach</a>
+          <a href="/" className="flex items-center gap-2 text-lg font-semibold" aria-label="FirstReach home"><img className="logo-mark" src={firstReachLogo} alt="" width={32} height={32} />FirstReach</a>
           <div className="hidden md:flex gap-8 text-sm font-medium text-white/80">
             {[["Your background", "/background"], ["Matches", "/matches"], ["Tracker", "/tracker"]].map(([label, path]) =>
               <button key={path} onClick={() => navigate(path)} className="bg-transparent border-0 text-inherit hover:text-white">{label}</button>)}
           </div>
         </div>
-        <button onClick={() => navigate(signedIn ? "/background" : "/login")} className="liquid-glass rounded-full px-6 py-2 text-sm">
+        <button onClick={() => navigate(signedIn ? "/background" : "/login")} className="liquid-glass whitespace-nowrap rounded-full px-3 py-2 text-sm sm:px-6">
           {signedIn ? "Open workspace" : "Sign in"}
         </button>
       </nav>
@@ -65,8 +66,18 @@ export function Hero({ navigate, signedIn }: { navigate: (path: string) => void;
         {manifesto && <p className="liquid-glass rounded-2xl p-5 text-sm leading-relaxed">Opportunity starts with a thoughtful introduction. FirstReach helps you understand the person behind a startup, find common ground, and write a message in your own voice.</p>}
       </div>
     </main>
-    <footer className="relative z-10 flex justify-center gap-4 pb-12">
-      {[{ icon: Users, label: "Explore profiles", path: "/matches" }, { icon: Bookmark, label: "Open your tracker", path: "/tracker" }, { icon: Globe, label: "Build your background", path: "/background" }].map(({icon: Icon, label, path}) => <button key={path} aria-label={label} title={label} onClick={() => navigate(path)} className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all"><Icon size={20}/></button>)}
+    <footer className="relative z-10 flex flex-col items-center gap-3 px-4 pb-10">
+      <div className="flex justify-center gap-4">
+        {[{ icon: Users, label: "Explore profiles", path: "/matches" }, { icon: Bookmark, label: "Open your tracker", path: "/tracker" }, { icon: Globe, label: "Build your background", path: "/background" }].map(({icon: Icon, label, path}) => <button key={path} aria-label={label} title={label} onClick={() => navigate(path)} className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all"><Icon size={20}/></button>)}
+      </div>
+      <div className="flex flex-wrap justify-center gap-2">
+        <a href="https://github.com/Mayank2142/FirstReach" target="_blank" rel="noopener noreferrer" className="liquid-glass inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium">
+          GitHub <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <a href="https://first-reach-iota.vercel.app/" target="_blank" rel="noopener noreferrer" className="liquid-glass inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium">
+          Live site <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
     </footer>
   </div>;
 }

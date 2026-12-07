@@ -1,4 +1,5 @@
 import { Hero } from "./Hero";
+import firstReachLogo from "./assets/firstreach-logo.png";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { readCatalog, type Catalog } from "./domain/catalog";
@@ -88,7 +89,7 @@ export function App() {
     <a href="#main" className="skip-link">Skip to content</a>
     <header className="site-header">
       <div className="header-inner">
-        <Link to="/" className="wordmark" aria-label="FirstReach home"><span aria-hidden="true" className="logo-mark">F</span>FirstReach</Link>
+        <Link to="/" className="wordmark" aria-label="FirstReach home"><img className="logo-mark" src={firstReachLogo} alt="" width={32} height={32} />FirstReach</Link>
         {(reviewer || user) && <>
           <nav aria-label="Main navigation">
             <Link to="/background" aria-current={route === "/background" ? "page" : undefined}>Background</Link>
