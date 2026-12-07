@@ -1,14 +1,23 @@
 # FirstReach
 
-FirstReach helps students find founders, recruiters, and engineering teams at companies with ties to India. Start with your résumé or a sample profile, see why someone matched, then review an introduction and track the outcome.
+[![React](https://img.shields.io/badge/React-UI-20232A?logo=react&logoColor=61DAFB)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-Application-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/) [![Firebase](https://img.shields.io/badge/Firebase-Authentication-FFCA28?logo=firebase&logoColor=111111)](https://firebase.google.com/docs/auth) [![Playwright](https://img.shields.io/badge/Playwright-Browser%20tests-2E7D32?logo=playwright&logoColor=white)](https://playwright.dev/)
 
-**208 source-backed profiles · 108 companies · 600 evidence records**
+FirstReach helps students and early-career engineers find founders, recruiters, and engineering teams at India-linked startups. Upload a résumé or use the sample profile, see the evidence behind each match, then draft and track an introduction.
+
+**108 companies · 208 professional profiles · 600 evidence records**
+
+[Run the demo](#reviewer-demo) · [Watch the walkthrough](docs/FirstReach_Reviewer_Demo.webm) · [Screenshots](#screenshots) · [Architecture](#system-architecture) · [Tech stack](#tech-stack) · [File structure](#file-structure)
+
+[![FirstReach profile with role, company, and source evidence](docs/screenshots/02-profile.png)](docs/screenshots/02-profile.png)
 
 <a name="reviewer-demo"></a>
 
 ## Run the reviewer demo
 
-You need Node.js 22.12 or newer. The reviewer demo uses sample data and runs without accounts or API keys.
+> [!TIP]
+> Start here to try the full workflow without an account, an API key, or a live email send.
+
+You need Git and Node.js 22.12 or newer.
 
 ~~~powershell
 git clone https://github.com/Mayank2142/FirstReach.git
@@ -26,19 +35,15 @@ Open [FirstReach reviewer demo](http://127.0.0.1:4174).
 4. Pick a draft purpose, edit the subject and body, and select **Save test draft**. In reviewer mode this saves the exact revision to the tracker.
 5. Open **Tracker** to see drafts, shortlist activity, next actions, and simulated replies.
 
-### Screenshots
+## Screenshots
 
-| Role filter | Source-backed profile |
-| --- | --- |
-| ![Matches showing the talent acquisition filter](docs/screenshots/01-matches.png) | ![Professional profile with role and company evidence](docs/screenshots/02-profile.png) |
-
-| Draft review | Outreach tracker |
-| --- | --- |
-| ![Editable outreach draft with supporting evidence](docs/screenshots/03-draft.png) | ![Tracker showing the saved test draft](docs/screenshots/04-tracker.png) |
-
-[Recorded reviewer walkthrough](docs/FirstReach_Reviewer_Demo.webm)
+| Find the right people | Review an introduction | Track the outcome |
+| --- | --- | --- |
+| [![Role filters and match reasons](docs/screenshots/01-matches.png)](docs/screenshots/01-matches.png) | [![Email draft with the supporting source beside it](docs/screenshots/03-draft.png)](docs/screenshots/03-draft.png) | [![Tracker with a captured draft](docs/screenshots/04-tracker.png)](docs/screenshots/04-tracker.png) |
 
 ## What makes FirstReach different
+
+A student with a log-analysis project can match with SigNoz through its documented log-management product. FirstReach carries that source and the student’s confirmed project detail into the draft, where the student can review both before saving it. [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
 
 - **India-focused company catalog.** Explore 183 founders and co-founders alongside 25 recruiters, engineers, managers, and other professionals.
 - **Evidence beside the recommendation.** Campus, employer, projects, skills, and sector signals help rank contacts. Each draft starts from a candidate-confirmed detail and a cited company or professional fact.
@@ -69,30 +74,55 @@ Apollo separates People Search from People Enrichment. Search discovers candidat
 
 Drafts keep the reviewed subject and body. The reviewer captures drafts locally. The signed-in app can optionally use Gmail OAuth with the Gmail API enabled, authorized JavaScript origins, and **VITE_GOOGLE_OAUTH_CLIENT_ID** configured before building. Choose **My inbox** for a self-test. The included SMTP test runs against a controlled loopback mailbox. [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)
 
-<a name="tech-stack"></a>
+## System architecture
 
-## Tech stack and project layout
+```mermaid
+flowchart TD
+    Sources["Reviewed CSVs"] --> Build["Validate and build the catalog"]
+    Build --> Catalog["Versioned JSON catalog"]
+    Catalog --> App["FirstReach browser app"]
+    Resume["Résumé PDF, pasted text, or sample"] --> App
+    App --> Ranking["Rank contacts and explain matches"]
+    Ranking --> Draft["Review and edit an introduction"]
+    Draft --> Tracker["Capture the draft and track follow-up"]
+    Tracker --> Storage["Browser localStorage"]
+    App --> Auth["Optional Firebase sign-in"]
+    App --> Lookup["Optional local lookup API"]
+    Lookup --> Apollo["Apollo People Enrichment"]
+    Draft --> Gmail["Optional manual Gmail send"]
+```
 
-| Area | Tools |
+1. **Build the directory.** `npm run data:build` validates the reviewed CSVs and writes `public/catalog/v1.json`.
+2. **Run the core workflow in the browser.** The app extracts searchable résumé text, ranks people using confirmed details, builds editable introductions, and captures the reviewed draft. The reviewer and signed-in workspaces use separate browser storage.
+3. **Enable integrations as needed.** The local Node.js server validates the Firebase session for Apollo lookups and keeps the key server-side. Gmail sending needs separate Google OAuth consent. The optional Cloudflare Worker can run fixed-recipient delivery tests and evaluate constrained draft openings.
+
+## Tech stack
+
+| Layer | Tools | What they do |
+| --- | --- | --- |
+| Frontend | React, TypeScript, Vite, CSS, Lucide | Renders the profile, discovery, draft, and tracker screens. |
+| Résumé intake | PDF.js and TypeScript | Extracts searchable PDF text and suggests profile fields in the browser. |
+| Data and ranking | Reviewed CSVs, validated JSON, deterministic scoring | Builds the public catalog and ranks people using sourced match signals. |
+| Storage | Browser `localStorage` | Saves profiles, drafts, opportunities, and tracker history in the current browser. |
+| Backend and integrations | Node.js, Firebase Auth, Apollo, Gmail API, optional Cloudflare Workers | Handles authentication, professional lookup, manual Gmail sending, and configured owner tests. |
+| Testing | Vitest, Playwright, loopback SMTP fixture | Checks application rules, the browser workflow, and controlled delivery behavior. |
+
+## File structure
+
+| Path | Start here for |
 | --- | --- |
-| Interface | React, TypeScript, Vite, CSS, Tailwind CSS, Lucide |
-| Résumé extraction | PDF.js and browser-side text parsing |
-| Directory and ranking | Reviewed CSVs, validated JSON, deterministic scoring and browser storage |
-| Authentication | Firebase Authentication for the signed-in workspace |
-| Optional services | Local Node.js Apollo lookup, Gmail OAuth, Cloudflare Workers for owner-test and model evaluation |
-| Tests | Vitest, Playwright, controlled SMTP fixture |
-
-| Path | Purpose |
-| --- | --- |
-| [src/pages](src/pages) | Background, search, profile, draft, and tracker screens |
-| [src/domain](src/domain) | Catalog validation, ranking, and draft rules |
-| [src/storage](src/storage) | Account-scoped and reviewer browser workspaces |
-| [data/reviewed](data/reviewed) | Companies, people, sources, contact evidence, and aliases |
-| [public/catalog/v1.json](public/catalog/v1.json) | Generated directory used by the app |
-| [scripts](scripts) | Catalog build, preview, local Apollo, and verification commands |
-| [worker](worker) | Optional Worker routes |
-| [tests](tests) | Automated tests |
-| [docs](docs) | Methodology, screenshots, and demo recordings |
+| [`src/App.tsx`](src/App.tsx) | App entry flow and workspace orchestration |
+| [`src/pages/`](src/pages/) | Background, discovery, profile, draft, and tracker screens |
+| [`src/domain/`](src/domain/) | Catalog validation, match scoring, draft rules, and outreach state |
+| [`src/services/`](src/services/) | Authentication, résumé parsing, and API clients |
+| [`src/storage/`](src/storage/) | Account-scoped and reviewer browser storage |
+| [`data/reviewed/`](data/reviewed/) | Reviewed people, companies, aliases, and source records |
+| [`data/research/`](data/research/) | Redacted contact research, DNS observations, and cost calculations |
+| [`public/catalog/v1.json`](public/catalog/v1.json) | Generated directory consumed by the browser |
+| [`scripts/`](scripts/) | Catalog build, preview servers, and verification commands |
+| [`worker/`](worker/) | Optional Cloudflare Worker routes and contact lookup handler |
+| [`tests/`](tests/) | Automated application and API tests |
+| [`docs/`](docs/) | Screenshots, the walkthrough, and methodology |
 
 ## Verify the project
 
