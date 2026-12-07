@@ -23,7 +23,8 @@ interface GoogleOAuth {
 }
 
 const googleWindow = window as Window & { google?: { accounts?: { oauth2?: GoogleOAuth } } };
-const clientId = (import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID as string | undefined)?.trim();
+const clientId = import.meta.env.MODE === "reviewer"
+  ? undefined : (import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID as string | undefined)?.trim();
 export const gmailConfigured = Boolean(clientId);
 let library: Promise<GoogleOAuth> | undefined;
 

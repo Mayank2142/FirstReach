@@ -14,7 +14,7 @@ const config: FirebaseOptions = emulator ? {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-export const firebaseAuth = config.apiKey && config.authDomain && config.projectId && config.appId
+export const firebaseAuth = import.meta.env.MODE !== "reviewer" && config.apiKey && config.authDomain && config.projectId && config.appId
   ? getAuth(initializeApp(config))
   : null;
 

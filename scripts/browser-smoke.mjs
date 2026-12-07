@@ -180,7 +180,7 @@ try {
 
   await pdfInput.setInputFiles({
     name: "sample-resume.pdf", mimeType: "application/pdf", buffer: makePdf([
-      "Priya Sen", "Education", "Example Institute, Delhi", "Work Experience", "Indigo Labs     Remote",
+      "Priya Sen", "Education", "Example Institute, Delhi, GPA: 3.8/4.0", "Work Experience", "Indigo Labs     Remote",
       "Software Engineer Intern Jun 2025 - Aug 2025", "- Developed a service.", "Harbor Software", "Web Developer Intern",
       "Projects", "Clean Air Dashboard | Python, PostgreSQL | GitHub", "- Built a dashboard.",
       "Bus Tracker | TypeScript, MapLibre", "- Reported bus arrivals.", "Achievements", "- Won a demo prize.",
@@ -190,6 +190,7 @@ try {
   await intake.getByRole("group", { name: "Suggested fields" }).waitFor();
   const rawText = await intake.getByLabel("Extracted résumé text").inputValue();
   assert.match(rawText, /Won a demo prize/);
+  assert.match(rawText, /GPA: 3\.8\/4\.0/);
   assert.equal(await intake.getByRole("checkbox", { name: /Your name.*Priya Sen/ }).isChecked(), false);
   const projectSuggestion = intake.getByRole("checkbox", { name: /^Projects/ });
   assert.equal(await projectSuggestion.isChecked(), false);
@@ -202,7 +203,7 @@ try {
   assert.match(await intake.getByLabel("Project topics").inputValue(), /MapLibre/);
   assert.equal(await intake.getByLabel("Skills", { exact: true }).inputValue(), "Python, TypeScript, PostgreSQL, Redis");
   await intake.getByRole("button", { name: "Clear résumé text" }).click();
-  const campusResume = "Name: Mira Shah\nSchool: VIT, Vellore\nSkills: TypeScript";
+  const campusResume = "Name: Mira Shah\nSchool: Vellore Institute of Technology, Vellore, CGPA: 8.91/10\nSkills: TypeScript";
   await intake.getByLabel("Paste résumé text").fill(campusResume);
   await intake.getByRole("button", { name: "Suggest profile fields" }).click();
   const suggested = intake.getByRole("group", { name: "Suggested fields" });
@@ -216,7 +217,7 @@ try {
   await selectAll.check();
   await copy.click();
   assert.equal(await intake.getByLabel("Your name *").inputValue(), "Mira Shah");
-  assert.equal(await intake.getByLabel("School and campus").inputValue(), "VIT, Vellore");
+  assert.equal(await intake.getByLabel("School and campus").inputValue(), "Vellore Institute of Technology, Vellore");
   assert.equal(await intake.getByLabel("Skills", { exact: true }).inputValue(), "TypeScript");
   await intake.getByRole("button", { name: "Find campus matches" }).click();
   await intake.getByRole("heading", { name: "Your campus matches" }).waitFor();

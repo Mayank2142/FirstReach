@@ -1,4 +1,4 @@
-import { splitProfileValues, type Profile } from "../domain/matching";
+import { profileSchools, splitProfileValues, type Profile } from "../domain/matching";
 
 export type ImportField = keyof Profile;
 export type ImportSuggestion = { field: ImportField; label: string; value: string };
@@ -65,10 +65,13 @@ function parseSections(lines: string[]) {
 }
 
 function readSchools(lines: string[]): string[] {
-  const entries = lines.filter((line) => line && !bullet.test(line) && !contact.test(line) && !link.test(line));
-  const campuses = entries.filter((line) => schoolName.test(line.split(separator)[0]));
-  return (campuses.length ? campuses : entries.slice(0, 1)).map((line) =>
-    line.split(separator).filter((part, index) => index === 0 || !date.test(part)).join(", "));
+  const entries = lines.filter((line) => line && !bullet.test(line) && !contact.test(line) && !link.test(line))
+    .map((line) => {
+      const [first, ...details] = line.split(separator);
+      return { isCampus: schoolName.test(first), schools: profileSchools([first, ...details.filter((part) => !date.test(part))].join(", ")) };
+    }).filter(({ schools }) => schools.length > 0);
+  const campuses = entries.filter(({ isCampus }) => isCampus);
+  return (campuses.length ? campuses : entries.slice(0, 1)).flatMap(({ schools }) => schools);
 }
 
 function readEmployers(lines: string[]): string[] {
@@ -143,8 +146,9 @@ export function suggestProfileFields(text: string): ImportSuggestion[] {
     sector: unique(sections.interests.map((line) => line.replace(bullet, ""))).join(", "),
   };
   return fields.flatMap(([field, label, pattern]): ImportSuggestion[] => {
-    const explicit = unique(lines.map((line) => pattern.exec(line)?.[1] ?? "")
-      .filter((value) => !contact.test(value) && !link.test(value)));
+    const labeled = lines.map((line) => pattern.exec(line)?.[1] ?? "")
+      .filter((value) => !contact.test(value) && !link.test(value));
+    const explicit = unique(field === "school" ? labeled.flatMap(profileSchools) : labeled);
     const multiline = field === "school" || field === "employer" || field === "project";
     const extracted = fromSections[field];
     const value = field === "skills" && extracted && explicit.length

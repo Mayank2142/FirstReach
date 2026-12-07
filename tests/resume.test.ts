@@ -17,6 +17,21 @@ describe("local résumé intake", () => {
   it("avoids copying contact details or making up unrecognized entries", () => {
     expect(suggestProfileFields("Resume\nName: private@example.invalid\nSkills\nExperience")).toEqual([]);
   });
+
+  it.each([
+    "Education\nVellore Institute of Technology, Vellore, CGPA: 8.91/10",
+    "School: Vellore Institute of Technology, Vellore (CGPA 8.91 out of 10)",
+    "Education\nVellore Institute of Technology | Vellore | GPA: 8.91/10 | 2022–2026",
+  ])("keeps the campus when the education line includes a grade", (text) => {
+    expect(suggestProfileFields(text).find(({ field }) => field === "school")?.value)
+      .toBe("Vellore Institute of Technology, Vellore");
+  });
+
+  it("skips standalone grades when the school is listed by its short name", () => {
+    expect(suggestProfileFields("Education\nCGPA: 8.91/10\nPlaksha")).toEqual([
+      { field: "school", label: "School and campus", value: "Plaksha" },
+    ]);
+  });
 });
 
 describe("section-based résumé intake", () => {

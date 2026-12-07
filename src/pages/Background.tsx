@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { Catalog } from "../domain/catalog";
-import { emptyProfile, samples, type Profile } from "../domain/matching";
+import { emptyProfile, profileSchools, samples, type Profile } from "../domain/matching";
 import { profileFieldLimits } from "../services/resume";
 import { ResumeImport } from "../ui/ResumeImport";
 import { Link } from "../ui/navigation";
@@ -14,8 +14,8 @@ const fields: { key: keyof Profile; label: string; placeholder: string; required
   { key: "sector", label: "Industry or area of interest", placeholder: "e.g. Developer tools" },
 ];
 
-export function Background({ profile, catalog, onConfirm }: {
-  profile: Profile | null; catalog: Catalog | null; onConfirm: (profile: Profile, view?: "all" | "campus") => void;
+export function Background({ profile, catalog, onConfirm, reviewer = false }: {
+  profile: Profile | null; catalog: Catalog | null; onConfirm: (profile: Profile, view?: "all" | "campus") => void; reviewer?: boolean;
 }) {
   const [form, setForm] = useState<Profile>(profile ?? emptyProfile);
   const [error, setError] = useState("");
@@ -25,6 +25,7 @@ export function Background({ profile, catalog, onConfirm }: {
   };
   function confirm(view: "all" | "campus") {
     const cleaned = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, value.trim()])) as unknown as Profile;
+    cleaned.school = profileSchools(cleaned.school).join("\n");
     if (!cleaned.name || ![cleaned.school, cleaned.employer, cleaned.project, cleaned.skills, cleaned.role, cleaned.sector].some(Boolean)) {
       setError("Enter your name and at least one detail to match on.");
       return;
@@ -54,6 +55,7 @@ export function Background({ profile, catalog, onConfirm }: {
         setForm((current) => ({ ...current, ...values }));
         setError("");
       }} />
+      {reviewer && <p><a className="source" href="/samples/firstreach-sample-resume.pdf" download>Download a sample résumé PDF</a></p>}
       <form onSubmit={submit}>
         <div className="form-grid">
           {fields.map(({ key, label, required, placeholder, rows }) => <label className="field" key={key}>

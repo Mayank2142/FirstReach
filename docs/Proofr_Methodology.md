@@ -1,10 +1,10 @@
 # FirstReach methodology and release status
 
-**Evidence reviewed through 7 December 2026 IST.** This report documents FirstReach's local release and distinguishes controlled test results from live provider activity.
+**Evidence reviewed through 7 December 2026 IST.** The reviewer build starts with a synthetic profile and captures test drafts in the browser. Sender tests use controlled fixtures.
 
 ## 1. Approach
 
-FirstReach helps an early-career candidate connect a verified personal detail to a founder and review a short introduction. A signed-out reviewer can start with a sample, open the founder’s source, edit a draft, capture the exact revision, and simulate a reply. The public reviewer flow stores its data in the browser.
+FirstReach helps an early-career candidate connect a confirmed personal detail to a founder and review a short introduction. The reviewer build starts with a sample, opens sourced founder and contact evidence, captures the exact edited draft, and supports a simulated reply. A separate account workspace supports signed-in outreach. [Reviewer setup](../README.md#reviewer-demo)
 
 Mapped's public site demonstrates résumé intake, ranked people, profile context, message drafting, and outreach status. This review covered the public pages. Seedreach contributed the dry-run and deduplication idea. Job Outreach contributed the separation between research, matching and drafting. Cold Emailer contributed clear form feedback. [Mapped](https://mpped.com/) · [Mapped FAQ](https://mpped.com/faq) · [Seedreach](https://github.com/Poushali-02/seedreach) · [Job Outreach](https://github.com/Aariz1001/job-outreach) · [Cold Emailer](https://github.com/harshmriduhash/Cold-Emailer)
 
@@ -18,11 +18,17 @@ The campus demonstration lists 27 founders with a VIT affiliation source and gro
 
 ## 3. Email-finding method
 
+The dated recheck covers 12 founders across 11 domains. It found one named work route, five general inboxes, three contact pages, one ambiguous attribution, and two pages without a founder contact. The public catalog carries contact status, source, and review date. Raw addresses and mailbox credentials are absent from the reviewer data.
+
+The DNS rerun returned unknown for all domains after resolver timeouts. Mailbox-provider submissions and paid lookup credits were zero. The main lead workflow displays the source and allows a manually confirmed address in the signed-in workspace. [Dated pilot and calculator](../data/research/README.md#reviewer-release-recheck--7-december-2026-ist)
+
 The redacted pilot uses a separate sample of **12 founders across 11 domains**. The first-party sweep produced **one clearly attributed work-contact candidate**, **five role inboxes**, **one ambiguous attribution**, and **five outcomes where no founder address appeared in the source checked**. Candidate coverage was **1/12, or 8.3%**. The ambiguous attribution was excluded. No inferred address was counted.
 
 Node DNS attempted all **11 unique domains**. All were **unknown** because the available resolver refused the lookups. Zero candidates were submitted to a mailbox verification provider. Verified mailbox coverage, provider pass rate, and external receipt are unmeasured. The controlled local SMTP test exercises recipient acceptance, explicit refusal, exact MIME body, and catch-all acceptance with synthetic addresses. Catch-all acceptance demonstrates why a transport response alone cannot prove a particular mailbox received the draft. [Pilot rows](../data/research/pilot.csv) · [DNS observations](../data/research/dns-observations.json) · [Node DNS](https://nodejs.org/api/dns.html) · [Null MX](https://www.rfc-editor.org/rfc/rfc7505.html)
 
 ## 4. Matching and personalisation
+
+The role flow saves a pasted posting and compares its selected requirements with confirmed profile skills and project topics. A reviewed role has an explicit check date and a source link. Closed or stale roles keep their history. New drafts for those roles use a general introduction or question. Drafts store the chosen intent and can link to earlier outreach. Batch preparation creates editable introductions for individual review.
 
 Matching uses deterministic group caps of 35 points for shared affiliation, 35 for project or skills, 20 for role or sector, and 10 for role proximity or an evidenced hiring signal. The UI shows the strongest reason. Reviewed aliases support exact campus identity and founder ID resolves ties. The starter email shows its company or founder source and the confirmed candidate fact it used.
 
@@ -42,7 +48,7 @@ The local SMTP fallback uses Python's standard SMTP library behind the same Type
 
 ## 7. Costs
 
-No paid tool charges were incurred during these local checks. The observed pilot size and results are documented above. A cost of **₹8,750 per 1,000 founders** is an illustrative labor projection using ₹300/hour, 500 domain lookups at two minutes each, and 250 exceptions at three minutes each. These assumptions are independent of the first-party pilot results.
+The dated pilot incurred ₹0 in paid tooling. Its illustrative labor projection is **₹25,000 per 1,000 founders** assuming 60 minutes for 12 founder checks at ₹300 per hour. The original domain-and-exception estimate was ₹8,750 under a different workload model. Human labor time remains unmeasured. [Pilot assumptions and cost command](../data/research/README.md)
 
 An illustrative Granite compute cost is **about $0.022 per 1,000 calls** before the free allocation, using 500 input and 120 output tokens per call at the published rates. A paid mailbox verification or finder comparison would also account for plan minimums, credit units and usable yield. [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Granite pricing](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) · [Hunter credits](https://help.hunter.io/en/articles/1911617-how-do-credits-work-in-hunter) · [ZeroBounce pricing](https://www.zerobounce.net/services)
 
@@ -50,14 +56,14 @@ An illustrative Granite compute cost is **about $0.022 per 1,000 calls** before 
 
 | Release item | Status |
 | --- | --- |
-| Core local demo | Production build, 18 automated tests, desktop and mobile Chromium walkthrough, keyboard check, résumé review, and controlled SMTP smoke test passed. The walkthrough captured exact draft text and preserved it across refresh. [Recorded demo](Proofr_Demo.gif) |
-| Hosted release | Cloudflare Worker configuration is in the project. Account credentials, a live deployment and verified owner addressing were unavailable during this pass. |
+| Reviewer release | Credential-free production build with desktop and mobile browser coverage for contact evidence, exact draft capture, opportunity matching, local storage recovery, and the sample PDF. [Recorded reviewer walkthrough](FirstReach_Reviewer_Demo.webm) |
+| Release channel | Reproducible reviewer build from the GitHub repository. Cloudflare configuration is available for separate hosting. [Run commands](../README.md#reviewer-demo) |
 | Live AI and sender | Automated API and protocol evidence is available. Live model quality, external mail receipt and verifier pass remain unmeasured. |
 | PDF | The build includes a PDF.js worker and tests the upload flow with a real, synthetic PDF. Text extraction covers up to 10 pages, 40,000 characters, and 8 MB. Image-only scans need a searchable copy or manual entry. |
-| Source install | A fresh npm install could not reach the registry in this workspace. The Windows-local production build and browser checks used available dependencies. |
+| Source install | The reviewer recipe uses the pinned npm dependencies and builds the catalog from the reviewed files. |
 | External submission | The README and methodology are available in the project. External publication and form submission are separate from the local build. |
 
-The reviewer flow uses one local browser workspace. Catalog coverage depends on public evidence and the quality of the confirmed profile. Routing tests describe domains and do not establish mailbox ownership.
+The reviewer and account workspaces each use their own browser storage. Catalog coverage depends on public evidence and the quality of the confirmed profile. Routing tests describe domains. Mailbox ownership and external receipt require their own checks.
 
 ## 9. Beyond the product
 

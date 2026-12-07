@@ -1,9 +1,15 @@
 import type { Evidence } from "./catalog.ts";
-import { contextReason, profileAffiliations, splitProfileValues, type Match, type Profile, type ReasonKind } from "./matching.ts";
+import { contextReason, profileAffiliations, profileSchools, splitProfileValues, type Match, type Profile, type ReasonKind } from "./matching.ts";
+import { reviewState, type DraftIntent, type Opportunity, type TestRecipient } from "./pipeline.ts";
 
 export interface Draft {
   id: string;
   founderId: string;
+  intent?: DraftIntent;
+  opportunityId?: string;
+  contactId?: string;
+  previousDraftId?: string;
+  testRecipient?: TestRecipient;
   catalogVersion: string;
   reasonKind: ReasonKind;
   evidenceId: string;
@@ -24,6 +30,7 @@ export interface Capture {
   capturedAt: string;
   demoStage: "captured" | "replied";
   note: string;
+  testRecipient?: TestRecipient;
 }
 
 export interface OwnerAttempt {
@@ -52,14 +59,16 @@ function projectExcerpt(value: string): string {
   return excerpt.length > 600 ? excerpt.slice(0, 600).replace(/\s+\S*$/, "") + "…" : excerpt.replace(/[.!?]+$/, "");
 }
 
-export function createDraft(match: Match, profile: Profile, version: string): Draft {
+export function createDraft(match: Match, profile: Profile, version: string, options: {
+  intent?: DraftIntent; opportunity?: Opportunity; contactId?: string; previousDraftId?: string;
+} = {}): Draft {
   const reason = match.reasons[0] ?? contextReason(match.product);
   const greeting = match.founder.name.split(/\s+/)[0];
   const opening = baseOpening(reason.evidence);
   const name = profile.name.trim();
   const project = projectExcerpt(profile.project);
   const skills = splitProfileValues(profile.skills).slice(0, 4).join(", ").replace(/[.!?]+$/, "");
-  const [school] = profileAffiliations(profile.school);
+  const [school] = profileSchools(profile.school);
   const [employer] = profileAffiliations(profile.employer);
   const candidateFact = (reason.field === "school" || reason.field === "employer") && profile[reason.field].trim()
     ? { label: reason.field === "school" ? "Your education" : "Your experience",
@@ -76,21 +85,34 @@ export function createDraft(match: Match, profile: Profile, version: string): Dr
     : skills ? `I've been building my skills in ${skills}.`
     : candidateFact ? `I'm interested in ${candidateFact.value}.` : "";
   const introduction = [name ? `I'm ${name}.` : "", detail].filter(Boolean).join(" ");
+  const intent = options.intent ?? "intro";
+  const opportunity = options.opportunity;
+  const role = opportunity && reviewState(opportunity) === "reviewed" ? opportunity.title : undefined;
+  const fallbackAsk = `Could I ask you a few questions about the work at ${match.company.name}?`;
+  const ask = intent === "follow_up" ? "I wanted to follow up on my earlier note. Would you have time for a brief conversation?"
+    : intent === "role" ? (role ? `Could I ask about the ${role} posting?`
+      : "Are there any current opportunities where my experience could be useful?")
+    : intent === "referral" ? (role ? `If the ${role} role is still open, would you be comfortable pointing me to the right person?`
+      : "Would you be comfortable pointing me to the right person to ask about future opportunities?")
+    : fallbackAsk;
   const body = [
     `Hi ${greeting},`,
     opening,
     introduction,
-    `Could I ask you a few questions about the work at ${match.company.name}?`,
+    ask,
     name ? `Thanks,\n${name}` : "Thanks",
   ].filter(Boolean).join("\n\n");
   return {
     id: crypto.randomUUID(), founderId: match.founder.id, catalogVersion: version,
+    intent, opportunityId: opportunity?.id, contactId: options.contactId, previousDraftId: options.previousDraftId,
     reasonKind: reason.kind, evidenceId: reason.evidence.id, candidateFact, opening, revision: 1,
     subject: `A question about ${match.company.name}`, body,
   };
 }
 
-export function reviseDraft(draft: Draft, changes: Partial<Pick<Draft, "subject" | "body" | "opening">>): Draft {
+export type DraftChanges = Partial<Pick<Draft, "subject" | "body" | "opening" | "contactId" | "testRecipient">>;
+
+export function reviseDraft(draft: Draft, changes: DraftChanges): Draft {
   if (Object.entries(changes).every(([key, value]) => draft[key as keyof Draft] === value)) return draft;
   return { ...draft, ...changes, revision: draft.revision + 1 };
 }
@@ -107,6 +129,6 @@ export function captureDraft(draft: Draft, captures: Capture[], at = new Date())
   if (validationMessage(draft.subject, draft.body) || captures.some((capture) => capture.id === id)) return captures;
   return [{
     id, draftId: draft.id, revision: draft.revision, founderId: draft.founderId,
-    subject: draft.subject, body: draft.body, capturedAt: at.toISOString(), demoStage: "captured", note: "",
+    subject: draft.subject, body: draft.body, capturedAt: at.toISOString(), demoStage: "captured", note: "", testRecipient: draft.testRecipient,
   }, ...captures];
 }

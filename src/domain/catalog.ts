@@ -36,12 +36,29 @@ export interface Alias {
   canonical: string;
 }
 
+export const contactKinds = ["named_work_route", "company_inbox", "official_contact_page", "ambiguous", "not_found", "not_checked"] as const;
+export type ContactKind = typeof contactKinds[number];
+
+export interface ContactRoute {
+  id: string;
+  founderId: string;
+  companyId: string;
+  kind: ContactKind;
+  sourceUrl: string;
+  checkedOn: string;
+  routingStatus: "unknown" | "routable" | "no_mail_service";
+  routingCheckedOn: string;
+  mailboxStatus: "unknown" | "accepted" | "rejected" | "catch_all";
+  mailboxCheckedOn: string;
+}
+
 export interface Catalog {
   catalogVersion: string;
   companies: Company[];
   founders: Founder[];
   evidence: Evidence[];
   aliases: Alias[];
+  contacts?: ContactRoute[];
 }
 
 export function isObject(value: unknown): value is Record<string, unknown> {
@@ -52,7 +69,7 @@ export function normalize(value: string): string {
   return value.normalize("NFKC").toLowerCase().trim().replace(/[\s,]+/g, " ");
 }
 
-function isPublicLink(value: string): boolean {
+export function isPublicLink(value: string): boolean {
   try {
     const url = new URL(value);
     return url.protocol === "https:" && url.hostname.includes(".") &&
@@ -63,7 +80,7 @@ function isPublicLink(value: string): boolean {
   }
 }
 
-function isDate(value: string): boolean {
+export function isDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
@@ -90,6 +107,7 @@ export function readCatalog(input: unknown): Catalog {
   const catalog = input as unknown as Catalog;
   const companyIds = new Set<string>();
   const founderIds = new Set<string>();
+  const founderCompanies = new Map<string, string>();
   for (const company of catalog.companies) {
     requireFields(company, ["id", "name", "domain", "url", "sector"], "a company");
     if (!isPublicLink(company.url) || new URL(company.url).hostname.replace(/^www\./, "") !== company.domain) {
@@ -101,6 +119,7 @@ export function readCatalog(input: unknown): Catalog {
     requireFields(founder, ["id", "companyId", "name", "title"], "a founder");
     if (!companyIds.has(founder.companyId)) throw new Error(`Unknown company for ${founder.id}.`);
     founderIds.add(founder.id);
+    founderCompanies.set(founder.id, founder.companyId);
   }
   for (const item of catalog.evidence) {
     requireFields(item, ["id", "subject", "entityId", "kind", "fact", "url", "checkedOn"], "an evidence record");
@@ -126,6 +145,25 @@ export function readCatalog(input: unknown): Catalog {
   unique(catalog.founders.map((founder) => founder.id), "founder ID");
   unique(catalog.evidence.map((item) => item.id), "evidence ID");
   unique(catalog.aliases.map((alias) => `${alias.kind}:${normalize(alias.label)}`), "alias");
+  if (catalog.contacts !== undefined) {
+    if (!Array.isArray(catalog.contacts)) throw new Error("Invalid contact routes.");
+    for (const route of catalog.contacts) {
+      requireFields(route, ["id", "founderId", "companyId", "kind", "routingStatus", "mailboxStatus"], "a contact route");
+      const inspected = route.kind !== "not_checked";
+      const hasSafeSource = typeof route.sourceUrl === "string" && isPublicLink(route.sourceUrl) &&
+        !/[?@]|%40/i.test(route.sourceUrl);
+      if (founderCompanies.get(route.founderId) !== route.companyId || !contactKinds.includes(route.kind) ||
+        (inspected ? !hasSafeSource || !isDate(route.checkedOn) : route.sourceUrl !== "" || route.checkedOn !== "") ||
+        !["unknown", "routable", "no_mail_service"].includes(route.routingStatus) ||
+        !["unknown", "accepted", "rejected", "catch_all"].includes(route.mailboxStatus) ||
+        !validObservation(route.routingStatus, route.routingCheckedOn, route.checkedOn) ||
+        !validObservation(route.mailboxStatus, route.mailboxCheckedOn, route.checkedOn)) {
+        throw new Error(`Invalid contact route ${route.id}.`);
+      }
+    }
+    unique(catalog.contacts.map((route) => route.id), "contact route ID");
+    unique(catalog.contacts.map((route) => `${route.founderId}:${route.kind}:${route.sourceUrl}`), "contact route");
+  }
   for (const company of catalog.companies) {
     const evidence = catalog.evidence.filter((item) => item.subject === "company" && item.entityId === company.id);
     if (!evidence.some((item) => item.kind === "product") || !evidence.some((item) => item.kind === "india")) {
@@ -137,6 +175,11 @@ export function readCatalog(input: unknown): Catalog {
     if (!role) throw new Error(`Missing role evidence for ${founder.id}.`);
   }
   return catalog;
+}
+
+function validObservation(status: string, date: string, reviewed: string): boolean {
+  if (status === "unknown" && date === "") return true;
+  return Boolean(reviewed) && isDate(date) && date >= reviewed;
 }
 
 export function canonicalize(value: string, kind: Alias["kind"], catalog: Catalog): string {

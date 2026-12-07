@@ -57,6 +57,12 @@ export function profileAffiliations(value: string): string[] {
   return value.split(/[;\n]+/).map((part) => part.trim()).filter(Boolean);
 }
 
+const schoolGradeSuffix = /(?:^|[\s,|·–—-]+)\(?\s*(?:CGPA|GPA|SGPA|cumulative GPA)\s*[:=]?\s*\d+(?:\.\d+)?(?:\s*(?:\/|out of)\s*\d+(?:\.\d+)?)?\s*\)?$/i;
+
+export function profileSchools(value: string): string[] {
+  return profileAffiliations(value).map((school) => school.replace(schoolGradeSuffix, "").trim()).filter(Boolean);
+}
+
 function topics(input: string, catalog: Catalog): Set<string> {
   const terms = splitProfileValues(input).flatMap((value) => [value, value.replace(/\s+\([^()]+\)$/, "")]);
   return new Set(terms.map((value) => canonicalize(value, "topic", catalog)).filter(Boolean));
@@ -85,7 +91,7 @@ function isVitAffiliation(item: Evidence): boolean {
 }
 
 export function findCampusMatches(matches: Match[], catalog: Catalog, school: string): Match[] {
-  const schools = new Set(profileAffiliations(school).map((value) => canonicalize(value, "school", catalog)));
+  const schools = new Set(profileSchools(school).map((value) => canonicalize(value, "school", catalog)));
   if (!schools.size) schools.add("vit");
 
   return matches.flatMap((match) => {
@@ -111,7 +117,7 @@ export function rankFounders(catalog: Catalog, profile: Profile, today = new Dat
   const sector = topics(profile.sector, catalog);
   const role = topics(profile.role, catalog);
   const affiliations = {
-    school: new Map(profileAffiliations(profile.school).map((value) => [canonicalize(value, "school", catalog), value])),
+    school: new Map(profileSchools(profile.school).map((value) => [canonicalize(value, "school", catalog), value])),
     employer: new Map(profileAffiliations(profile.employer).map((value) => [canonicalize(value, "employer", catalog), value])),
   };
   const millisPerDay = 86_400_000;

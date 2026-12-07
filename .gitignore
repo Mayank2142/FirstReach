@@ -2,6 +2,7 @@ node_modules/
 .pdf-cache/
 public/pdfjs/
 dist/
+dist-reviewer/
 .wrangler/
 .firebase/
 firebase-debug.log*

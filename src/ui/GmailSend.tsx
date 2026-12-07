@@ -27,6 +27,7 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
 }) {
   const [recipient, setRecipient] = useState<"self" | "founder">("self");
   const [founderEmail, setFounderEmail] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   const [sending, setSending] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -35,6 +36,7 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
   const to = recipient === "self" ? sender.email : founderEmail.trim();
   const previous = attempts.find((entry) => entry.draftId === draft.id && entry.revision === draft.revision &&
     entry.to.toLowerCase() === to.toLowerCase());
+  const previousRecipient = recipient === "founder" && to && attempts.some((entry) => entry.to.toLowerCase() === to.toLowerCase());
 
   function load() {
     setLoadFailed(false);
@@ -48,7 +50,7 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!oauth || operation.current || previous) return;
+    if (!oauth || operation.current || previous || (recipient === "founder" && !confirmed)) return;
     const message = validationMessage(draft.subject, draft.body) || (!isMailAddress(to) ? "Enter one valid recipient email address." : "");
     if (message) { setNotice(message); return; }
 
@@ -84,6 +86,7 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
     <label className="field"><span>Send to</span>
       <select value={recipient} disabled={sending} onChange={(event) => {
         setRecipient(event.target.value === "founder" ? "founder" : "self");
+        setConfirmed(false);
         setNotice("");
       }}>
         <option value="self">My inbox</option>
@@ -91,15 +94,20 @@ function GmailForm({ draft, sender, attempts, onAttempt, onBusy }: {
       </select>
     </label>
     {recipient === "self" ? <p className="gmail-address"><strong>To</strong> {sender.email}</p> :
-      <label className="field"><span>Founder email address</span>
+      <><label className="field"><span>Founder email address</span>
         <input type="email" required maxLength={254} value={founderEmail} disabled={sending} onChange={(event) => {
           setFounderEmail(event.target.value);
+          setConfirmed(false);
           setNotice("");
         }} />
-      </label>}
+      </label>
+      <label className="check"><input type="checkbox" checked={confirmed} disabled={sending}
+        onChange={(event) => setConfirmed(event.target.checked)} /> I confirmed this recipient address</label>
+      {previousRecipient && !previous && <p className="notice">This address appears in your outreach history. <Link to="/tracker" className="source">View tracker</Link></p>}
+      </>}
     {loadFailed ? <div><p role="status">Google authorization couldn't load.</p><button className="button secondary" type="button" onClick={load}>Retry Google connection</button></div> :
       <div className="gmail-actions">
-        <button className="button primary" type="submit" disabled={!oauth || sending || Boolean(previous)}>
+        <button className="button primary" type="submit" disabled={!oauth || sending || Boolean(previous) || (recipient === "founder" && !confirmed)}>
           {sending ? "Connecting to Gmail…" : !oauth ? "Loading Gmail…" : recipient === "self" ? "Send to my inbox" : "Send to founder"}
         </button>
         {oauth && !previous && <span>Google may ask for permission to send from your account.</span>}

@@ -122,7 +122,12 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-sp
 .login-panel { max-width: 440px; margin: 20px auto; padding: 30px; }
 .login-panel h1 { font-size: 40px; margin-bottom: 24px; }
 .login-form { display: grid; gap: 15px; }
-.login-google { width: 100%; }
+.login-panel .login-google {
+  width: 100%; gap: 10px; padding-inline: 12px; border-color: #747775;
+  background: #fff; color: #1f1f1f;
+}
+.login-google:hover:not(:disabled) { background: #f2f2f2; }
+.login-google img { flex: none; width: 20px; height: auto; }
 .login-divider { text-align: center; }
 .login-options { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; margin-top: 10px; }
 .login-options .button { padding-inline: 6px; }
@@ -145,6 +150,8 @@ summary { cursor: pointer; color: var(--green); font-size: 14px; font-weight: 65
 .gmail-section h2 { margin: 0; font-size: 20px; }
 .gmail-section p { margin: 0; }
 .gmail-address { overflow-wrap: anywhere; }
+.contact-evidence, .pipeline-section { margin-top: 20px; }
+.posting-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .gmail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .gmail-actions span { color: var(--muted); font-size: 13px; }
 .resume-import { background: #f3f5ee; border: 1px solid #dfe6dc; border-radius: 8px; margin-bottom: 17px; padding: 12px; }

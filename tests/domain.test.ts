@@ -67,6 +67,19 @@ describe("deterministic matches", () => {
     expect(healthcare.reasons.map(({ kind }) => kind)).toEqual(["shared_school", "sector_fit"]);
   });
 
+  it("matches VIT Vellore even when a saved school entry contains a CGPA", () => {
+    const campus = "Vellore Institute of Technology, Vellore";
+    const profile = { ...emptyProfile, school: campus + ", CGPA: 8.91/10" };
+    const ranked = rankFounders(catalog, profile);
+    const campusMatches = findCampusMatches(ranked, catalog, profile.school);
+    expect(campusMatches).toHaveLength(6);
+    expect(campusMatches.every(({ reasons }) => reasons[0].evidence.affiliationId === "vit-vellore")).toBe(true);
+    expect(ranked.filter(({ reasons }) => reasons.some(({ kind }) => kind === "shared_school"))).toHaveLength(6);
+    expect(createDraft(ranked[0], profile, catalog.catalogVersion).candidateFact)
+      .toEqual({ label: "Your education", value: campus });
+    expect(parseWorkspace(JSON.stringify({ schemaVersion: 1, profile })).profile?.school).toBe(campus);
+  });
+
   it("matches new schools and industries without conflating BIT and BITS campuses", () => {
     const all = rankFounders(catalog, emptyProfile);
     expect(findCampusMatches(all, catalog, "Birla Institute of Technology, Mesra").map(({ founder }) => founder.id))

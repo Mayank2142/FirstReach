@@ -1,0 +1,63 @@
+{
+  "kind": "domain-routing-only",
+  "domains": 11,
+  "observedAt": "2026-12-07T05:44:00.102Z",
+  "elapsedMs": 4017,
+  "results": [
+    {
+      "domain": "thinkerbelllabs.com",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "signoz.io",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "appsmith.com",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "tooljet.com",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "frappe.io",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "postman.com",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "browserstack.com",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "razorpay.com",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "pixxel.space",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "sarvam.ai",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    },
+    {
+      "domain": "juspay.io",
+      "routing": "unknown",
+      "code": "ETIMEOUT"
+    }
+  ]
+}

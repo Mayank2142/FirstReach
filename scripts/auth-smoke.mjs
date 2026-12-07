@@ -112,12 +112,17 @@ try {
   const founderEmail = gmail.getByLabel("Founder email address");
   await founderEmail.fill("founder@example.test");
   const founderButton = gmail.getByRole("button", { name: "Send to founder" });
+  const recipientConfirmation = gmail.getByRole("checkbox", { name: "I confirmed this recipient address" });
+  assert.equal(await founderButton.isDisabled(), true);
+  await recipientConfirmation.check();
   await founderButton.click();
   await gmail.getByText("Sent through Gmail to founder@example.test.", { exact: false }).waitFor();
   assert.equal(await founderButton.isDisabled(), true);
   assert.ok(sent[1].includes(`From: ${email}\r\nTo: founder@example.test\r\n`));
 
   await founderEmail.fill("second-founder@example.test");
+  assert.equal(await recipientConfirmation.isChecked(), false);
+  await recipientConfirmation.check();
   sendStatus = 503;
   await founderButton.click();
   await gmail.getByText("Gmail may have sent this email.", { exact: false }).waitFor();

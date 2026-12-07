@@ -1,0 +1,13 @@
+id,founderId,companyId,kind,sourceUrl,checkedOn,routingStatus,routingCheckedOn,mailboxStatus,mailboxCheckedOn,published
+p01,sanskriti-dawle,thinkerbell,company_inbox,https://www.thinkerbelllabs.com/contact,2026-12-07,unknown,,unknown,,yes
+p02,pranay-prateek,signoz,named_work_route,https://signoz.io/about-us/,2026-12-07,unknown,,unknown,,yes
+p03,ankit-nayan,signoz,ambiguous,https://signoz.io/about-us/,2026-12-07,unknown,,unknown,,yes
+p04,abhishek-nayak,appsmith,not_found,https://www.appsmith.com/team,2026-12-07,unknown,,unknown,,yes
+p05,navaneeth-kalathil,tooljet,company_inbox,https://tooljet.com/about,2026-12-07,unknown,,unknown,,yes
+p06,rushabh-mehta,frappe,company_inbox,https://frappe.io/contact,2026-12-07,unknown,,unknown,,yes
+p07,abhinav-asthana,postman,company_inbox,https://www.postman.com/company/contact-us/,2026-12-07,unknown,,unknown,,yes
+p08,ritesh-arora,browserstack,official_contact_page,https://www.browserstack.com/contact,2026-12-07,unknown,,unknown,,yes
+p09,harshil-mathur,razorpay,official_contact_page,https://razorpay.com/support/,2026-12-07,unknown,,unknown,,yes
+p10,awais-ahmed,pixxel,company_inbox,https://www.pixxel.space/contact,2026-12-07,unknown,,unknown,,yes
+p11,pratyush-kumar,sarvam,official_contact_page,https://www.sarvam.ai/contact-us,2026-12-07,unknown,,unknown,,yes
+p12,vimal-kumar,juspay,not_found,https://juspay.io/about,2026-12-07,unknown,,unknown,,yes

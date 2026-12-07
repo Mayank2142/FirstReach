@@ -2,6 +2,22 @@
 
 FirstReach helps students find founders at startups with ties to India. Open a profile to see why it matched, write an introduction, and save a test draft.
 
+## Reviewer demo
+
+From a clean clone with Node.js installed:
+
+```powershell
+npm ci
+npm run build:reviewer
+npm run preview:reviewer
+```
+
+Open the [reviewer demo](http://127.0.0.1:4174). It starts with a synthetic project match. Open the first founder, check the contact source, edit a draft, save it, and simulate a reply. Choose **Try campus sample** for the campus workflow. Background includes a downloadable sample résumé. **Reset demo** clears reviewer activity in that browser.
+
+The reviewer build uses synthetic recipients and local test capture. It requires zero Firebase, Google, Cloudflare or mail credentials. The signed-in build uses the account workflow below. Run `npm run test:reviewer` against a reviewer build to verify the demo.
+
+For job-based outreach, open **Matches → Find for a role**, save a posting, and review how its requirements map to your background. Saved founders, draft history, and follow-up dates appear in **Tracker**. The batch action prepares editable introduction drafts for individual review.
+
 ## Run the included build
 
 Open PowerShell in the project folder and run the following with Node.js installed. This preview uses the existing production build and requires no package installation.

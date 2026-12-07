@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createUserWithEmailAndPassword, GoogleAuthProvider, sendPasswordResetEmail,
   signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import googleMark from "../assets/google-g.png";
 import { authErrorMessage, firebaseAuth } from "../services/auth";
 
 type Mode = "signin" | "signup" | "reset";
@@ -68,7 +69,8 @@ export function Login() {
     <h1 id="login-heading">{labels[mode]}</h1>
     {firebaseAuth ? <>
       {mode !== "reset" && <>
-        <button className="button secondary login-google" type="button" disabled={busy} onClick={continueWithGoogle}>
+        <button className="button login-google" type="button" disabled={busy} onClick={continueWithGoogle}>
+          <img src={googleMark} alt="" width={200} height={204} />
           Continue with Google
         </button>
         <p className="login-divider">or use email</p>

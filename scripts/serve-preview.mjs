@@ -4,14 +4,14 @@ import { extname, isAbsolute, relative, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const dist = fileURLToPath(new URL("../dist/", import.meta.url));
-const indexPath = resolve(dist, "index.html");
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".pdf": "application/pdf",
+  ".png": "image/png",
   ".wasm": "application/wasm",
 };
 
@@ -20,8 +20,9 @@ function send(response, status, type, body) {
   response.end(body);
 }
 
-export async function startPreview(port = 4173, apiHandler) {
-  const index = await readFile(indexPath);
+export async function startPreview(port = 4173, apiHandler, { reviewer = false } = {}) {
+  const dist = fileURLToPath(new URL(reviewer ? "../dist-reviewer/" : "../dist/", import.meta.url));
+  const index = await readFile(resolve(dist, "index.html"));
   const server = createServer(async (request, response) => {
     const method = request.method;
     let pathname;
@@ -31,7 +32,7 @@ export async function startPreview(port = 4173, apiHandler) {
       send(response, 400, "text/plain", "Invalid request path.");
       return;
     }
-    if (apiHandler && pathname.startsWith("/api/")) {
+    if (!reviewer && apiHandler && pathname.startsWith("/api/")) {
       const port = request.socket.localPort;
       const host = request.headers.host;
       if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) {
@@ -50,6 +51,10 @@ export async function startPreview(port = 4173, apiHandler) {
       } catch {
         send(response, 500, types[".json"], '{"code":"local_api_failed"}');
       }
+      return;
+    }
+    if (reviewer && pathname.startsWith("/api/") && pathname !== "/api/capabilities") {
+      send(response, 404, types[".json"], '{"code":"integration_unavailable"}');
       return;
     }
     if (method !== "GET" && method !== "HEAD") {
@@ -95,9 +100,10 @@ export async function startPreview(port = 4173, apiHandler) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
-    const port = Number(process.env.PROOFR_PREVIEW_PORT || 4173);
-    const server = await startPreview(port);
-    console.log(`Open FirstReach at http://127.0.0.1:${server.address().port}`);
+    const reviewer = process.argv.includes("--reviewer");
+    const port = Number(process.env.PROOFR_PREVIEW_PORT || (reviewer ? 4174 : 4173));
+    const server = await startPreview(port, undefined, { reviewer });
+    console.log(`Open FirstReach${reviewer ? " reviewer demo" : ""} at http://127.0.0.1:${server.address().port}`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : "Preview could not start.");
     process.exitCode = 1;
