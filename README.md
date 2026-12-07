@@ -6,7 +6,7 @@ FirstReach helps students and early-career engineers find founders, recruiters, 
 
 **108 companies · 208 professional profiles · 600 evidence records**
 
-[Run the demo](#reviewer-demo) · [Watch the walkthrough](docs/FirstReach_Reviewer_Demo.webm) · [Screenshots](#screenshots) · [Architecture](#system-architecture) · [Tech stack](#tech-stack) · [File structure](#file-structure)
+[Live app](https://first-reach-iota.vercel.app/) · [Live reviewer demo](https://first-reach-iota.vercel.app/demo/) · [Run locally](#reviewer-demo) · [Watch the walkthrough](docs/FirstReach_Reviewer_Demo.webm) · [Screenshots](#screenshots) · [Architecture](#system-architecture) · [Tech stack](#tech-stack) · [File structure](#file-structure)
 
 [![FirstReach profile with role, company, and source evidence](docs/screenshots/02-profile.png)](docs/screenshots/02-profile.png)
 
@@ -50,6 +50,12 @@ A student with a log-analysis project can match with SigNoz through its document
 - **From job posting to outreach.** Save a posting, mark its status, compare requirements with your profile, shortlist relevant people, and track the next action.
 - **Account-free assessment.** The reviewer can import a sample résumé, inspect a match, edit a draft, and check the tracker from a fresh checkout. The assignment flow uses test recipients.
 - **Optional Apollo lookup.** Check one reviewed profile for a LinkedIn link, reported role and location, and a company-domain work email when available. The curated catalog remains the source for ranking.
+
+## Production settings
+
+The Vercel deployment serves the Firebase workspace at the root and the public reviewer demo at `/demo/`. Save the Firebase web settings and optional Gmail OAuth client ID as Production environment variables. Add the stable hostname to Firebase Authentication’s authorized domains and the HTTPS origin to the Gmail OAuth client.
+
+To enable the private lookup features on Vercel, set `FIRSTREACH_OWNER_UID` to the owner’s Firebase user ID, and set `APOLLO_API_KEY` or `FOUNDER_CONTACTS_JSON` as server-only Production secrets. Keep the Apollo key and private contact file outside Git and the browser build.
 
 ## Signed-in workspace and Apollo
 

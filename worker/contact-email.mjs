@@ -36,7 +36,7 @@ export async function authenticateFirebase(request, { apiKey, emulatorOrigin }) 
   }
 }
 
-export async function handleContactEmail(request, { apiKey, emulatorOrigin, readContacts, readCatalog }) {
+export async function handleContactEmail(request, { apiKey, emulatorOrigin, readContacts, readCatalog, ownerUid }) {
   const url = new URL(request.url);
   const id = url.pathname.slice(contactEmailPath.length);
   if (!url.pathname.startsWith(contactEmailPath) || !/^[\w-]{1,100}$/.test(id)) return json(404, {});
@@ -45,6 +45,7 @@ export async function handleContactEmail(request, { apiKey, emulatorOrigin, read
   if (origin && origin !== url.origin) return json(403, {});
   const auth = await authenticateFirebase(request, { apiKey, emulatorOrigin });
   if (auth.status !== 200) return json(auth.status, {});
+  if (ownerUid && auth.uid !== ownerUid) return json(403, {});
   if (!readContacts) return json(503, {});
   try {
     const catalog = await readCatalog();

@@ -10,7 +10,22 @@ const request = (token?: string) => new Request(origin + apolloProfilePath + "pr
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("local Apollo enrichment", () => {
+describe("Apollo enrichment", () => {
+  it("blocks hosted requests when ownership is unconfigured or the caller is not the owner", async () => {
+    const auth = vi.fn(async () => Response.json({ users: [{ localId: "other-user" }] }));
+    const provider = vi.fn<typeof fetch>();
+    vi.stubGlobal("fetch", auth);
+    const env = { VERCEL: "1", APOLLO_API_KEY: providerKey, VITE_FIREBASE_API_KEY: "test" };
+
+    const unavailable = localApolloProfile(env, catalog, provider);
+    expect((await unavailable(request("identity-token"))).status).toBe(503);
+    expect(auth).not.toHaveBeenCalled();
+
+    const ownerOnly = localApolloProfile({ ...env, FIRSTREACH_OWNER_UID: "owner" }, catalog, provider);
+    expect((await ownerOnly(request("identity-token"))).status).toBe(403);
+    expect(provider).not.toHaveBeenCalled();
+  });
+
   it("requires sign-in and returns only work details for the reviewed identity", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ users: [{ localId: "demo-user" }] })));
     const provider = vi.fn<typeof fetch>().mockImplementation(async () => Response.json({

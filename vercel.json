@@ -12,5 +12,13 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/apollo/profile/*.mjs": {
+      "includeFiles": "public/catalog/v1.json"
+    },
+    "api/contact-email/*.mjs": {
+      "includeFiles": "public/catalog/v1.json"
+    }
+  }
 }

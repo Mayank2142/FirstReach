@@ -40,6 +40,8 @@ function linkedinProfile(value) {
 export function localApolloProfile(env, catalogUrl, fetchImpl = fetch) {
   const inFlight = new Map();
   const apolloKey = env.APOLLO_API_KEY?.trim();
+  const ownerUid = env.FIRSTREACH_OWNER_UID?.trim();
+  const hosted = env.VERCEL === "1";
   const emulatorOrigin = env.VITE_FIREBASE_AUTH_EMULATOR_URL;
   const apiKey = emulatorOrigin ? "demo-firstreach" : env.VITE_FIREBASE_API_KEY;
 
@@ -92,9 +94,14 @@ export function localApolloProfile(env, catalogUrl, fetchImpl = fetch) {
     if (!url.pathname.startsWith(apolloProfilePath) || !/^[\w-]{1,100}$/.test(id)) return response(404, {});
     if (request.method !== "POST") return response(405, {});
     if (request.headers.get("Origin") !== url.origin) return response(403, {});
-    if (!apolloKey) return response(503, { message: "Set APOLLO_API_KEY in .env.local and restart FirstReach to enable Apollo." });
+    if (!apolloKey || (hosted && !ownerUid)) {
+      const message = hosted ? "Apollo lookup is unavailable on this deployment."
+        : "Set APOLLO_API_KEY in .env.local and restart FirstReach to enable Apollo.";
+      return response(503, { message });
+    }
     const auth = await authenticateFirebase(request, { apiKey, emulatorOrigin });
     if (auth.status !== 200) return response(auth.status, { message: "Sign in again to look up this profile." });
+    if (hosted && auth.uid !== ownerUid) return response(403, { message: "Hosted Apollo lookup is available to the workspace owner." });
 
     try {
       const catalog = JSON.parse(await readFile(catalogUrl, "utf8"));
