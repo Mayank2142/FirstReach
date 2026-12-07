@@ -57,6 +57,7 @@ export function Hero({ navigate, signedIn }: { navigate: (path: string) => void;
         </button>
         <p className="text-white text-sm leading-relaxed px-4">Discover founders, recruiters, and engineers at companies with ties to India. Find common ground through your projects, interests, or campus.</p>
         <button onClick={() => setManifesto(!manifesto)} aria-expanded={manifesto} className="liquid-glass rounded-full px-8 py-3 text-sm font-medium hover:bg-white/5 transition-colors">Our belief</button>
+        {import.meta.env.MODE === "hosted" && <a href="/demo/" className="liquid-glass inline-block rounded-full px-8 py-3 text-sm font-medium hover:bg-white/5">Try the demo</a>}
         {manifesto && <p className="liquid-glass rounded-2xl p-5 text-sm leading-relaxed">Opportunity starts with a thoughtful introduction. FirstReach helps you understand the person behind a startup, find common ground, and write a message in your own voice.</p>}
       </div>
     </main>
