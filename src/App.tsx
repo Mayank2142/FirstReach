@@ -13,6 +13,7 @@ import { Opportunities, OpportunityDetail, OutreachPipeline } from "./pages/Pipe
 import { getApolloProfile, getOwnerTestConfigured, getReviewedEmail } from "./services/api";
 import { authErrorMessage, firebaseAuth } from "./services/auth";
 import { accountWorkspaceKey, loadWorkspace, newWorkspace, reviewerWorkspaceKey, saveWorkspace } from "./storage/workspace";
+import { WorkspaceSync } from "./ui/WorkspaceSync";
 import { usableContact } from "./ui/ContactEvidence";
 import { EmptyState, Link, Navigation, workspaceHref, workspacePath } from "./ui/navigation";
 
@@ -169,8 +170,14 @@ function WorkspaceApp({ mode, route, navigate }: {
   let page: ReactNode;
 
   if (route === "/background") page = <Background profile={workspace.profile} catalog={catalog} onConfirm={confirm} reviewer={!account} />;
-  else if (route === "/tracker") page = <Tracker captures={workspace.captures} attempts={workspace.ownerAttempts}
+  else if (route === "/tracker") page = <>
+    {account && firebaseAuth && <WorkspaceSync app={firebaseAuth.app} uid={account.uid} workspace={workspace} onRestore={setWorkspace} />}
+    <Tracker captures={workspace.captures} attempts={workspace.ownerAttempts}
     gmailAttempts={workspace.gmailAttempts} matches={matches}
+    onGmailReply={account ? (attempt) => setWorkspace(state => ({ ...state,
+      outreach: recordOutreach(state.outreach, attempt.founderId,
+        state.drafts.find(draft => draft.id === attempt.draftId)?.opportunityId, "replied"),
+    })) : undefined}
     pipeline={workspace.outreach.length > 0 && <OutreachPipeline records={workspace.outreach} opportunities={workspace.opportunities} drafts={workspace.drafts}
       matches={matches} reviewer={!account} onChange={(id, changes) => setWorkspace((state) => ({
         ...state, outreach: state.outreach.map((item) => item.id === id ? { ...item, ...changes } : item),
@@ -184,7 +191,8 @@ function WorkspaceApp({ mode, route, navigate }: {
     })}
     onNote={(id, note) => setWorkspace((state) => ({ ...state, captures: state.captures.map((item) => item.id === id ? { ...item, note } : item) }))}
     onReceipt={(id) => setWorkspace((state) => ({ ...state, ownerAttempts: state.ownerAttempts.map((item) =>
-      item.id === id ? { ...item, state: "received_confirmed" } : item) }))} />;
+      item.id === id ? { ...item, state: "received_confirmed" } : item) }))} />
+    </>;
   else if (draft) page = <DraftPage key={draft.id} draft={draft} match={draftMatch}
     evidence={catalog?.catalogVersion === draft.catalogVersion ? draftMatch?.evidence.find((item) => item.id === draft.evidenceId) : undefined}
     ownerTestConfigured={ownerTestConfigured}
@@ -228,7 +236,7 @@ function WorkspaceApp({ mode, route, navigate }: {
     return prepared.length;
   }} />;
   else if (route === "/matches/campus") page = <CampusMatches matches={campusMatches} school={school} />;
-  else if (route === "/opportunities" && catalog) page = <Opportunities catalog={catalog} items={workspace.opportunities} onSave={(item) => {
+  else if (route === "/opportunities" && catalog) page = <Opportunities catalog={catalog} reviewer={reviewer} items={workspace.opportunities} onSave={(item) => {
     setWorkspace((state) => state.opportunities.some((existing) => existing.id === item.id)
       ? state : { ...state, opportunities: [item, ...state.opportunities] });
     navigate("/opportunities/" + item.id);

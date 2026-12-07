@@ -145,6 +145,13 @@ try {
   await followup.getByRole("button", { name: "Draft an email", exact: true }).click();
   assert.match(await followup.getByLabel("Message").inputValue(), /^Hi Sumit,/);
 
+  await followup.goto(base + "/opportunities");
+  await followup.getByRole("button", { name: "Browse company listings" }).click();
+  await followup.getByText("Reviewed snapshot", { exact: false }).waitFor();
+  await followup.getByRole("listitem").filter({ hasText: "Software Engineer I, Frontend" })
+    .getByRole("button", { name: "Save role", exact: true }).click();
+  await followup.getByRole("heading", { name: "Software Engineer I, Frontend", exact: true }).waitFor();
+
   const blocked = await browser.newPage();
   await blocked.addInitScript(() => { Object.defineProperty(window, "localStorage", { get: () => { throw new Error("Blocked"); } }); });
   await blocked.goto(base);

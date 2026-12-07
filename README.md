@@ -4,7 +4,7 @@
 
 FirstReach helps students and early-career engineers find founders, recruiters, and engineering teams at India-linked startups. Upload a résumé or use the sample profile, see the evidence behind each match, then draft and track an introduction.
 
-**108 companies · 208 professional profiles · 600 evidence records**
+**150 companies · 258 professional profiles · 734 evidence records**
 
 [Live app](https://first-reach-iota.vercel.app/) · [Live reviewer demo](https://first-reach-iota.vercel.app/demo/) · [Run locally](#reviewer-demo) · [Watch the walkthrough](docs/FirstReach_Reviewer_Demo.webm) · [Screenshots](#screenshots) · [Architecture](#system-architecture) · [Tech stack](#tech-stack) · [File structure](#file-structure)
 
@@ -45,7 +45,7 @@ Open [FirstReach reviewer demo](http://127.0.0.1:4174).
 
 A student with a log-analysis project can match with SigNoz through its documented log-management product. FirstReach carries that source and the student’s confirmed project detail into the draft, where the student can review both before saving it. [SigNoz log management](https://signoz.io/docs/logs-management/overview/)
 
-- **India-focused company catalog.** Explore 183 founders and co-founders alongside 25 recruiters, engineers, managers, and other professionals.
+- **India-focused company catalog.** Explore 233 founders and co-founders alongside 25 recruiters, engineers, managers, and other professionals.
 - **Evidence beside the recommendation.** Campus, employer, projects, skills, and sector signals help rank contacts. Each draft starts from a candidate-confirmed detail and a cited company or professional fact.
 - **From job posting to outreach.** Save a posting, mark its status, compare requirements with your profile, shortlist relevant people, and track the next action.
 - **Account-free assessment.** The reviewer can import a sample résumé, inspect a match, edit a draft, and check the tracker from a fresh checkout. The assignment flow uses test recipients.
@@ -130,6 +130,16 @@ flowchart TD
 | [`tests/`](tests/) | Automated application and API tests |
 | [`docs/`](docs/) | Screenshots, the walkthrough, and methodology |
 
+## Jobs and follow-up
+
+In **Find for a role**, choose **Browse company listings** to see India-based roles from participating Ashby job boards. A dated snapshot is available in the reviewer demo and when the feed is unavailable. Check each original posting before applying.
+
+In the signed-in tracker, **Open in Google Calendar** opens a calendar event for review. **Check Gmail for reply** requests permission to check the metadata of one Gmail thread and records a reply from the matching recipient. **Verify inbox receipt** checks the inbox label for a self-test.
+
+The tracker also offers an opt-in Firestore backup and restore. Deploy the included owner-only [Firestore rules](firestore.rules) before enabling it in production. Restoring can replace the workspace in the current browser, so FirstReach asks for confirmation. Firebase users must explicitly save or restore their backups.
+
+The [pilot routing endpoint](https://first-reach-iota.vercel.app/api/contact-routing) checks public MX records for the eleven pilot domains. MX records show domain routing. The research file records mailbox observations separately.
+
 ## Verify the project
 
 ~~~powershell
@@ -144,3 +154,7 @@ npm run test:smtp
 The résumé parser reads text-based PDFs. Pasting résumé text or entering details manually works for scanned documents. Profiles, drafts, and tracker data are stored in the current browser. Reviewed contact coverage is incomplete, and mail routing alone cannot establish whether a specific mailbox works.
 
 [Public methodology Google Doc](https://docs.google.com/document/d/1dVoV0h9zbPSzIbPdp86KHB2RnUJxmXzbOFgrZqUX5X0/edit?usp=sharing) · [Methodology in the repository](docs/Proofr_Methodology.md) · [Redacted email research and cost model](data/research/README.md)
+
+## License
+
+FirstReach source code is available under the [MIT License](LICENSE).

@@ -10,8 +10,8 @@ const campusFounder = "sanskriti-dawle";
 
 describe("reviewed catalog", () => {
   it("ships reviewed profiles with role groups and keeps existing founder roles", () => {
-    expect(catalog.companies).toHaveLength(108);
-    expect(catalog.founders).toHaveLength(208);
+    expect(catalog.companies).toHaveLength(150);
+    expect(catalog.founders).toHaveLength(258);
     expect(catalog.founders.filter((person) => profileRole(person) === "talent_acquisition")).toHaveLength(3);
     expect(profileRole(catalog.founders.find((person) => person.id === campusFounder)!)).toBe("co_founder");
     expect(() => readCatalog({ ...catalog, companies: catalog.companies.slice(1) })).toThrow("Unknown company");

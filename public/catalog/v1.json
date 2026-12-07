@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "a6a4fca8e925fbdd",
+  "catalogVersion": "6036e474d12b86f2",
   "companies": [
     {
       "id": "thinkerbell",
@@ -756,6 +756,300 @@
       "domain": "renaura.com",
       "url": "https://renaura.com/",
       "sector": "Haircare and formulation"
+    },
+    {
+      "id": "zepto",
+      "name": "Zepto",
+      "domain": "zeptonow.com",
+      "url": "https://www.zeptonow.com/",
+      "sector": "Commerce"
+    },
+    {
+      "id": "adalat-ai",
+      "name": "Adalat AI",
+      "domain": "adalat.ai",
+      "url": "https://adalat.ai/",
+      "sector": "Legal technology"
+    },
+    {
+      "id": "kailash-labs",
+      "name": "Kailash Labs",
+      "domain": "kailashlabs.com",
+      "url": "https://www.kailashlabs.com/",
+      "sector": "Computer vision"
+    },
+    {
+      "id": "result",
+      "name": "Result",
+      "domain": "result.dev",
+      "url": "https://result.dev/",
+      "sector": "Commerce infrastructure"
+    },
+    {
+      "id": "cardboard",
+      "name": "Cardboard",
+      "domain": "cardboard.ai",
+      "url": "https://cardboard.ai/",
+      "sector": "Media tools"
+    },
+    {
+      "id": "ramain",
+      "name": "RamAIn",
+      "domain": "ramain.ai",
+      "url": "https://ramain.ai/",
+      "sector": "Enterprise software"
+    },
+    {
+      "id": "efficient-computation-inc",
+      "name": "Efficient Computation Inc.",
+      "domain": "ecomp.so",
+      "url": "https://ecomp.so/",
+      "sector": "AI infrastructure"
+    },
+    {
+      "id": "redapto",
+      "name": "Redapto",
+      "domain": "redapto.com",
+      "url": "https://www.redapto.com/",
+      "sector": "Operations software"
+    },
+    {
+      "id": "optifye-ai",
+      "name": "Optifye.ai",
+      "domain": "optifye.ai",
+      "url": "https://www.optifye.ai/",
+      "sector": "Manufacturing technology"
+    },
+    {
+      "id": "paasa",
+      "name": "Paasa",
+      "domain": "paasa.com",
+      "url": "https://paasa.com/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "rowboat-labs",
+      "name": "Rowboat Labs",
+      "domain": "rowboatlabs.com",
+      "url": "https://www.rowboatlabs.com/",
+      "sector": "Developer tools"
+    },
+    {
+      "id": "surebright",
+      "name": "SureBright",
+      "domain": "surebright.com",
+      "url": "https://surebright.com/",
+      "sector": "Insurance technology"
+    },
+    {
+      "id": "xpay",
+      "name": "xPay",
+      "domain": "xpaycheckout.com",
+      "url": "https://www.xpaycheckout.com/",
+      "sector": "Payments"
+    },
+    {
+      "id": "yenmo",
+      "name": "Yenmo",
+      "domain": "yenmo.in",
+      "url": "https://yenmo.in/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "infinity",
+      "name": "Infinity",
+      "domain": "infinityapp.in",
+      "url": "https://www.infinityapp.in/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "heysol",
+      "name": "CORE",
+      "domain": "getcore.me",
+      "url": "https://getcore.me/",
+      "sector": "Productivity software"
+    },
+    {
+      "id": "superapi",
+      "name": "SuperAPI",
+      "domain": "trysuperapi.com",
+      "url": "https://trysuperapi.com/",
+      "sector": "Developer tools"
+    },
+    {
+      "id": "shortloop",
+      "name": "ShortLoop",
+      "domain": "shortloop.dev",
+      "url": "https://shortloop.dev/",
+      "sector": "Automotive technology"
+    },
+    {
+      "id": "superkalam",
+      "name": "SuperKalam",
+      "domain": "superkalam.com",
+      "url": "https://superkalam.com/",
+      "sector": "Education technology"
+    },
+    {
+      "id": "retape",
+      "name": "Retape",
+      "domain": "retape.ai",
+      "url": "https://www.retape.ai/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "gullak-money",
+      "name": "Gullak Money",
+      "domain": "gullak.money",
+      "url": "https://gullak.money/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "craze",
+      "name": "Craze",
+      "domain": "craze.ai",
+      "url": "https://www.craze.ai/",
+      "sector": "Media tools"
+    },
+    {
+      "id": "primevault",
+      "name": "PrimeVault",
+      "domain": "primevault.com",
+      "url": "https://www.primevault.com/",
+      "sector": "Financial infrastructure"
+    },
+    {
+      "id": "algotest",
+      "name": "AlgoTest",
+      "domain": "algotest.in",
+      "url": "https://algotest.in/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "slidely-ai",
+      "name": "Slidely AI",
+      "domain": "slidely.ai",
+      "url": "https://slidely.ai/",
+      "sector": "Productivity software"
+    },
+    {
+      "id": "flatx",
+      "name": "FlatX",
+      "domain": "flatx.co",
+      "url": "https://www.flatx.co/",
+      "sector": "Property technology"
+    },
+    {
+      "id": "raven",
+      "name": "Raven",
+      "domain": "startraven.com",
+      "url": "https://startraven.com/",
+      "sector": "Manufacturing technology"
+    },
+    {
+      "id": "maya-labs",
+      "name": "Maya Labs",
+      "domain": "mayalabs.io",
+      "url": "https://mayalabs.io/",
+      "sector": "Industrial software"
+    },
+    {
+      "id": "landeed",
+      "name": "Landeed",
+      "domain": "landeed.com",
+      "url": "https://www.landeed.com/",
+      "sector": "Property technology"
+    },
+    {
+      "id": "100x",
+      "name": "100x",
+      "domain": "100x.bot",
+      "url": "https://100x.bot/",
+      "sector": "Developer tools"
+    },
+    {
+      "id": "cone",
+      "name": "Cone",
+      "domain": "getcone.io",
+      "url": "https://www.getcone.io/",
+      "sector": "Business software"
+    },
+    {
+      "id": "firstwork",
+      "name": "FirstWork",
+      "domain": "firstwork.com",
+      "url": "https://firstwork.com/",
+      "sector": "Workforce technology"
+    },
+    {
+      "id": "aiprise",
+      "name": "AiPrise",
+      "domain": "aiprise.com",
+      "url": "https://aiprise.com/",
+      "sector": "Compliance software"
+    },
+    {
+      "id": "warpbuild",
+      "name": "WarpBuild",
+      "domain": "warpbuild.com",
+      "url": "https://www.warpbuild.com/",
+      "sector": "Developer infrastructure"
+    },
+    {
+      "id": "fampay",
+      "name": "FamPay",
+      "domain": "fampay.in",
+      "url": "https://fampay.in/",
+      "sector": "Payments"
+    },
+    {
+      "id": "bimaplan",
+      "name": "Bimaplan",
+      "domain": "bimaplan.co",
+      "url": "https://www.bimaplan.co/",
+      "sector": "Insurance technology"
+    },
+    {
+      "id": "decentro",
+      "name": "Decentro",
+      "domain": "decentro.tech",
+      "url": "https://decentro.tech/",
+      "sector": "Banking infrastructure"
+    },
+    {
+      "id": "khatabook",
+      "name": "Khatabook",
+      "domain": "khatabook.com",
+      "url": "https://khatabook.com/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "salt",
+      "name": "SALT",
+      "domain": "salt.pe",
+      "url": "https://salt.pe/",
+      "sector": "Payments"
+    },
+    {
+      "id": "gromo",
+      "name": "GroMo",
+      "domain": "gromo.in",
+      "url": "https://www.gromo.in/",
+      "sector": "Financial technology"
+    },
+    {
+      "id": "cashfree-payments",
+      "name": "Cashfree Payments",
+      "domain": "cashfree.com",
+      "url": "https://www.cashfree.com/",
+      "sector": "Payments"
+    },
+    {
+      "id": "cleartax",
+      "name": "Clear",
+      "domain": "clear.in",
+      "url": "https://clear.in/",
+      "sector": "Financial technology"
     }
   ],
   "founders": [
@@ -1856,6 +2150,306 @@
       "companyId": "renaura-wellness",
       "name": "Nishant Gupta",
       "title": "Co-founder"
+    },
+    {
+      "id": "efficient-computation-inc-samrath-chadha",
+      "companyId": "efficient-computation-inc",
+      "name": "Samrath Chadha",
+      "title": "Founder"
+    },
+    {
+      "id": "optifye-ai-kushal-mohta",
+      "companyId": "optifye-ai",
+      "name": "Kushal Mohta",
+      "title": "Founder"
+    },
+    {
+      "id": "paasa-sparsh-sharma",
+      "companyId": "paasa",
+      "name": "Sparsh Sharma",
+      "title": "Founder"
+    },
+    {
+      "id": "rowboat-labs-ramnique-singh",
+      "companyId": "rowboat-labs",
+      "name": "Ramnique Singh",
+      "title": "Founder"
+    },
+    {
+      "id": "surebright-sanket-munjal",
+      "companyId": "surebright",
+      "name": "Sanket Munjal",
+      "title": "Founder"
+    },
+    {
+      "id": "xpay-rakshit-bansal",
+      "companyId": "xpay",
+      "name": "Rakshit Bansal",
+      "title": "Founder"
+    },
+    {
+      "id": "yenmo-ashutosh-purohit",
+      "companyId": "yenmo",
+      "name": "Ashutosh Purohit",
+      "title": "Founder"
+    },
+    {
+      "id": "yenmo-aryan-agarwal",
+      "companyId": "yenmo",
+      "name": "Aryan Agarwal",
+      "title": "Founder"
+    },
+    {
+      "id": "heysol-manik-aggarwal",
+      "companyId": "heysol",
+      "name": "Manik Aggarwal",
+      "title": "Founder"
+    },
+    {
+      "id": "heysol-manoj-koncha",
+      "companyId": "heysol",
+      "name": "Manoj Koncha",
+      "title": "Founder"
+    },
+    {
+      "id": "shortloop-vishnu-vinjam",
+      "companyId": "shortloop",
+      "name": "Vishnu Vinjam",
+      "title": "Founder"
+    },
+    {
+      "id": "shortloop-sumit-mulchandani",
+      "companyId": "shortloop",
+      "name": "Sumit Mulchandani",
+      "title": "Founder"
+    },
+    {
+      "id": "shortloop-deepak-thakur",
+      "companyId": "shortloop",
+      "name": "Deepak Thakur",
+      "title": "Founder"
+    },
+    {
+      "id": "superkalam-vimal-singh-rathore",
+      "companyId": "superkalam",
+      "name": "Vimal Singh Rathore",
+      "title": "Founder"
+    },
+    {
+      "id": "retape-sahil-singla",
+      "companyId": "retape",
+      "name": "Sahil Singla",
+      "title": "Founder"
+    },
+    {
+      "id": "retape-ankit-goyal",
+      "companyId": "retape",
+      "name": "Ankit Goyal",
+      "title": "Founder"
+    },
+    {
+      "id": "retape-shubham-rana",
+      "companyId": "retape",
+      "name": "Shubham Rana",
+      "title": "Founder"
+    },
+    {
+      "id": "gullak-money-naimisha-rao",
+      "companyId": "gullak-money",
+      "name": "Naimisha Rao",
+      "title": "Founder"
+    },
+    {
+      "id": "gullak-money-dilip-jain",
+      "companyId": "gullak-money",
+      "name": "Dilip Jain",
+      "title": "Founder"
+    },
+    {
+      "id": "gullak-money-manthan-shah",
+      "companyId": "gullak-money",
+      "name": "Manthan Shah",
+      "title": "Founder"
+    },
+    {
+      "id": "craze-kabir-nagral",
+      "companyId": "craze",
+      "name": "Kabir Nagral",
+      "title": "Founder"
+    },
+    {
+      "id": "craze-deepit-patil",
+      "companyId": "craze",
+      "name": "Deepit Patil",
+      "title": "Founder"
+    },
+    {
+      "id": "primevault-prashant-upadhyay",
+      "companyId": "primevault",
+      "name": "Prashant Upadhyay",
+      "title": "Founder"
+    },
+    {
+      "id": "primevault-vivek-kumar",
+      "companyId": "primevault",
+      "name": "Vivek Kumar",
+      "title": "Founder"
+    },
+    {
+      "id": "algotest-raghav-malik",
+      "companyId": "algotest",
+      "name": "Raghav Malik",
+      "title": "Founder"
+    },
+    {
+      "id": "slidely-ai-apoorve-singhal",
+      "companyId": "slidely-ai",
+      "name": "Apoorve Singhal",
+      "title": "Founder"
+    },
+    {
+      "id": "slidely-ai-nikhil-shah",
+      "companyId": "slidely-ai",
+      "name": "Nikhil Shah",
+      "title": "Founder"
+    },
+    {
+      "id": "flatx-vedant-kumar",
+      "companyId": "flatx",
+      "name": "Vedant Kumar",
+      "title": "Founder"
+    },
+    {
+      "id": "flatx-paras-rajput",
+      "companyId": "flatx",
+      "name": "Paras Rajput",
+      "title": "Founder"
+    },
+    {
+      "id": "raven-priyansh-srivastava",
+      "companyId": "raven",
+      "name": "Priyansh Srivastava",
+      "title": "Founder"
+    },
+    {
+      "id": "raven-sriyansh-srivastava",
+      "companyId": "raven",
+      "name": "Sriyansh Srivastava",
+      "title": "Founder"
+    },
+    {
+      "id": "maya-labs-sibesh-kar",
+      "companyId": "maya-labs",
+      "name": "Sibesh Kar",
+      "title": "Founder"
+    },
+    {
+      "id": "maya-labs-shubham-mishra",
+      "companyId": "maya-labs",
+      "name": "Shubham Mishra",
+      "title": "Founder"
+    },
+    {
+      "id": "landeed-sanjay-mandava",
+      "companyId": "landeed",
+      "name": "Sanjay Mandava",
+      "title": "Founder"
+    },
+    {
+      "id": "landeed-j-richards",
+      "companyId": "landeed",
+      "name": "J Richards",
+      "title": "Founder"
+    },
+    {
+      "id": "100x-shardul-lavekar",
+      "companyId": "100x",
+      "name": "Shardul Lavekar",
+      "title": "Founder"
+    },
+    {
+      "id": "100x-parth-mudgal",
+      "companyId": "100x",
+      "name": "Parth Mudgal",
+      "title": "Founder"
+    },
+    {
+      "id": "cone-jahangir-mohammed",
+      "companyId": "cone",
+      "name": "Jahangir Mohammed",
+      "title": "Founder"
+    },
+    {
+      "id": "cone-bharath-kumar-reddy",
+      "companyId": "cone",
+      "name": "Bharath Kumar Reddy",
+      "title": "Founder"
+    },
+    {
+      "id": "warpbuild-surya-oruganti",
+      "companyId": "warpbuild",
+      "name": "Surya Oruganti",
+      "title": "Founder"
+    },
+    {
+      "id": "fampay-sambhav-jain",
+      "companyId": "fampay",
+      "name": "Sambhav Jain",
+      "title": "Founder"
+    },
+    {
+      "id": "fampay-kush-taneja",
+      "companyId": "fampay",
+      "name": "Kush Taneja",
+      "title": "Founder"
+    },
+    {
+      "id": "bimaplan-vikul-goyal",
+      "companyId": "bimaplan",
+      "name": "Vikul Goyal",
+      "title": "Founder"
+    },
+    {
+      "id": "decentro-rohit-taneja",
+      "companyId": "decentro",
+      "name": "Rohit Taneja",
+      "title": "Founder"
+    },
+    {
+      "id": "salt-ankit-parasher",
+      "companyId": "salt",
+      "name": "Ankit Parasher",
+      "title": "Founder"
+    },
+    {
+      "id": "salt-udita-pal",
+      "companyId": "salt",
+      "name": "Udita Pal",
+      "title": "Founder"
+    },
+    {
+      "id": "gromo-ankit-khandelwal",
+      "companyId": "gromo",
+      "name": "Ankit Khandelwal",
+      "title": "Founder"
+    },
+    {
+      "id": "gromo-darpan-khurana",
+      "companyId": "gromo",
+      "name": "Darpan Khurana",
+      "title": "Founder"
+    },
+    {
+      "id": "cashfree-payments-akash-sinha",
+      "companyId": "cashfree-payments",
+      "name": "Akash Sinha",
+      "title": "Founder"
+    },
+    {
+      "id": "cashfree-payments-reeju-datta",
+      "companyId": "cashfree-payments",
+      "name": "Reeju Datta",
+      "title": "Founder"
     },
     {
       "id": "sumit-premi",
@@ -10492,6 +11086,1832 @@
         "partnerships"
       ],
       "url": "https://frappe.io/about",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "zepto-product",
+      "subject": "company",
+      "entityId": "zepto",
+      "kind": "product",
+      "fact": "Operates a rapid grocery delivery service supported by local fulfillment sites.",
+      "tags": [
+        "commerce"
+      ],
+      "url": "https://www.ycombinator.com/companies/zepto",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "zepto-india",
+      "subject": "company",
+      "entityId": "zepto",
+      "kind": "india",
+      "fact": "Its YC company profile lists India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/zepto",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "adalat-ai-product",
+      "subject": "company",
+      "entityId": "adalat-ai",
+      "kind": "product",
+      "fact": "Builds software for court workflows and legal transcription.",
+      "tags": [
+        "legal technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/adalat-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "adalat-ai-india",
+      "subject": "company",
+      "entityId": "adalat-ai",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/adalat-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "kailash-labs-product",
+      "subject": "company",
+      "entityId": "kailash-labs",
+      "kind": "product",
+      "fact": "Develops specialized models for reasoning about video.",
+      "tags": [
+        "computer vision"
+      ],
+      "url": "https://www.ycombinator.com/companies/kailash-labs",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "kailash-labs-india",
+      "subject": "company",
+      "entityId": "kailash-labs",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/kailash-labs",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "result-product",
+      "subject": "company",
+      "entityId": "result",
+      "kind": "product",
+      "fact": "Provides tools for launching and operating online businesses.",
+      "tags": [
+        "commerce infrastructure"
+      ],
+      "url": "https://www.ycombinator.com/companies/result",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "result-india",
+      "subject": "company",
+      "entityId": "result",
+      "kind": "india",
+      "fact": "Its YC company profile lists Mumbai, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/result",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cardboard-product",
+      "subject": "company",
+      "entityId": "cardboard",
+      "kind": "product",
+      "fact": "Develops a video editor that helps assemble footage.",
+      "tags": [
+        "media tools"
+      ],
+      "url": "https://www.ycombinator.com/companies/cardboard",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cardboard-india",
+      "subject": "company",
+      "entityId": "cardboard",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cardboard",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ramain-product",
+      "subject": "company",
+      "entityId": "ramain",
+      "kind": "product",
+      "fact": "Develops software agents that use computer interfaces for business tasks.",
+      "tags": [
+        "enterprise software"
+      ],
+      "url": "https://www.ycombinator.com/companies/ramain",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "ramain-india",
+      "subject": "company",
+      "entityId": "ramain",
+      "kind": "india",
+      "fact": "Its YC directory listing places the company in Bengaluru, India.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/location/india",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "efficient-computation-inc-product",
+      "subject": "company",
+      "entityId": "efficient-computation-inc",
+      "kind": "product",
+      "fact": "Builds training environments for reinforcement learning research.",
+      "tags": [
+        "ai infrastructure"
+      ],
+      "url": "https://www.ycombinator.com/companies/efficient-computation-inc",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "efficient-computation-inc-india",
+      "subject": "company",
+      "entityId": "efficient-computation-inc",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/efficient-computation-inc",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "efficient-computation-inc-samrath-chadha-role",
+      "subject": "founder",
+      "entityId": "efficient-computation-inc-samrath-chadha",
+      "kind": "role",
+      "fact": "The YC company profile lists Samrath Chadha as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/efficient-computation-inc#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "redapto-product",
+      "subject": "company",
+      "entityId": "redapto",
+      "kind": "product",
+      "fact": "Develops software to coordinate operations across people and systems.",
+      "tags": [
+        "operations software"
+      ],
+      "url": "https://www.ycombinator.com/companies/redapto",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "redapto-india",
+      "subject": "company",
+      "entityId": "redapto",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/redapto",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "optifye-ai-product",
+      "subject": "company",
+      "entityId": "optifye-ai",
+      "kind": "product",
+      "fact": "Uses video analysis to monitor activity on factory production lines.",
+      "tags": [
+        "manufacturing technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/optifye-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "optifye-ai-india",
+      "subject": "company",
+      "entityId": "optifye-ai",
+      "kind": "india",
+      "fact": "Its YC company profile lists New Delhi, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/optifye-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "optifye-ai-kushal-mohta-role",
+      "subject": "founder",
+      "entityId": "optifye-ai-kushal-mohta",
+      "kind": "role",
+      "fact": "The YC company profile lists Kushal Mohta as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/optifye-ai#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "paasa-product",
+      "subject": "company",
+      "entityId": "paasa",
+      "kind": "product",
+      "fact": "Provides access to international stocks and funds for investors in India.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/paasa",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "paasa-india",
+      "subject": "company",
+      "entityId": "paasa",
+      "kind": "india",
+      "fact": "Its YC company profile lists Gurugram, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/paasa",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "paasa-sparsh-sharma-role",
+      "subject": "founder",
+      "entityId": "paasa-sparsh-sharma",
+      "kind": "role",
+      "fact": "The YC company profile lists Sparsh Sharma as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/paasa#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "rowboat-labs-product",
+      "subject": "company",
+      "entityId": "rowboat-labs",
+      "kind": "product",
+      "fact": "Maintains an open-source work assistant that retains context.",
+      "tags": [
+        "developer tools"
+      ],
+      "url": "https://www.ycombinator.com/companies/rowboat-labs",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "rowboat-labs-india",
+      "subject": "company",
+      "entityId": "rowboat-labs",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/rowboat-labs",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "rowboat-labs-ramnique-singh-role",
+      "subject": "founder",
+      "entityId": "rowboat-labs-ramnique-singh",
+      "kind": "role",
+      "fact": "The YC company profile lists Ramnique Singh as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/rowboat-labs#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "surebright-product",
+      "subject": "company",
+      "entityId": "surebright",
+      "kind": "product",
+      "fact": "Helps retailers offer protection and warranty plans.",
+      "tags": [
+        "insurance technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/surebright",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "surebright-india",
+      "subject": "company",
+      "entityId": "surebright",
+      "kind": "india",
+      "fact": "Its YC company profile lists New Delhi, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/surebright",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "surebright-sanket-munjal-role",
+      "subject": "founder",
+      "entityId": "surebright-sanket-munjal",
+      "kind": "role",
+      "fact": "The YC company profile lists Sanket Munjal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/surebright#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "xpay-product",
+      "subject": "company",
+      "entityId": "xpay",
+      "kind": "product",
+      "fact": "Provides international billing, tax and payment tools for software companies.",
+      "tags": [
+        "payments"
+      ],
+      "url": "https://www.ycombinator.com/companies/xpay",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "xpay-india",
+      "subject": "company",
+      "entityId": "xpay",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/xpay",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "xpay-rakshit-bansal-role",
+      "subject": "founder",
+      "entityId": "xpay-rakshit-bansal",
+      "kind": "role",
+      "fact": "The YC company profile lists Rakshit Bansal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/xpay#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "yenmo-product",
+      "subject": "company",
+      "entityId": "yenmo",
+      "kind": "product",
+      "fact": "Offers credit secured by mutual funds or shares.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/yenmo",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "yenmo-india",
+      "subject": "company",
+      "entityId": "yenmo",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/yenmo",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "yenmo-ashutosh-purohit-role",
+      "subject": "founder",
+      "entityId": "yenmo-ashutosh-purohit",
+      "kind": "role",
+      "fact": "The YC company profile lists Ashutosh Purohit as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/yenmo#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "yenmo-aryan-agarwal-role",
+      "subject": "founder",
+      "entityId": "yenmo-aryan-agarwal",
+      "kind": "role",
+      "fact": "The YC company profile lists Aryan Agarwal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/yenmo#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "infinity-product",
+      "subject": "company",
+      "entityId": "infinity",
+      "kind": "product",
+      "fact": "Provides cross-border banking services for small businesses.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/infinity",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "infinity-india",
+      "subject": "company",
+      "entityId": "infinity",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/infinity",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "heysol-product",
+      "subject": "company",
+      "entityId": "heysol",
+      "kind": "product",
+      "fact": "Develops a personal assistant for organizing and acting on information.",
+      "tags": [
+        "productivity software"
+      ],
+      "url": "https://www.ycombinator.com/companies/heysol",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "heysol-india",
+      "subject": "company",
+      "entityId": "heysol",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/heysol",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "heysol-manik-aggarwal-role",
+      "subject": "founder",
+      "entityId": "heysol-manik-aggarwal",
+      "kind": "role",
+      "fact": "The YC company profile lists Manik Aggarwal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/heysol#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "heysol-manoj-koncha-role",
+      "subject": "founder",
+      "entityId": "heysol-manoj-koncha",
+      "kind": "role",
+      "fact": "The YC company profile lists Manoj Koncha as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/heysol#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "superapi-product",
+      "subject": "company",
+      "entityId": "superapi",
+      "kind": "product",
+      "fact": "Provides a programmable gateway for caching API responses.",
+      "tags": [
+        "developer tools"
+      ],
+      "url": "https://www.ycombinator.com/companies/superapi",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "superapi-india",
+      "subject": "company",
+      "entityId": "superapi",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/superapi",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shortloop-product",
+      "subject": "company",
+      "entityId": "shortloop",
+      "kind": "product",
+      "fact": "Develops phone workflows for automotive dealers.",
+      "tags": [
+        "automotive technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/shortloop",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shortloop-india",
+      "subject": "company",
+      "entityId": "shortloop",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/shortloop",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shortloop-vishnu-vinjam-role",
+      "subject": "founder",
+      "entityId": "shortloop-vishnu-vinjam",
+      "kind": "role",
+      "fact": "The YC company profile lists Vishnu Vinjam as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/shortloop#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shortloop-sumit-mulchandani-role",
+      "subject": "founder",
+      "entityId": "shortloop-sumit-mulchandani",
+      "kind": "role",
+      "fact": "The YC company profile lists Sumit Mulchandani as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/shortloop#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "shortloop-deepak-thakur-role",
+      "subject": "founder",
+      "entityId": "shortloop-deepak-thakur",
+      "kind": "role",
+      "fact": "The YC company profile lists Deepak Thakur as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/shortloop#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "superkalam-product",
+      "subject": "company",
+      "entityId": "superkalam",
+      "kind": "product",
+      "fact": "Provides tutoring software for exam preparation.",
+      "tags": [
+        "education technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/superkalam",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "superkalam-india",
+      "subject": "company",
+      "entityId": "superkalam",
+      "kind": "india",
+      "fact": "Its YC directory listing places the company in Bengaluru, India.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/location/india",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "superkalam-vimal-singh-rathore-role",
+      "subject": "founder",
+      "entityId": "superkalam-vimal-singh-rathore",
+      "kind": "role",
+      "fact": "The YC company profile lists Vimal Singh Rathore as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/superkalam#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "retape-product",
+      "subject": "company",
+      "entityId": "retape",
+      "kind": "product",
+      "fact": "Builds workflow software for debt settlements.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/retape",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "retape-india",
+      "subject": "company",
+      "entityId": "retape",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/retape",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "retape-sahil-singla-role",
+      "subject": "founder",
+      "entityId": "retape-sahil-singla",
+      "kind": "role",
+      "fact": "The YC company profile lists Sahil Singla as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/retape#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "retape-ankit-goyal-role",
+      "subject": "founder",
+      "entityId": "retape-ankit-goyal",
+      "kind": "role",
+      "fact": "The YC company profile lists Ankit Goyal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/retape#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "retape-shubham-rana-role",
+      "subject": "founder",
+      "entityId": "retape-shubham-rana",
+      "kind": "role",
+      "fact": "The YC company profile lists Shubham Rana as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/retape#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gullak-money-product",
+      "subject": "company",
+      "entityId": "gullak-money",
+      "kind": "product",
+      "fact": "Automates saving and offers digital gold investments.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/gullak-money",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gullak-money-india",
+      "subject": "company",
+      "entityId": "gullak-money",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/gullak-money",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gullak-money-naimisha-rao-role",
+      "subject": "founder",
+      "entityId": "gullak-money-naimisha-rao",
+      "kind": "role",
+      "fact": "The YC company profile lists Naimisha Rao as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/gullak-money#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gullak-money-dilip-jain-role",
+      "subject": "founder",
+      "entityId": "gullak-money-dilip-jain",
+      "kind": "role",
+      "fact": "The YC company profile lists Dilip Jain as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/gullak-money#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gullak-money-manthan-shah-role",
+      "subject": "founder",
+      "entityId": "gullak-money-manthan-shah",
+      "kind": "role",
+      "fact": "The YC company profile lists Manthan Shah as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/gullak-money#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "craze-product",
+      "subject": "company",
+      "entityId": "craze",
+      "kind": "product",
+      "fact": "Develops tools for creating videos with generative models.",
+      "tags": [
+        "media tools"
+      ],
+      "url": "https://www.ycombinator.com/companies/craze",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "craze-india",
+      "subject": "company",
+      "entityId": "craze",
+      "kind": "india",
+      "fact": "Its YC company profile lists Mumbai, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/craze",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "craze-kabir-nagral-role",
+      "subject": "founder",
+      "entityId": "craze-kabir-nagral",
+      "kind": "role",
+      "fact": "The YC company profile lists Kabir Nagral as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/craze#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "craze-deepit-patil-role",
+      "subject": "founder",
+      "entityId": "craze-deepit-patil",
+      "kind": "role",
+      "fact": "The YC company profile lists Deepit Patil as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/craze#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "primevault-product",
+      "subject": "company",
+      "entityId": "primevault",
+      "kind": "product",
+      "fact": "Develops digital asset infrastructure for financial businesses.",
+      "tags": [
+        "financial infrastructure"
+      ],
+      "url": "https://www.ycombinator.com/companies/primevault",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "primevault-india",
+      "subject": "company",
+      "entityId": "primevault",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/primevault",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "primevault-prashant-upadhyay-role",
+      "subject": "founder",
+      "entityId": "primevault-prashant-upadhyay",
+      "kind": "role",
+      "fact": "The YC company profile lists Prashant Upadhyay as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/primevault#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "primevault-vivek-kumar-role",
+      "subject": "founder",
+      "entityId": "primevault-vivek-kumar",
+      "kind": "role",
+      "fact": "The YC company profile lists Vivek Kumar as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/primevault#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "algotest-product",
+      "subject": "company",
+      "entityId": "algotest",
+      "kind": "product",
+      "fact": "Provides tools for building and testing options trading strategies.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/algotest",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "algotest-india",
+      "subject": "company",
+      "entityId": "algotest",
+      "kind": "india",
+      "fact": "Its YC company profile lists Delhi, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/algotest",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "algotest-raghav-malik-role",
+      "subject": "founder",
+      "entityId": "algotest-raghav-malik",
+      "kind": "role",
+      "fact": "The YC company profile lists Raghav Malik as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/algotest#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "slidely-ai-product",
+      "subject": "company",
+      "entityId": "slidely-ai",
+      "kind": "product",
+      "fact": "Develops presentation tools that run inside PowerPoint.",
+      "tags": [
+        "productivity software"
+      ],
+      "url": "https://www.ycombinator.com/companies/slidely-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "slidely-ai-india",
+      "subject": "company",
+      "entityId": "slidely-ai",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/slidely-ai",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "slidely-ai-apoorve-singhal-role",
+      "subject": "founder",
+      "entityId": "slidely-ai-apoorve-singhal",
+      "kind": "role",
+      "fact": "The YC company profile lists Apoorve Singhal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/slidely-ai#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "slidely-ai-nikhil-shah-role",
+      "subject": "founder",
+      "entityId": "slidely-ai-nikhil-shah",
+      "kind": "role",
+      "fact": "The YC company profile lists Nikhil Shah as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/slidely-ai#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "flatx-product",
+      "subject": "company",
+      "entityId": "flatx",
+      "kind": "product",
+      "fact": "Operates a rental search platform for urban renters.",
+      "tags": [
+        "property technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/flatx",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "flatx-india",
+      "subject": "company",
+      "entityId": "flatx",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/flatx",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "flatx-vedant-kumar-role",
+      "subject": "founder",
+      "entityId": "flatx-vedant-kumar",
+      "kind": "role",
+      "fact": "The YC company profile lists Vedant Kumar as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/flatx#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "flatx-paras-rajput-role",
+      "subject": "founder",
+      "entityId": "flatx-paras-rajput",
+      "kind": "role",
+      "fact": "The YC company profile lists Paras Rajput as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/flatx#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "raven-product",
+      "subject": "company",
+      "entityId": "raven",
+      "kind": "product",
+      "fact": "Develops software assistants for factory operations.",
+      "tags": [
+        "manufacturing technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/raven",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "raven-india",
+      "subject": "company",
+      "entityId": "raven",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/raven",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "raven-priyansh-srivastava-role",
+      "subject": "founder",
+      "entityId": "raven-priyansh-srivastava",
+      "kind": "role",
+      "fact": "The YC company profile lists Priyansh Srivastava as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/raven#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "raven-sriyansh-srivastava-role",
+      "subject": "founder",
+      "entityId": "raven-sriyansh-srivastava",
+      "kind": "role",
+      "fact": "The YC company profile lists Sriyansh Srivastava as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/raven#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "maya-labs-product",
+      "subject": "company",
+      "entityId": "maya-labs",
+      "kind": "product",
+      "fact": "Develops tools that automate the programming of machines.",
+      "tags": [
+        "industrial software"
+      ],
+      "url": "https://www.ycombinator.com/companies/maya-labs",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "maya-labs-india",
+      "subject": "company",
+      "entityId": "maya-labs",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/maya-labs",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "maya-labs-sibesh-kar-role",
+      "subject": "founder",
+      "entityId": "maya-labs-sibesh-kar",
+      "kind": "role",
+      "fact": "The YC company profile lists Sibesh Kar as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/maya-labs#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "maya-labs-shubham-mishra-role",
+      "subject": "founder",
+      "entityId": "maya-labs-shubham-mishra",
+      "kind": "role",
+      "fact": "The YC company profile lists Shubham Mishra as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/maya-labs#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "landeed-product",
+      "subject": "company",
+      "entityId": "landeed",
+      "kind": "product",
+      "fact": "Provides access to property information and land records.",
+      "tags": [
+        "property technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/landeed",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "landeed-india",
+      "subject": "company",
+      "entityId": "landeed",
+      "kind": "india",
+      "fact": "Its YC company profile lists Hyderabad, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/landeed",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "landeed-sanjay-mandava-role",
+      "subject": "founder",
+      "entityId": "landeed-sanjay-mandava",
+      "kind": "role",
+      "fact": "The YC company profile lists Sanjay Mandava as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/landeed#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "landeed-j-richards-role",
+      "subject": "founder",
+      "entityId": "landeed-j-richards",
+      "kind": "role",
+      "fact": "The YC company profile lists J Richards as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/landeed#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "100x-product",
+      "subject": "company",
+      "entityId": "100x",
+      "kind": "product",
+      "fact": "Provides tooling for creating and operating software agents.",
+      "tags": [
+        "developer tools"
+      ],
+      "url": "https://www.ycombinator.com/companies/100x",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "100x-india",
+      "subject": "company",
+      "entityId": "100x",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/100x",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "100x-shardul-lavekar-role",
+      "subject": "founder",
+      "entityId": "100x-shardul-lavekar",
+      "kind": "role",
+      "fact": "The YC company profile lists Shardul Lavekar as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/100x#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "100x-parth-mudgal-role",
+      "subject": "founder",
+      "entityId": "100x-parth-mudgal",
+      "kind": "role",
+      "fact": "The YC company profile lists Parth Mudgal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/100x#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cone-product",
+      "subject": "company",
+      "entityId": "cone",
+      "kind": "product",
+      "fact": "Provides practice management software for professional services firms.",
+      "tags": [
+        "business software"
+      ],
+      "url": "https://www.ycombinator.com/companies/cone",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cone-india",
+      "subject": "company",
+      "entityId": "cone",
+      "kind": "india",
+      "fact": "Its YC company profile lists Hyderabad, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cone",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cone-jahangir-mohammed-role",
+      "subject": "founder",
+      "entityId": "cone-jahangir-mohammed",
+      "kind": "role",
+      "fact": "The YC company profile lists Jahangir Mohammed as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cone#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cone-bharath-kumar-reddy-role",
+      "subject": "founder",
+      "entityId": "cone-bharath-kumar-reddy",
+      "kind": "role",
+      "fact": "The YC company profile lists Bharath Kumar Reddy as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cone#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "firstwork-product",
+      "subject": "company",
+      "entityId": "firstwork",
+      "kind": "product",
+      "fact": "Builds workflow software for recruiting and managing frontline workers.",
+      "tags": [
+        "workforce technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/firstwork",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "firstwork-india",
+      "subject": "company",
+      "entityId": "firstwork",
+      "kind": "india",
+      "fact": "The company published a role based in India.",
+      "tags": [],
+      "url": "https://jobs.ashbyhq.com/firstwork/75ed42df-9999-4cf1-a610-45133fe4df0e",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "aiprise-product",
+      "subject": "company",
+      "entityId": "aiprise",
+      "kind": "product",
+      "fact": "Provides identity verification and compliance tools.",
+      "tags": [
+        "compliance software"
+      ],
+      "url": "https://www.ycombinator.com/companies/aiprise",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "aiprise-india",
+      "subject": "company",
+      "entityId": "aiprise",
+      "kind": "india",
+      "fact": "The company published a role based in India.",
+      "tags": [],
+      "url": "https://jobs.ashbyhq.com/aiprise/4994f7fc-b974-420f-9823-32d6c493f5c2",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "warpbuild-product",
+      "subject": "company",
+      "entityId": "warpbuild",
+      "kind": "product",
+      "fact": "Provides managed build runners and compute for software teams.",
+      "tags": [
+        "developer infrastructure"
+      ],
+      "url": "https://www.ycombinator.com/companies/warpbuild",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "warpbuild-india",
+      "subject": "company",
+      "entityId": "warpbuild",
+      "kind": "india",
+      "fact": "The company published a role based in India.",
+      "tags": [],
+      "url": "https://jobs.ashbyhq.com/warpbuild/0be04256-b2cc-4756-bc35-d82abc761dfc/",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "warpbuild-surya-oruganti-role",
+      "subject": "founder",
+      "entityId": "warpbuild-surya-oruganti",
+      "kind": "role",
+      "fact": "The YC company profile lists Surya Oruganti as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/warpbuild#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "fampay-product",
+      "subject": "company",
+      "entityId": "fampay",
+      "kind": "product",
+      "fact": "Develops payment products for teenagers and young consumers.",
+      "tags": [
+        "payments"
+      ],
+      "url": "https://www.ycombinator.com/companies/fampay",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "fampay-india",
+      "subject": "company",
+      "entityId": "fampay",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/fampay",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "fampay-sambhav-jain-role",
+      "subject": "founder",
+      "entityId": "fampay-sambhav-jain",
+      "kind": "role",
+      "fact": "The YC company profile lists Sambhav Jain as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/fampay#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "fampay-kush-taneja-role",
+      "subject": "founder",
+      "entityId": "fampay-kush-taneja",
+      "kind": "role",
+      "fact": "The YC company profile lists Kush Taneja as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/fampay#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "bimaplan-product",
+      "subject": "company",
+      "entityId": "bimaplan",
+      "kind": "product",
+      "fact": "Distributes insurance products designed for affordable coverage.",
+      "tags": [
+        "insurance technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/bimaplan",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "bimaplan-india",
+      "subject": "company",
+      "entityId": "bimaplan",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/bimaplan",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "bimaplan-vikul-goyal-role",
+      "subject": "founder",
+      "entityId": "bimaplan-vikul-goyal",
+      "kind": "role",
+      "fact": "The YC company profile lists Vikul Goyal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/bimaplan#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "decentro-product",
+      "subject": "company",
+      "entityId": "decentro",
+      "kind": "product",
+      "fact": "Offers APIs for connecting payment and banking services.",
+      "tags": [
+        "banking infrastructure"
+      ],
+      "url": "https://www.ycombinator.com/companies/decentro",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "decentro-india",
+      "subject": "company",
+      "entityId": "decentro",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/decentro",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "decentro-rohit-taneja-role",
+      "subject": "founder",
+      "entityId": "decentro-rohit-taneja",
+      "kind": "role",
+      "fact": "The YC company profile lists Rohit Taneja as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/decentro#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "khatabook-product",
+      "subject": "company",
+      "entityId": "khatabook",
+      "kind": "product",
+      "fact": "Provides digital bookkeeping and financial services for small businesses.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/khatabook",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "khatabook-india",
+      "subject": "company",
+      "entityId": "khatabook",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/khatabook",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "salt-product",
+      "subject": "company",
+      "entityId": "salt",
+      "kind": "product",
+      "fact": "Provides international business payments and compliance tools.",
+      "tags": [
+        "payments"
+      ],
+      "url": "https://www.ycombinator.com/companies/salt",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "salt-india",
+      "subject": "company",
+      "entityId": "salt",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/salt",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "salt-ankit-parasher-role",
+      "subject": "founder",
+      "entityId": "salt-ankit-parasher",
+      "kind": "role",
+      "fact": "The YC company profile lists Ankit Parasher as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/salt#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "salt-udita-pal-role",
+      "subject": "founder",
+      "entityId": "salt-udita-pal",
+      "kind": "role",
+      "fact": "The YC company profile lists Udita Pal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/salt#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gromo-product",
+      "subject": "company",
+      "entityId": "gromo",
+      "kind": "product",
+      "fact": "Provides tools for agents who distribute financial products.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/gromo",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gromo-india",
+      "subject": "company",
+      "entityId": "gromo",
+      "kind": "india",
+      "fact": "Its YC company profile lists Gurugram, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/gromo",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gromo-ankit-khandelwal-role",
+      "subject": "founder",
+      "entityId": "gromo-ankit-khandelwal",
+      "kind": "role",
+      "fact": "The YC company profile lists Ankit Khandelwal as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/gromo#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "gromo-darpan-khurana-role",
+      "subject": "founder",
+      "entityId": "gromo-darpan-khurana",
+      "kind": "role",
+      "fact": "The YC company profile lists Darpan Khurana as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/gromo#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cashfree-payments-product",
+      "subject": "company",
+      "entityId": "cashfree-payments",
+      "kind": "product",
+      "fact": "Provides payment acceptance and payout infrastructure.",
+      "tags": [
+        "payments"
+      ],
+      "url": "https://www.ycombinator.com/companies/cashfree-payments",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cashfree-payments-india",
+      "subject": "company",
+      "entityId": "cashfree-payments",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cashfree-payments",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cashfree-payments-akash-sinha-role",
+      "subject": "founder",
+      "entityId": "cashfree-payments-akash-sinha",
+      "kind": "role",
+      "fact": "The YC company profile lists Akash Sinha as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cashfree-payments#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cashfree-payments-reeju-datta-role",
+      "subject": "founder",
+      "entityId": "cashfree-payments-reeju-datta",
+      "kind": "role",
+      "fact": "The YC company profile lists Reeju Datta as a founder.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cashfree-payments#active-founders",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cleartax-product",
+      "subject": "company",
+      "entityId": "cleartax",
+      "kind": "product",
+      "fact": "Builds tax filing, invoicing and financial compliance software.",
+      "tags": [
+        "financial technology"
+      ],
+      "url": "https://www.ycombinator.com/companies/cleartax",
+      "checkedOn": "2026-12-07",
+      "affiliationKind": "",
+      "affiliationId": "",
+      "publishedOn": ""
+    },
+    {
+      "id": "cleartax-india",
+      "subject": "company",
+      "entityId": "cleartax",
+      "kind": "india",
+      "fact": "Its YC company profile lists Bengaluru, India as a location.",
+      "tags": [],
+      "url": "https://www.ycombinator.com/companies/cleartax",
       "checkedOn": "2026-12-07",
       "affiliationKind": "",
       "affiliationId": "",

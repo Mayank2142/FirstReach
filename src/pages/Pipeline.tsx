@@ -4,10 +4,12 @@ import { type Match, type Profile } from "../domain/matching";
 import { companyForOpportunity, localDay, outreachId, requirementMatches, reviewState, type Opportunity, type OutreachRecord } from "../domain/pipeline";
 import type { Draft } from "../domain/outreach";
 import { EmptyState, Link } from "../ui/navigation";
+import { calendarBooking } from "../services/calendar";
+import { LiveJobs } from "../ui/LiveJobs";
 import { MatchList } from "./Discovery";
 
-export function Opportunities({ items, catalog, onSave }: {
-  items: Opportunity[]; catalog: Catalog; onSave: (item: Opportunity) => void;
+export function Opportunities({ items, catalog, reviewer, onSave }: {
+  items: Opportunity[]; catalog: Catalog; reviewer: boolean; onSave: (item: Opportunity) => void;
 }) {
   const [error, setError] = useState("");
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -31,6 +33,15 @@ export function Opportunities({ items, catalog, onSave }: {
 
   return <>
     <div className="page-heading"><div><h1>Find for a role</h1><p>Save a posting and compare its requirements with your background.</p></div></div>
+    <LiveJobs catalog={catalog} reviewer={reviewer} onSelect={(job) => {
+      const company = catalog.companies.find(candidate => candidate.id === job.companyId);
+      if (!company) return;
+      const existing = items.find(item => item.sourceUrl === job.url);
+      onSave(existing ?? {
+        id: crypto.randomUUID(), companyId: company.id, companyName: company.name, title: job.title, sourceUrl: job.url,
+        location: job.location, posting: "", requirements: "", note: "", status: "saved", updatedAt: new Date().toISOString(),
+      });
+    }} />
     <form className="panel content-panel login-form" onSubmit={submit}>
       <div className="form-grid">
         <label className="field"><span>Role title</span><input name="title" required maxLength={150} /></label>
@@ -146,6 +157,9 @@ export function OutreachPipeline({ records, opportunities, drafts, matches, revi
       const opportunity = opportunities.find((candidate) => candidate.id === item.opportunityId);
       const draft = drafts.find((candidate) => outreachId(candidate.founderId, candidate.opportunityId) === item.id);
       const founderUrl = opportunity ? "/opportunities/" + opportunity.id + "/founders/" + item.founderId : "/founders/" + item.founderId;
+      const calendarUrl = !reviewer && item.chatAt && item.chatTimeZone
+        ? calendarBooking("FirstReach chat with " + (match?.founder.name ?? "contact"), item.chatAt, item.chatTimeZone)
+        : undefined;
       const simulated = reviewer && (item.stage === "replied" || item.stage === "chat_booked");
       return <article className="panel content-panel tracker-card" key={item.id}>
         <div className="tracker-top">
@@ -172,6 +186,7 @@ export function OutreachPipeline({ records, opportunities, drafts, matches, revi
             <button className="button secondary" onClick={() => onChange(item.id, { stage: "replied" })}>{reviewer ? "Simulate a reply" : "Record reply"}</button>}
           {item.stage === "replied" && <button className="button secondary" disabled={!item.chatAt}
             onClick={() => onChange(item.id, { stage: "chat_booked" })}>{reviewer ? "Simulate chat booking" : "Record chat booking"}</button>}
+          {calendarUrl && <a className="button secondary" href={calendarUrl} target="_blank" rel="noreferrer">Open in Google Calendar</a>}
           <button className="button text-button" onClick={() => onChange(item.id, { stage: "archived" })}>Archive outreach</button>
         </div>}
       </article>;

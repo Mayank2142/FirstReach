@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-07",
+  "jobs": [
+    {
+      "id": "firstwork-backend",
+      "companyId": "firstwork",
+      "title": "Software Engineer",
+      "location": "Remote, India",
+      "url": "https://jobs.ashbyhq.com/firstwork/75ed42df-9999-4cf1-a610-45133fe4df0e"
+    },
+    {
+      "id": "aiprise-frontend",
+      "companyId": "aiprise",
+      "title": "Software Engineer I, Frontend",
+      "location": "Bangalore, India",
+      "url": "https://jobs.ashbyhq.com/aiprise/4994f7fc-b974-420f-9823-32d6c493f5c2"
+    },
+    {
+      "id": "aiprise-full-stack",
+      "companyId": "aiprise",
+      "title": "Software Engineer II, Full Stack (Frontend Focused)",
+      "location": "Bangalore, India",
+      "url": "https://jobs.ashbyhq.com/aiprise/a7edc996-3407-4a1e-b80b-a62f5005a156"
+    },
+    {
+      "id": "warpbuild-technical",
+      "companyId": "warpbuild",
+      "title": "Member of Technical Staff",
+      "location": "Remote, India",
+      "url": "https://jobs.ashbyhq.com/warpbuild/0be04256-b2cc-4756-bc35-d82abc761dfc/"
+    }
+  ]
+}

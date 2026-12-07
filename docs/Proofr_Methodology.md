@@ -10,9 +10,11 @@ Mapped’s public product video shows résumé intake, ranked contacts with comm
 
 ## 2. Data sourcing
 
-The validated catalog includes **108 India-linked companies, 208 people, and 600 evidence records**. This includes 183 founders and co-founders and 25 other professionals. Each company has product and India evidence, and each person has a role source. The sources include company pages, university publications, regulatory filings, and public professional profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
+The validated catalog includes **150 India-linked companies, 258 people, and 734 evidence records**. This includes 233 founders and co-founders and 25 other professionals. Each company has product and India evidence, and each person has a role source. The sources include company pages, university publications, regulatory filings, and public professional profiles. The build validates identifiers, relationships, evidence types, source URLs and dates before publishing the versioned catalog.
 
 The initial YC expansion added 10 companies and reviewed roles and education for 20 founders. The next expansion added 9 companies and 20 founders across lending, commerce analytics, consumer products, aviation, food-service infrastructure, and software. It used company pages, founder-authored YC profiles, public filings, and a government startup profile. Both expansions used zero paid lookup credits. [YC India directory](https://www.ycombinator.com/companies/location/india)
+
+A third expansion added 42 companies and 50 founder profiles. India links come from accelerator company profiles, its India directory, or a company-published India job posting. [YC India](https://www.ycombinator.com/companies/location/india) · [YC India fintech](https://www.ycombinator.com/companies/industry/fintech/india)
 
 I chose companies with documented products, a clear India connection, and engineering or product work a student could ask about specifically. SigNoz offers a concrete starting point for a student interested in observability, while Frappe gives a student interested in open-source product engineering a way to identify the people behind the software. The 25 additional professionals include recruiters, engineers, and engineering managers alongside design, product, and other roles. [SigNoz logs](https://signoz.io/docs/logs-management/overview/) · [Frappe team](https://frappe.io/about)
 

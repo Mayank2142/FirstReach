@@ -1,3 +1,4 @@
+import { GmailCheck } from "../ui/GmailCheck";
 import { useState, type FormEvent, type ReactNode } from "react";
 import type { ContactRoute, Evidence } from "../domain/catalog";
 import { validationMessage, type Capture, type Draft, type DraftChanges, type GmailAttempt, type OwnerAttempt } from "../domain/outreach";
@@ -173,10 +174,11 @@ function formatDate(value: string) {
   return Number.isNaN(parsed.getTime()) ? "Date unavailable" : dateDisplay.format(parsed);
 }
 
-export function Tracker({ captures, attempts, gmailAttempts, matches, pipeline, onReply, onNote, onReceipt }: {
+export function Tracker({ captures, attempts, gmailAttempts, matches, pipeline, onReply, onNote, onReceipt, onGmailReply }: {
   captures: Capture[]; attempts: OwnerAttempt[]; matches: Match[];
   gmailAttempts: GmailAttempt[];
   pipeline?: ReactNode;
+  onGmailReply?: (attempt: GmailAttempt) => void;
   onReply: (id: string) => void; onNote: (id: string, note: string) => void; onReceipt: (id: string) => void;
 }) {
   const names = new Map(matches.map(({ founder, company }) => [founder.id, `${founder.name} · ${company.name}`]));
@@ -196,6 +198,7 @@ export function Tracker({ captures, attempts, gmailAttempts, matches, pipeline, 
           <span className="pill">{attempt.state === "sent" ? "Sent through Gmail" : "Check Gmail Sent"}</span>
         </div>
         <details className="snapshot"><summary>View sent draft</summary><pre>{attempt.body}</pre></details>
+        {attempt.state === "sent" && onGmailReply && <GmailCheck attempt={attempt} onReply={() => onGmailReply(attempt)} />}
       </article>)}</div>
     </section>}
     {captures.length > 0 && <section className="tracker-section" aria-label="Test drafts">

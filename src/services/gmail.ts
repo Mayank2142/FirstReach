@@ -2,6 +2,7 @@ import { isObject } from "../domain/catalog";
 import { isMailAddress, validationMessage } from "../domain/outreach";
 
 const sendScope = "https://www.googleapis.com/auth/gmail.send";
+const metadataScope = "https://www.googleapis.com/auth/gmail.metadata";
 const libraryUrl = "https://accounts.google.com/gsi/client";
 const encoder = new TextEncoder();
 
@@ -57,17 +58,18 @@ export function loadGoogleOAuth(): Promise<GoogleOAuth> {
   return library;
 }
 
-export function requestGmailToken(oauth: GoogleOAuth, sender: string): Promise<string> {
+export function requestGmailToken(oauth: GoogleOAuth, sender: string, access: "send" | "metadata" = "send"): Promise<string> {
+  const scope = access === "send" ? sendScope : metadataScope;
   if (!clientId) return Promise.reject(new Error("Gmail sending is unavailable on this site."));
   return new Promise((resolve, reject) => {
     oauth.initTokenClient({
       client_id: clientId,
-      scope: `openid email ${sendScope}`,
+      scope: `openid email ${scope}`,
       login_hint: sender,
       include_granted_scopes: false,
       callback(response) {
-        if (response.error || !response.access_token || !oauth.hasGrantedAllScopes(response, sendScope)) {
-          reject(new Error("Google didn't grant permission to send email. Check the consent prompt and try again."));
+        if (response.error || !response.access_token || !oauth.hasGrantedAllScopes(response, scope)) {
+          reject(new Error("Google did not grant the requested Gmail permission."));
           return;
         }
         resolve(response.access_token);
@@ -157,4 +159,36 @@ export async function sendGmail(token: string, message: Message, canSend: () => 
   const receipt: unknown = await response.json().catch(() => null);
   return isObject(receipt) && typeof receipt.id === "string" && receipt.id
     ? { state: "sent", messageId: receipt.id } : { state: "delivery_unknown" };
+}
+
+
+export async function checkGmailAttempt(token: string, message: { messageId: string; from: string; to: string }) {
+  const headers = { Authorization: "Bearer " + token };
+  const options = { headers, signal: AbortSignal.timeout(12_000) };
+  const identity = await fetch("https://openidconnect.googleapis.com/v1/userinfo", options);
+  const user: unknown = identity.ok ? await identity.json() : null;
+  if (!isObject(user) || user.email_verified !== true || typeof user.email !== "string" ||
+      user.email.toLowerCase() !== message.from.toLowerCase()) {
+    throw new Error("Choose the Gmail account that sent this message.");
+  }
+  const api = "https://gmail.googleapis.com/gmail/v1/users/me/";
+  const result = await fetch(api + "messages/" + encodeURIComponent(message.messageId) + "?format=metadata", options);
+  const sent: unknown = result.ok ? await result.json() : null;
+  if (!isObject(sent) || typeof sent.threadId !== "string") throw new Error("Gmail could not read this saved message.");
+  if (message.from.toLowerCase() === message.to.toLowerCase()) {
+    return Array.isArray(sent.labelIds) && sent.labelIds.includes("INBOX") ? "received" : "unconfirmed";
+  }
+  const response = await fetch(api + "threads/" + encodeURIComponent(sent.threadId) + "?format=metadata&metadataHeaders=From", options);
+  const thread: unknown = response.ok ? await response.json() : null;
+  if (!isObject(thread) || !Array.isArray(thread.messages)) throw new Error("Gmail could not read this thread.");
+  const inbound = thread.messages.some(member => {
+    if (!isObject(member) || member.id === message.messageId || !Array.isArray(member.labelIds) ||
+        member.labelIds.includes("SENT") || member.labelIds.includes("DRAFT") ||
+        !(Number(member.internalDate) >= Number(sent.internalDate)) ||
+        !isObject(member.payload) || !Array.isArray(member.payload.headers)) return false;
+    return member.payload.headers.some((header: unknown) => isObject(header) && typeof header.name === "string" &&
+      header.name.toLowerCase() === "from" && typeof header.value === "string" &&
+      (header.value.match(/<([^<>]+)>/)?.[1] ?? header.value).trim().toLowerCase() === message.to.toLowerCase());
+  });
+  return inbound ? "replied" : "unconfirmed";
 }
